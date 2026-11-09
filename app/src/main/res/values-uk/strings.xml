@@ -102,19 +102,6 @@
     <string name="save_file_to_the_storage">Зберегти файл на пристрій</string>
     <string name="share_the_file">Відправити файл</string>
     <string name="download_is_completed">Завантаження завершено</string>
-    <string name="welcome_title">Вітаю в галереї</string>
-    <string name="template_welcome_text">
-        <![CDATA[
-        Будь ласка, майте на увазі, що це не офіційний застосунок PhotoPrism.
-        Він підтримується Олегом\u00A0Корецьким (Radiokot) та не має відношення до основної команди.
-        <br><br>
-        Якщо із застосунком щось не так, будь ласка, залиште відгук в Google Play,
-        <a href="#issue">відправте звіт про помилку</a>
-        або напишіть на <a href="mailto:%1$s">%1$s</a>.
-        <br><br>
-        Дякую.
-        ]]>
-    </string>
     <string name="used_open_source_software">Використане ПЗ з відкритим кодом</string>
     <string name="user_guides">Посібник користувача</string>
     <string name="template_preferences_version">%1$s %2$s\n%3$s Олег Корецький та учасники з GitHub</string>
@@ -181,30 +168,10 @@
     <string name="extensions_preferences_summary">Додаткові функції для галереї</string>
     <string name="archive_action">Архівувати</string>
     <string name="media_viewer_deleting_confirmation">Видалити цей елемент назавжди?</string>
-    <string name="extension_store_preference">@string/extension_catalog</string>
-    <string name="extension_store_title">@string/extension_catalog</string>
-    <string name="extension_store_item_activated">Активовано</string>
-    <string name="extension_store_failed_loading">Не вдалося завантажити розширення</string>
-    <string name="extension_marketplace_activate_key">Активувати ключ</string>
-    <string name="activate_key_preference">Активувати ще один ключ</string>
     <string name="extension_memories_title">Спогади</string>
-    <string name="extension_memories_description">Щоденна добірка фотографій і відео, зроблених цього дня в минулі роки</string>
     <string name="extension_memories_preferences">@string/extension_memories_title</string>
     <string name="extension_memories_notification_preference">Сповіщення</string>
     <string name="extension_memories_notification_preference_summary">Відправляти сповіщення коли знаходяться нові спогади</string>
-    <string name="key_activation_input_title">Активація ключа</string>
-    <string name="key_activation_input_subtitle">Вставте ваш ключ для активації розширень</string>
-    <string name="key_activation_input_field_title">Ключ</string>
-    <string name="key_activation_error_device_mismatch">Цей ключ видано не для цього пристрою</string>
-    <string name="key_activation_error_email_mismatch">Цей ключ видано не вам</string>
-    <string name="key_activation_error_invalid">Цей ключ неправильний</string>
-    <string name="key_activation_error_expired">Цей ключ прострочений</string>
-    <string name="key_activation_error_no_new_extensions">Цей ключ не додає нових розширень</string>
-    <string name="template_key_activation_error_failed_processing">Не вдалося розпізнати ключ: %1$s</string>
-    <string name="key_activation_success_title">Ключ активовано</string>
-    <string name="key_activation_success_subtitle">Нові розширення додано до галереї 😎</string>
-    <string name="key_activation_success_done">Готово</string>
-    <string name="template_extensions_preferences_activated_extensions_for">%1$s для %2$s</string>
     <string name="gallery_deleting_confirmation">Видалити вибрані елементи назавжди?</string>
     <string name="general_preferences">Загальні</string>
     <string name="import_notification_channel_name">@string/importt</string>
@@ -230,18 +197,6 @@
     <string name="photo_frame_widget_configuration_shape">Форма</string>
     <string name="photo_frame_widget_configuration_show_date">Дата</string>
     <string name="photo_frame_widget_configuration_show_date_summary">Показувати дату знімка</string>
-    <string name="extension_photo_frame_widget_name">Віджет Фоторамка</string>
-    <string name="extension_photo_frame_widget_description">Переглядайте випадкові фото з вашої бібліотеки на головному екрані</string>
-    <string name="extension_store_item_acquire">Отримати</string>
-    <string name="extension_store_disclaimer">
-        <![CDATA[
-        Розширення галереї – це додаткові функції застосунку, що доступні окремо, кожне за свою невелику ціну.
-        Вони активуються вічними офлайн ключами – акаунти та підписки не потрібні.
-        <br/>
-        Розширення безкоштовні для <a href="#sponsors">спонсорів</a> і учасників з GitHub.
-        ]]>
-    </string>
-    <string name="extension_store_disclaimer_got_it">@string/got_it</string>
     <string name="menu">Меню</string>
     <string name="no_folders_found">Папки не знайдено</string>
     <string name="failed_to_load_folders">Не вдалося завантажити папки</string>
@@ -255,7 +210,6 @@
     <string name="memory_deleting_confirmation">Видалити цей спогад?</string>
     <string name="live_photos_as_images">Живі фото як зображення</string>
     <string name="live_photos_as_images_explanation">Не анімувати живі фото у форматах JPEG або HEIF</string>
-    <string name="activated_keys">Активовані ключі</string>
     <string name="add_to_album">Додати до альбому</string>
     <string name="template_selected_added_to_album">Додано до %1$s</string>
     <string name="favorites">Вибране</string>
@@ -282,17 +236,8 @@
     <string name="download_use_separate_folder_preference">Використовувати окрему папку</string>
     <string name="download_use_separate_folder_preference_summary">Зберігати файли в окремій папці в Завантаженнях</string>
     <string name="download_separate_folder_name_preference">Ім\'я папки</string>
-    <string name="key_activation_renew">Оновити</string>
-    <string name="key_renewal_subtitle">Якщо у вас є ключ для іншого пристрою, ви можете отримати копію для цього. Оновлювати ключ можна раз на день</string>
-    <string name="key_renewal_current_key_title">Поточний ключ</string>
-    <string name="key_renewal_new_key_title">Новий ключ</string>
-    <string name="key_renewal_activate_new_key">Активувати</string>
-    <string name="key_renewal_error_failed">Не вдалося оновити ключ</string>
-    <string name="key_renewal_error_not_available">Оновлювати ключ можна раз на день. Спробуйте знову наступного дня</string>
-    <string name="key_renewal_title">Оновлення ключа</string>
     <string name="extension_memories_people_to_forget_preference">@string/people</string>
     <string name="extension_memories_people_to_forget_preference_summary">Кого показувати у спогадах, а кого – ні</string>
-    <string name="extension_catalog">Каталог розширень</string>
     <string name="raw_download_preference">Завантажувати RAW як</string>
     <string name="labels">Мітки</string>
     <string name="no_labels_found">Мітки не знайдено</string>

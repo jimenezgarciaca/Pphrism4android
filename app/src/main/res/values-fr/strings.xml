@@ -103,19 +103,6 @@
     <string name="save_file_to_the_storage">Sauvegarder le fichier sur le stockage</string>
     <string name="share_the_file">Partager le fichier</string>
     <string name="download_is_completed">Téléchargement terminé</string>
-    <string name="welcome_title">Bienvenue dans la galerie</string>
-    <string name="template_welcome_text">
-        <![CDATA[
-        Cette application n\'est pas un client PhotoPrism officiel.
-        Elle est maintenue par Oleg\u00A0Koretsky (Radiokot) et n\'a pas de relation avec l\'équipe Photoprism.
-        <br><br>
-        Si vous rencontrez un problème avec l\'application, laissez un message sur Google Play,
-        <a href="#issue">envoyez un rapport de bug</a>
-        ou un mail à <a href="mailto:%1$s">%1$s</a>.
-        <br><br>
-        Merci.
-        ]]>
-    </string>
     <string name="used_open_source_software">Logiciels open-source utilisés</string>
     <string name="user_guides">Guide utilisateur</string>
     <string name="template_preferences_version">%1$s %2$s\n%3$s Oleg Koretsky et les contributeurs de GitHub</string>
@@ -182,30 +169,10 @@
     <string name="extensions_preferences_summary">Fonctionnalités supplémentaires pour la galerie</string>
     <string name="archive_action">Archiver</string>
     <string name="media_viewer_deleting_confirmation">Supprimer définitivement cet élément ?</string>
-    <string name="extension_store_preference">@string/extension_catalog</string>
-    <string name="extension_store_title">@string/extension_catalog</string>
-    <string name="extension_store_item_activated">Activé</string>
-    <string name="extension_store_failed_loading">Échec du chargement des extensions</string>
-    <string name="extension_marketplace_activate_key">Activer une clé</string>
-    <string name="activate_key_preference">Activer une autre clé</string>
     <string name="extension_memories_title">Souvenirs</string>
-    <string name="extension_memories_description">Recevez une collection quotidienne de photos et de vidéos du même jour dans les années passées</string>
     <string name="extension_memories_preferences">@string/extension_memories_title</string>
     <string name="extension_memories_notification_preference">Notifications</string>
     <string name="extension_memories_notification_preference_summary">Envoyer une notification lorsque de nouveaux souvenirs sont trouvés</string>
-    <string name="key_activation_input_title">Activer une clé</string>
-    <string name="key_activation_input_subtitle">Collez la clé que vous avez pour activer les extensions</string>
-    <string name="key_activation_input_field_title">Clé</string>
-    <string name="key_activation_error_device_mismatch">Cette clé n\'est pas attribuée à cet appareil</string>
-    <string name="key_activation_error_email_mismatch">Cette clé ne vous est pas attribuée</string>
-    <string name="key_activation_error_invalid">Cette clé n\'est pas valide</string>
-    <string name="key_activation_error_expired">Cette clé a expiré</string>
-    <string name="key_activation_error_no_new_extensions">Cette clé n\'ajoute pas de nouvelles extensions</string>
-    <string name="template_key_activation_error_failed_processing">Échec du traitement de la clé : %1$s</string>
-    <string name="key_activation_success_title">Clé activée</string>
-    <string name="key_activation_success_subtitle">De nouvelles extensions ont été ajoutées à la galerie 😎</string>
-    <string name="key_activation_success_done">Terminé</string>
-    <string name="template_extensions_preferences_activated_extensions_for">%1$s pour %2$s</string>
     <string name="gallery_deleting_confirmation">Supprimer définitivement les éléments sélectionnés ?</string>
     <string name="general_preferences">Général</string>
     <string name="import_notification_channel_name">@string/importt</string>
@@ -231,18 +198,6 @@
     <string name="photo_frame_widget_configuration_shape">Forme</string>
     <string name="photo_frame_widget_configuration_show_date">Date</string>
     <string name="photo_frame_widget_configuration_show_date_summary">Afficher la date de la prise de vue</string>
-    <string name="extension_photo_frame_widget_name">Widget Сadre photo</string>
-    <string name="extension_photo_frame_widget_description">Afficher des photos aléatoires de votre bibliothèque sur l\'écran d\'accueil</string>
-    <string name="extension_store_item_acquire">Obtenir</string>
-    <string name="extension_store_disclaimer">
-        <![CDATA[
-        Les extensions de la galerie sont des fonctionnalités supplémentaires de l\'application qui peuvent être acquises individuellement, chacune à son propre petit prix.
-        Elles sont activées par des clés de licence hors ligne perpétuelles – aucun compte et abonnement requis.
-        <br/>
-        Les extensions sont gratuites pour <a href="#sponsors">les sponsors</a> et les contributeurs de GitHub.
-        ]]>
-    </string>
-    <string name="extension_store_disclaimer_got_it">@string/got_it</string>
     <string name="menu">Menu</string>
     <string name="no_folders_found">Aucun dossier trouvé</string>
     <string name="failed_to_load_folders">Échec du chargement des dossiers</string>
@@ -256,7 +211,6 @@
     <string name="memory_deleting_confirmation">Supprimer ce souvenir ?</string>
     <string name="live_photos_as_images">Photos en direct en tant qu\'images</string>
     <string name="live_photos_as_images_explanation">Ne pas animer les photos en direct en JPEG ou HEIF</string>
-    <string name="activated_keys">Clés activées</string>
     <string name="add_to_album">Ajouter à l\'album</string>
     <string name="template_selected_added_to_album">Ajouté à %1$s</string>
     <string name="favorites">Favoris</string>
@@ -283,17 +237,8 @@
     <string name="download_use_separate_folder_preference">Utiliser un dossier séparé</string>
     <string name="download_use_separate_folder_preference_summary">Enregistrer des fichiers dans un dossier séparé sous Téléchargements</string>
     <string name="download_separate_folder_name_preference">Nom du dossier</string>
-    <string name="key_activation_renew">Renouveler</string>
-    <string name="key_renewal_subtitle">Si vous avez une clé pour un autre appareil, vous pouvez en obtenir une copie pour celui-ci. Le renouvellement peut se faire une fois par jour</string>
-    <string name="key_renewal_current_key_title">Clé actuelle</string>
-    <string name="key_renewal_new_key_title">Nouvelle clé</string>
-    <string name="key_renewal_activate_new_key">Activer</string>
-    <string name="key_renewal_error_failed">Échec du renouvellement de la clé</string>
-    <string name="key_renewal_error_not_available">Le renouvellement peut se faire une fois par jour. Réessayez le jour suivant</string>
-    <string name="key_renewal_title">Renouvellement de la clé</string>
     <string name="extension_memories_people_to_forget_preference">@string/people</string>
     <string name="extension_memories_people_to_forget_preference_summary">Qui afficher dans les souvenirs et qui – non</string>
-    <string name="extension_catalog">Catalogue d\'extensions</string>
     <string name="raw_download_preference">Téléchargement du RAW en tant que</string>
     <string name="labels">Étiquettes</string>
     <string name="no_labels_found">Pas d\'étiquette trouvée</string>

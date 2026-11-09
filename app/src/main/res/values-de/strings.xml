@@ -102,19 +102,6 @@
     <string name="save_file_to_the_storage">Datei speichern</string>
     <string name="share_the_file">Datei teilen</string>
     <string name="download_is_completed">Herunterladen abgeschlossen</string>
-    <string name="welcome_title">Willkommen</string>
-    <string name="template_welcome_text">
-        <![CDATA[
-        Bitte beachten: Dies ist keine offizielle App der PhotoPrism-Entwickler.
-        Diese App wird von Oleg\u00A0Koretsky (Radiokot) gepflegt, unabhängig vom PhotoPrism-Team.
-        <br><br>
-        Sollte ein Problem auftauchen, bitte ein Feedback auf Google Play hinterlassen,
-        <a href="#issue">den Fehler melden</a>
-        oder eine Nachricht an <a href="mailto:%1$s">%1$s</a> senden.
-        <br><br>
-        Besten Dank!
-        ]]>
-    </string>
     <string name="used_open_source_software">Verwendete Open-Source Software</string>
     <string name="user_guides">Handbuch</string>
     <string name="template_preferences_version">%1$s %2$s\n%3$s Oleg Koretsky und Mitwirkende bei GitHub</string>
@@ -181,30 +168,10 @@
     <string name="extensions_preferences_summary">Erweiterungen für die Galerie</string>
     <string name="archive_action">Archivieren</string>
     <string name="media_viewer_deleting_confirmation">Dieses Element endgültig löschen?</string>
-    <string name="extension_store_preference">@string/extension_catalog</string>
-    <string name="extension_store_title">@string/extension_catalog</string>
-    <string name="extension_store_item_activated">Aktiviert</string>
-    <string name="extension_store_failed_loading">Konnte Erweiterungen nicht laden</string>
-    <string name="extension_marketplace_activate_key">Schlüssel aktivieren</string>
-    <string name="activate_key_preference">Anderen Schlüssel aktivieren</string>
     <string name="extension_memories_title">Erinnerungen</string>
-    <string name="extension_memories_description">Erhalte täglich eine Sammlung von Fotos und Videos vom selben Tag in vergangenen Jahren</string>
     <string name="extension_memories_preferences">@string/extension_memories_title</string>
     <string name="extension_memories_notification_preference">Benachrichtigungen</string>
     <string name="extension_memories_notification_preference_summary">Benachrichtigen wenn neue Erinnerungen gefunden werden</string>
-    <string name="key_activation_input_title">Aktiviere einen Schlüssel</string>
-    <string name="key_activation_input_subtitle">Füge den erhaltenen Schlüssel ein, um Erweiterungen zu aktivieren</string>
-    <string name="key_activation_input_field_title">Schlüssel</string>
-    <string name="key_activation_error_device_mismatch">Dieser Schlüssel ist nicht für dieses Gerät ausgestellt</string>
-    <string name="key_activation_error_email_mismatch">Dieser Schlüssel ist nicht für Sie ausgestellt</string>
-    <string name="key_activation_error_invalid">Dieser Schlüssel ist ungültig</string>
-    <string name="key_activation_error_expired">Dieser Schlüssel ist abgelaufen</string>
-    <string name="key_activation_error_no_new_extensions">Dieser Schlüssel fügt keine neuen Erweiterungen hinzu</string>
-    <string name="template_key_activation_error_failed_processing">Konnte den Schlüssel nicht verarbeiten: %1$s</string>
-    <string name="key_activation_success_title">Schlüssel aktiviert</string>
-    <string name="key_activation_success_subtitle">Neue Erweiterungen wurden zur Galerie hinzugefügt 😎</string>
-    <string name="key_activation_success_done">Fertig</string>
-    <string name="template_extensions_preferences_activated_extensions_for">%1$s für %2$s</string>
     <string name="gallery_deleting_confirmation">Ausgewählte Elemente endgültig löschen?</string>
     <string name="general_preferences">Allgemein</string>
     <string name="import_notification_channel_name">@string/importt</string>
@@ -230,19 +197,6 @@
     <string name="photo_frame_widget_configuration_shape">Form</string>
     <string name="photo_frame_widget_configuration_show_date">Datum</string>
     <string name="photo_frame_widget_configuration_show_date_summary">Datum der Aufnahme zeigen</string>
-    <string name="extension_photo_frame_widget_name">Bilderrahmen-Widget</string>
-    <string name="extension_photo_frame_widget_description">Zufällige Fotos aus der Sammlung auf dem Startbildschirm anzeigen</string>
-    <string name="extension_store_item_acquire">Erwerben</string>
-    <string name="extension_store_disclaimer">
-        <![CDATA[
-        Galerie-Erweiterungen sind zusätzliche Funktionen der App, die einzeln zu einem kleinen Preis erworben werden können.
-
-        Sie werden durch dauerhafte Offline-Lizenzschlüssel aktiviert – keine Konten und Abonnements erforderlich.
-        <br/>
-        Erweiterungen sind kostenlos für <a href="#sponsors">Sponsoren</a> und Mitwirkende bei GitHub.
-        ]]>
-    </string>
-    <string name="extension_store_disclaimer_got_it">@string/got_it</string>
     <string name="no_folders_found">Keine Ordner gefunden</string>
     <string name="failed_to_load_folders">Konnte Ordner nicht laden</string>
     <string name="menu">Menü</string>
@@ -256,7 +210,6 @@
     <string name="memory_deleting_confirmation">Diese Erinnerung löschen?</string>
     <string name="live_photos_as_images">Live-Fotos als Bilder</string>
     <string name="live_photos_as_images_explanation">JPEG/HEIF-Live-Fotos nicht animieren</string>
-    <string name="activated_keys">Aktivierte Schlüssel</string>
     <string name="add_to_album">Zum Album hinzufügen</string>
     <string name="template_selected_added_to_album">Hinzugefügt zu %1$s</string>
     <string name="favorites">Favoriten</string>
@@ -283,17 +236,8 @@
     <string name="download_use_separate_folder_preference">Einen separaten Ordner verwenden</string>
     <string name="download_use_separate_folder_preference_summary">Dateien in einem separaten Ordner in Downloads speichern</string>
     <string name="download_separate_folder_name_preference">Ordnername</string>
-    <string name="key_activation_renew">Erneuern</string>
-    <string name="key_renewal_subtitle">Wenn Sie einen Schlüssel für ein anderes Gerät haben, können Sie eine Kopie für dieses Gerät erhalten. Die Erneuerung kann einmal täglich durchgeführt werden</string>
-    <string name="key_renewal_current_key_title">Aktueller Schlüssel</string>
-    <string name="key_renewal_new_key_title">Neuer Schlüssel</string>
-    <string name="key_renewal_activate_new_key">Aktivieren</string>
-    <string name="key_renewal_error_failed">Konnte Schlüssel nicht erneuern</string>
-    <string name="key_renewal_error_not_available">Die Erneuerung kann einmal täglich durchgeführt werden. Versuchen Sie es am nächsten Tag erneut</string>
-    <string name="key_renewal_title">Schlüssel erneuern</string>
     <string name="extension_memories_people_to_forget_preference">@string/people</string>
     <string name="extension_memories_people_to_forget_preference_summary">Wer in den Erinnerungen gezeigt werden sollte und wer nicht</string>
-    <string name="extension_catalog">Erweiterungskatalog</string>
     <string name="raw_download_preference">RAW herunterladen als</string>
     <string name="labels">Kategorien</string>
     <string name="no_labels_found">Keine Kategorien gefunden</string>

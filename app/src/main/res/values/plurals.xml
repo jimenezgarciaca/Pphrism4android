@@ -9,10 +9,6 @@
         <item quantity="one">Year ago</item>
         <item quantity="other">%1$d years ago</item>
     </plurals>
-    <plurals name="activated_extensions">
-        <item quantity="one">%1$d activated extension</item>
-        <item quantity="other">%1$d activated extensions</item>
-    </plurals>
     <plurals name="files">
         <item quantity="one">%1$d file</item>
         <item quantity="other">%1$d files</item>

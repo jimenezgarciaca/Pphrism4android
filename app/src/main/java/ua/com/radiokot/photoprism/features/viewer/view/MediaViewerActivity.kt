@@ -3,7 +3,6 @@ package ua.com.radiokot.photoprism.features.viewer.view
 import android.Manifest
 import android.annotation.SuppressLint
 import android.content.Intent
-import android.net.Uri
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.annotation.StringRes
@@ -94,6 +93,7 @@ import ua.com.radiokot.photoprism.util.FullscreenInsetsCompat
 import java.text.DateFormat
 import kotlin.math.max
 import kotlin.math.roundToInt
+import androidx.core.net.toUri
 
 class MediaViewerActivity : BaseActivity() {
     private val log = kLogger("MMediaViewerActivity")
@@ -1305,7 +1305,7 @@ class MediaViewerActivity : BaseActivity() {
                             startActivity(
                                 Intent(
                                     Intent.ACTION_VIEW,
-                                    Uri.parse("geo:$lat,$lng?q=$lat,$lng")
+                                    "geo:$lat,$lng?q=$lat,$lng".toUri()
                                 )
                             )
                         } catch (_: Exception) {

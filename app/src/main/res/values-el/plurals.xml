@@ -8,10 +8,6 @@
         <item quantity="one">Ένα χρόνο πριν</item>
         <item quantity="other">%1$d χρόνια πριν</item>
     </plurals>
-    <plurals name="activated_extensions">
-        <item quantity="one">%1$d ενεργοποιημένη επέκταση</item>
-        <item quantity="other">%1$d ενεργοποιημένες επεκτάσεις</item>
-    </plurals>
     <plurals name="files">
         <item quantity="one">%1$d αρχείο</item>
         <item quantity="other">%1$d αρχεία</item>

@@ -102,19 +102,6 @@
     <string name="save_file_to_the_storage">αποθήκευση αρχείου στο δίσκο</string>
     <string name="share_the_file">κοινοποίηση αρχείου</string>
     <string name="download_is_completed">Η λήψη ολοκληρώθηκε</string>
-    <string name="welcome_title">Καλώς ήρθατε στην γκαλερί</string>
-    <string name="template_welcome_text">
-        <![CDATA[
-        Λάβετε υπόψη ότι αυτή η εφαρμογή δεν είναι ένας επίσημος PhotoPrism client.
-        Συντηρείται απο τον Oleg\u00A0Koretsky (Radiokot) και δεν συσχετίζεται με την επίσημη ομάδα.
-        <br><br>
-        Αν κάτι πάει λάθος παρακαλώ αφήστε ενα σχόλιο στο Google Play,
-        <a href="#issue">υποβάλετε μια αναφορά σφάλματος</a>
-        ή στείλτε ενα μέιλ στο <a href="mailto:%1$s">%1$s</a>.
-        <br><br>
-        Ευχαριστώ.
-        ]]>
-    </string>
     <string name="used_open_source_software">Χρησιμοποιηθέντα προγράμματα ανοιχτού κώδικα</string>
     <string name="user_guides">Οδηγός χρήσης</string>
     <string name="template_preferences_version">%1$s %2$s\n%3$s Oleg Koretsky και συνεισφέροντες στο GitHub</string>
@@ -181,30 +168,10 @@
     <string name="extensions_preferences_summary">Επιπλέον χαρακτηριστικά για τη συλλογή</string>
     <string name="archive_action">Αρχειοθέτηση</string>
     <string name="media_viewer_deleting_confirmation">Διαγραφή αυτού του στοιχείου για πάντα;</string>
-    <string name="extension_store_preference">@string/extension_catalog</string>
-    <string name="extension_store_title">@string/extension_catalog</string>
-    <string name="extension_store_item_activated">Ενεργά</string>
-    <string name="extension_store_failed_loading">Αποτυχία φόρτωσης επεκτάσεων</string>
-    <string name="extension_marketplace_activate_key">Ενεργοποίηση κλειδιού</string>
-    <string name="activate_key_preference">Ενεργοποίηση άλλου κλειδιού</string>
     <string name="extension_memories_title">Αναμνήσεις</string>
-    <string name="extension_memories_description">Λάβετε καθημερινή συλλογή φωτογραφιών και βίντεο από την ίδια ημέρα σε προηγούμενα έτη</string>
     <string name="extension_memories_preferences">@string/extension_memories_title</string>
     <string name="extension_memories_notification_preference">Ειδοποιήσεις</string>
     <string name="extension_memories_notification_preference_summary">Στείλτε μια ειδοποίηση όταν βρεθούν νέες αναμνήσεις</string>
-    <string name="key_activation_input_title">Ενεργοποίηση κλειδιού</string>
-    <string name="key_activation_input_subtitle">Επικόλλησε το κλειδί που έχεις για να ενεργοποιήσεις τις επεκτάσεις</string>
-    <string name="key_activation_input_field_title">Κλειδί</string>
-    <string name="key_activation_error_device_mismatch">Αυτό το κλειδί δεν έχει εκδοθεί για αυτήν τη συσκευή</string>
-    <string name="key_activation_error_email_mismatch">Αυτό το κλειδί δεν έχει εκδοθεί για εσάς</string>
-    <string name="key_activation_error_invalid">Αυτό το κλειδί δεν είναι έγκυρο</string>
-    <string name="key_activation_error_expired">Αυτό το κλειδί έχει λήξει</string>
-    <string name="key_activation_error_no_new_extensions">Αυτό το κλειδί δεν προσθέτει νέες επεκτάσεις</string>
-    <string name="template_key_activation_error_failed_processing">Αποτυχία επεξεργασίας του κλειδιού: %1$s</string>
-    <string name="key_activation_success_title">Το κλειδί ενεργοποιήθηκε</string>
-    <string name="key_activation_success_subtitle">Νέες επεκτάσεις προστέθηκαν στη συλλογή 😎</string>
-    <string name="key_activation_success_done">Ολοκληρώθηκε</string>
-    <string name="template_extensions_preferences_activated_extensions_for">%1$s για %2$s</string>
     <string name="gallery_deleting_confirmation">Διαγραφή επιλεγμένων στοιχείων για πάντα;</string>
     <string name="general_preferences">Γενικά</string>
     <string name="import_notification_channel_name">@string/importt</string>
@@ -230,18 +197,6 @@
     <string name="photo_frame_widget_configuration_shape">Σχήμα</string>
     <string name="photo_frame_widget_configuration_show_date">Ημερομηνία</string>
     <string name="photo_frame_widget_configuration_show_date_summary">Εμφάνιση της ημερομηνίας λήψης</string>
-    <string name="extension_photo_frame_widget_name">Widget Κορνίζα φωτογραφίας</string>
-    <string name="extension_photo_frame_widget_description">Δείτε τυχαίες φωτογραφίες από τη βιβλιοθήκη σας στην αρχική οθόνη</string>
-    <string name="extension_store_item_acquire">Λάβετε</string>
-    <string name="extension_store_disclaimer">
-        <![CDATA[
-        Οι επεκτάσεις γκαλερί είναι επιπλέον λειτουργίες της εφαρμογής που μπορούν να αποκτηθούν μεμονωμένα, η καθεμία με τη δική της μικρή τιμή.
-        Ενεργοποιούνται με μόνιμα offline κλειδιά άδειας – δεν απαιτούνται λογαριασμοί και συνδρομές.
-        <br/>
-        Οι επεκτάσεις είναι δωρεάν για <a href="#sponsors">χορηγούς</a> και συνεισφέροντες από το GitHub.
-        ]]>
-    </string>
-    <string name="extension_store_disclaimer_got_it">@string/got_it</string>
     <string name="menu">Μενού</string>
     <string name="no_folders_found">Δεν βρέθηκαν φάκελοι</string>
     <string name="failed_to_load_folders">Αποτυχία φόρτωσης φακέλων</string>
@@ -255,7 +210,6 @@
     <string name="memory_deleting_confirmation">Διαγραφή αυτής της ανάμνησης;</string>
     <string name="live_photos_as_images">Ζωντανές φωτογραφίες ως εικόνες</string>
     <string name="live_photos_as_images_explanation">Να μην κάνετε animate ζωντανές φωτογραφίες JPEG ή HEIF</string>
-    <string name="activated_keys">Ενεργοποιημένα κλειδιά</string>
     <string name="add_to_album">Προσθήκη στο άλμπουμ</string>
     <string name="template_selected_added_to_album">Προστέθηκε στο %1$s</string>
     <string name="favorites">Αγαπημένα</string>
@@ -282,17 +236,8 @@
     <string name="download_use_separate_folder_preference">Χρησιμοποιήστε ξεχωριστό φάκελο</string>
     <string name="download_use_separate_folder_preference_summary">Αποθηκεύει αρχεία σε ξεχωριστό φάκελο στις Λήψεις</string>
     <string name="download_separate_folder_name_preference">Όνομα φακέλου</string>
-    <string name="key_activation_renew">Ανανέωση</string>
-    <string name="key_renewal_subtitle">Εάν έχετε κλειδί για άλλη συσκευή, μπορείτε να λάβετε ένα αντίγραφο για αυτήν. Η ανανέωση μπορεί να γίνει μία φορά την ημέρα</string>
-    <string name="key_renewal_current_key_title">Τρέχον κλειδί</string>
-    <string name="key_renewal_new_key_title">Νέο κλειδί</string>
-    <string name="key_renewal_activate_new_key">Ενεργοποίηση</string>
-    <string name="key_renewal_error_failed">Αποτυχία ανανέωσης του κλειδιού</string>
-    <string name="key_renewal_error_not_available">Η ανανέωση μπορεί να γίνει μία φορά την ημέρα. Προσπαθήστε ξανά την επόμενη ημέρα</string>
-    <string name="key_renewal_title">Ανανέωση του κλειδιού</string>
     <string name="extension_memories_people_to_forget_preference">@string/people</string>
     <string name="extension_memories_people_to_forget_preference_summary">Ποιον να εμφανίζετε στις αναμνήσεις και ποιον – όχι</string>
-    <string name="extension_catalog">Κατάλογος επεκτάσεων</string>
     <string name="raw_download_preference">Λήψη RAW ως</string>
     <string name="labels">Ετικέτες</string>
     <string name="no_labels_found">Δεν βρέθηκαν ετικέτες</string>

@@ -2,10 +2,10 @@
 <TextView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="88sp"
+    android:layout_height="64sp"
     android:focusable="false"
     android:gravity="bottom|start"
     android:paddingHorizontal="12dp"
-    android:paddingBottom="16dp"
+    android:paddingBottom="8dp"
     android:textAppearance="@style/TextAppearance.Material3.HeadlineMedium"
     tools:text="February" />

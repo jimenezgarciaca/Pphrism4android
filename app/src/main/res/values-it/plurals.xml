@@ -8,10 +8,6 @@
         <item quantity="one">Un anno fa</item>
         <item quantity="other">%1$d anni fa</item>
     </plurals>
-    <plurals name="activated_extensions">
-        <item quantity="one">%1$d estensione attivata</item>
-        <item quantity="other">%1$d estensioni attivate</item>
-    </plurals>
     <plurals name="files">
         <item quantity="one">%1$d file</item>
         <item quantity="other">%1$d file</item>

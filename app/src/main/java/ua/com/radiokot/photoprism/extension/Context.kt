@@ -3,6 +3,7 @@ package ua.com.radiokot.photoprism.extension
 import android.content.ComponentName
 import android.content.Context
 import android.content.pm.PackageManager
+import androidx.core.content.ContextCompat
 
 /**
  * Explicitly enables or disables the given app component
@@ -30,4 +31,4 @@ fun Context.setManifestComponentEnabled(
 }
 
 fun Context.isSelfPermissionGranted(permission: String): Boolean =
-    checkSelfPermission(permission) == PackageManager.PERMISSION_GRANTED
+    ContextCompat.checkSelfPermission(this, permission) == PackageManager.PERMISSION_GRANTED

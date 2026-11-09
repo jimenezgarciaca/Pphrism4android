@@ -11,6 +11,7 @@ The top padding is set in code from the window insets. -->
     android:fillViewport="true"
     android:focusable="false"
     android:visibility="gone"
+    tools:ignore="KeyboardInaccessibleWidget,Overdraw"
     tools:visibility="visible">
 
     <LinearLayout
@@ -33,6 +34,7 @@ The top padding is set in code from the window insets. -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:baselineAligned="false"
             android:orientation="horizontal">
 
             <include
@@ -55,6 +57,7 @@ The top padding is set in code from the window insets. -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:baselineAligned="false"
             android:orientation="horizontal">
 
             <include
@@ -77,6 +80,7 @@ The top padding is set in code from the window insets. -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:baselineAligned="false"
             android:orientation="horizontal">
 
             <include
@@ -99,6 +103,7 @@ The top padding is set in code from the window insets. -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:baselineAligned="false"
             android:orientation="horizontal">
 
             <include
@@ -121,6 +126,7 @@ The top padding is set in code from the window insets. -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:baselineAligned="false"
             android:orientation="horizontal">
 
             <include

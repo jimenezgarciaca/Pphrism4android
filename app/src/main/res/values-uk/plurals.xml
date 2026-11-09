@@ -10,11 +10,6 @@
         <item quantity="few">імпортовано %1$d закладки</item>
         <item quantity="many">імпортовано %1$d закладок</item>
     </plurals>
-    <plurals name="activated_extensions">
-        <item quantity="one">%1$d активоване розширення</item>
-        <item quantity="few">%1$d активованих розширення</item>
-        <item quantity="many">%1$d активованих розширень</item>
-    </plurals>
     <plurals name="files">
         <item quantity="one">%1$d файл</item>
         <item quantity="few">%1$d файли</item>

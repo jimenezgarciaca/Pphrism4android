@@ -15,12 +15,6 @@
         <item quantity="many">Před %1$d lety</item>
         <item quantity="other">Před %1$d lety</item>
     </plurals>
-    <plurals name="activated_extensions">
-        <item quantity="one">%1$d aktivované rozšíření</item>
-        <item quantity="few">%1$d aktivovaná rozšíření</item>
-        <item quantity="many">%1$d aktivovaných rozšíření</item>
-        <item quantity="other">%1$d aktivovaných rozšíření</item>
-    </plurals>
     <plurals name="files">
         <item quantity="one">%1$d soubor</item>
         <item quantity="few">%1$d soubory</item>

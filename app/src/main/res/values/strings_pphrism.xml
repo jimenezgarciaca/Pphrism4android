@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strings added by Pphrism. Only English and Spanish are kept up to date;
+other languages fall back to English. -->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <string name="collections">Collections</string>
+    <string name="videos">Videos</string>
+    <string name="archive_collection">Archive</string>
+    <string name="restore_action">Restore</string>
+    <string name="places">Places</string>
+    <string name="categories">Categories</string>
+    <string name="see_all">See all</string>
+    <string name="crash_report_title">The app closed unexpectedly</string>
+    <string name="crash_report_message">A report of the error was saved. Share it to help find the cause.</string>
+    <string name="info">Info</string>
+    <string name="info_date">Date</string>
+    <string name="info_file">File</string>
+    <string name="info_resolution">Resolution</string>
+    <string name="info_location">Location</string>
+    <string name="open_in_maps">Open in maps</string>
+</resources>

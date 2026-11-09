@@ -10,11 +10,6 @@
         <item quantity="few">%1$d года назад</item>
         <item quantity="many">%1$d лет назад</item>
     </plurals>
-    <plurals name="activated_extensions">
-        <item quantity="one">%1$d активированное расширение</item>
-        <item quantity="few">%1$d активированных расширения</item>
-        <item quantity="many">%1$d активированных расширений</item>
-    </plurals>
     <plurals name="files">
         <item quantity="one">%1$d файл</item>
         <item quantity="few">%1$d файла</item>

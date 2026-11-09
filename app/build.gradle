@@ -27,8 +27,9 @@ android {
         targetSdk 36
 
         applicationId "io.github.jimenezgarciaca.pphrism"
-        versionCode 73
-        versionName "1.47.1"
+        // Pphrism versions, independent from the original app.
+        versionCode 1
+        versionName "0.1.0"
 
         // Must be aligned with @xml/locale_config and values-*.
         resConfigs "en", "cs", "de", "el", "es", "fr", "it", "pl", "ru", "tr", "uk",

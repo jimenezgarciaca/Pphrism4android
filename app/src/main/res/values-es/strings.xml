@@ -103,19 +103,6 @@
     <string name="save_file_to_the_storage">Guardar el fichero en el almacenamiento interno</string>
     <string name="share_the_file">Compartir el fichero</string>
     <string name="download_is_completed">Descarga completada</string>
-    <string name="welcome_title">Bienvenido a la galería</string>
-    <string name="template_welcome_text">
-        <![CDATA[
-        Por favor: ten en cuenta que esta no es la aplicación oficial del cliente PhotoPrism.
-        Lo mantiene Oleg\u00A0Koretsky (Radiokot) y no tiene relación con el equipo central.
-        <br><br>
-        Si algo va mal con la aplicación, deja tu opinión en Google Play
-        <a href="#issue">envía un informe de errores</a>
-        o una carta a <a href="mailto:%1$s">%1$s</a>.
-        <br><br>
-        Muchas gracias.
-        ]]>
-    </string>
     <string name="used_open_source_software">Software de código abierto utilizado</string>
     <string name="user_guides">Guía de uso</string>
     <string name="template_preferences_version">%1$s %2$s %3$s Oleg Koretsky y otros colaboradores de GitHub</string>
@@ -182,30 +169,10 @@
     <string name="extensions_preferences_summary">Funciones adicionales para la galería</string>
     <string name="archive_action">Archivar</string>
     <string name="media_viewer_deleting_confirmation">¿Eliminar este elemento para siempre?</string>
-    <string name="extension_store_preference">@string/extension_catalog</string>
-    <string name="extension_store_title">@string/extension_catalog</string>
-    <string name="extension_store_item_activated">Activado</string>
-    <string name="extension_store_failed_loading">Error al cargar extensiones</string>
-    <string name="extension_marketplace_activate_key">Activar una clave</string>
-    <string name="activate_key_preference">Activar otra clave</string>
     <string name="extension_memories_title">Recuerdos</string>
-    <string name="extension_memories_description">Obtén una colección diaria de fotos y videos del mismo día en años anteriores</string>
     <string name="extension_memories_preferences">@string/extension_memories_title</string>
     <string name="extension_memories_notification_preference">Notificaciones</string>
     <string name="extension_memories_notification_preference_summary">Envía una notificación cuando se encuentren nuevos recuerdos</string>
-    <string name="key_activation_input_title">Activar una clave</string>
-    <string name="key_activation_input_subtitle">Pega la clave que tienes para habilitar las extensiones</string>
-    <string name="key_activation_input_field_title">Clave</string>
-    <string name="key_activation_error_device_mismatch">Esta clave no está emitida para este dispositivo</string>
-    <string name="key_activation_error_email_mismatch">Esta clave no está emitida para usted</string>
-    <string name="key_activation_error_invalid">Esta clave no es válida</string>
-    <string name="key_activation_error_expired">Esta clave ha caducado</string>
-    <string name="key_activation_error_no_new_extensions">Esta clave no agrega nuevas extensiones</string>
-    <string name="template_key_activation_error_failed_processing">Error al procesar la clave: %1$s</string>
-    <string name="key_activation_success_title">Clave activada</string>
-    <string name="key_activation_success_subtitle">Se han añadido nuevas extensiones a la galería 😎</string>
-    <string name="key_activation_success_done">Hecho</string>
-    <string name="template_extensions_preferences_activated_extensions_for">%1$s para %2$s</string>
     <string name="gallery_deleting_confirmation">¿Eliminar los elementos seleccionados para siempre?</string>
     <string name="general_preferences">General</string>
     <string name="import_notification_channel_name">@string/importt</string>
@@ -227,35 +194,10 @@
     <string name="photo_frame_widget_name">Marco de fotos</string>
     <string name="photo_frame_widget_description">Muestra una foto aleatoria que cambia cada pocas horas</string>
     <string name="photos">Fotos</string>
-    <string name="collections">Colecciones</string>
-    <string name="videos">Vídeos</string>
-    <string name="archive_collection">Archivo</string>
-    <string name="restore_action">Restaurar</string>
-    <string name="crash_report_title">La app se cerró por un error</string>
-    <string name="crash_report_message">Se ha guardado un informe del fallo. Compártelo para poder localizar la causa.</string>
-    <string name="info">Información</string>
-    <string name="info_date">Fecha</string>
-    <string name="info_file">Archivo</string>
-    <string name="info_resolution">Resolución</string>
-    <string name="info_duration">Duración</string>
-    <string name="info_location">Ubicación</string>
-    <string name="open_in_maps">Abrir en mapas</string>
     <string name="photo_frame_widget_configuration_all_photos_to_show">Mostrar todas las fotos</string>
     <string name="photo_frame_widget_configuration_shape">Forma</string>
     <string name="photo_frame_widget_configuration_show_date">Fecha</string>
     <string name="photo_frame_widget_configuration_show_date_summary">Mostrar la fecha de la toma</string>
-    <string name="extension_photo_frame_widget_name">Widget de Marco de fotos</string>
-    <string name="extension_photo_frame_widget_description">Ver fotos aleatorias de tu biblioteca en la pantalla de inicio</string>
-    <string name="extension_store_item_acquire">Obtener</string>
-    <string name="extension_store_disclaimer">
-        <![CDATA[
-        Las extensiones de la galería son funciones adicionales de la aplicación que se pueden adquirir individualmente, cada una a su propio pequeño precio.
-        Se activan mediante claves de licencia perpetuas sin conexión – no se requieren cuentas ni suscripciones.
-        <br/>
-        Las extensiones son gratuitas para <a href="#sponsors">patrocinadores</a> y colaboradores de GitHub.
-        ]]>
-    </string>
-    <string name="extension_store_disclaimer_got_it">@string/got_it</string>
     <string name="menu">Menú</string>
     <string name="no_folders_found">No se encontraron carpetas</string>
     <string name="failed_to_load_folders">Error al cargar carpetas</string>
@@ -269,7 +211,6 @@
     <string name="memory_deleting_confirmation">¿Eliminar este recuerdo?</string>
     <string name="live_photos_as_images">Fotos en vivo como imágenes</string>
     <string name="live_photos_as_images_explanation">No animar fotos en vivo en JPEG o HEIF</string>
-    <string name="activated_keys">Claves activadas</string>
     <string name="add_to_album">Añadir al álbum</string>
     <string name="template_selected_added_to_album">Añadido a %1$s</string>
     <string name="favorites">Favoritos</string>
@@ -296,17 +237,8 @@
     <string name="download_use_separate_folder_preference">Usar una carpeta separada</string>
     <string name="download_use_separate_folder_preference_summary">Guardar archivos en una carpeta separada dentro de Descargas</string>
     <string name="download_separate_folder_name_preference">Nombre de la carpeta</string>
-    <string name="key_activation_renew">Renovar</string>
-    <string name="key_renewal_subtitle">Si tienes una clave para otro dispositivo, puedes obtener una copia para este. La renovación se puede realizar una vez al día</string>
-    <string name="key_renewal_current_key_title">Clave actual</string>
-    <string name="key_renewal_new_key_title">Nueva clave</string>
-    <string name="key_renewal_activate_new_key">Activar</string>
-    <string name="key_renewal_error_failed">No se pudo renovar la clave</string>
-    <string name="key_renewal_error_not_available">La renovación se puede realizar una vez al día. Inténtalo de nuevo al día siguiente</string>
-    <string name="key_renewal_title">Renovación de la clave</string>
     <string name="extension_memories_people_to_forget_preference">@string/people</string>
     <string name="extension_memories_people_to_forget_preference_summary">A quién mostrar en los recuerdos y a quién – no</string>
-    <string name="extension_catalog">Catálogo de extensiones</string>
     <string name="raw_download_preference">Descargar RAW como</string>
     <string name="labels">Etiquetas</string>
     <string name="no_labels_found">No se encontraron etiquetas</string>

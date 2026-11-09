@@ -11,10 +11,6 @@
         <item quantity="one">Hace un año</item>
         <item quantity="other">%1$d años atrás</item>
     </plurals>
-    <plurals name="activated_extensions">
-        <item quantity="one">%1$d extensión activada</item>
-        <item quantity="other">%1$d extensiones activadas</item>
-    </plurals>
     <plurals name="files">
         <item quantity="one">%1$d archivo</item>
         <item quantity="other">%1$d archivos</item>

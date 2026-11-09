@@ -31,9 +31,6 @@
 -processkotlinnullchecks remove
 
 # Offline License Key
--keep class com.auth0.jwt.** { *; }
--keep class java.util.Base64 { *; }
--keep class java.util.Base64.* { *; }
 
 # ClippingSourceFixMediaSourceFactory
 -keepclassmembers class androidx.media3.exoplayer.source.ClippingMediaSource {

@@ -102,19 +102,6 @@
     <string name="save_file_to_the_storage">Сохранить файл на устройство</string>
     <string name="share_the_file">Отправить файл</string>
     <string name="download_is_completed">Скачивание завершено</string>
-    <string name="welcome_title">Добро пожаловать в галерею</string>
-    <string name="template_welcome_text">
-        <![CDATA[
-        Пожалуйста, имейте в виду, что это не официальное приложение PhotoPrism.
-        Оно поддерживается Олегом\u00A0Корецким (Radiokot) и не имеет отношения к основной команде.
-        <br><br>
-        Если с приложением что-то не так, пожалуйста, оставьте отзыв в Google Play,
-        <a href="#issue">отправьте отчёт об ошибке</a>
-        или напишите на <a href="mailto:%1$s">%1$s</a>.
-        <br><br>
-        Спасибо.
-        ]]>
-    </string>
     <string name="used_open_source_software">Используемое ПО с открытым кодом</string>
     <string name="user_guides">Руководство пользователя</string>
     <string name="template_preferences_version">%1$s %2$s\n%3$s Олег Корецкий и участники с GitHub</string>
@@ -181,30 +168,10 @@
     <string name="extensions_preferences_summary">Дополнительные функции для галереи</string>
     <string name="archive_action">Архивировать</string>
     <string name="media_viewer_deleting_confirmation">Удалить этот элемент навсегда?</string>
-    <string name="extension_store_preference">@string/extension_catalog</string>
-    <string name="extension_store_title">@string/extension_catalog</string>
-    <string name="extension_store_item_activated">Активировано</string>
-    <string name="extension_store_failed_loading">Не удалось загрузить расширения</string>
-    <string name="extension_marketplace_activate_key">Активировать ключ</string>
-    <string name="activate_key_preference">Активировать ещё один ключ</string>
     <string name="extension_memories_title">Воспоминания</string>
-    <string name="extension_memories_description">Ежедневная подборка фотографий и видео, сделанных в этот день в прошлые годы</string>
     <string name="extension_memories_preferences">@string/extension_memories_title</string>
     <string name="extension_memories_notification_preference">Уведомления</string>
     <string name="extension_memories_notification_preference_summary">Отправлять уведомление когда находятся новые воспоминания</string>
-    <string name="key_activation_input_title">Активация ключа</string>
-    <string name="key_activation_input_subtitle">Вставьте ваш ключ для активации расширений</string>
-    <string name="key_activation_input_field_title">Ключ</string>
-    <string name="key_activation_error_device_mismatch">Этот ключ выдан не для этого устройства</string>
-    <string name="key_activation_error_email_mismatch">Этот ключ выдан не вам</string>
-    <string name="key_activation_error_invalid">Этот ключ неправильный</string>
-    <string name="key_activation_error_expired">Этот ключ просрочен</string>
-    <string name="key_activation_error_no_new_extensions">Этот ключ не добавляет новых расширений</string>
-    <string name="template_key_activation_error_failed_processing">Не удалось распознать ключ: %1$s</string>
-    <string name="key_activation_success_title">Ключ активирован</string>
-    <string name="key_activation_success_subtitle">Новые расширения добавлены в галерею 😎</string>
-    <string name="key_activation_success_done">Готово</string>
-    <string name="template_extensions_preferences_activated_extensions_for">%1$s для %2$s</string>
     <string name="gallery_deleting_confirmation">Удалить выбранные элементы навсегда?</string>
     <string name="general_preferences">Основные</string>
     <string name="import_notification_channel_name">@string/importt</string>
@@ -230,18 +197,6 @@
     <string name="photo_frame_widget_configuration_shape">Форма</string>
     <string name="photo_frame_widget_configuration_show_date">Дата</string>
     <string name="photo_frame_widget_configuration_show_date_summary">Показывать дату снимка</string>
-    <string name="extension_photo_frame_widget_name">Виджет Фоторамка</string>
-    <string name="extension_photo_frame_widget_description">Просматривайте случайные фото из вашей библиотеки на главном экране</string>
-    <string name="extension_store_item_acquire">Получить</string>
-    <string name="extension_store_disclaimer">
-        <![CDATA[
-        Расширения галереи – это дополнительные функции приложения, доступные по отдельности, каждое за свою небольшую цену.
-        Они активируются с помощью бессрочных офлайн ключей – аккаунты и подписки не нужны.
-        <br/>
-        Расширения бесплатны для <a href="#sponsors">спонсоров</a> и участников с GitHub.
-        ]]>
-    </string>
-    <string name="extension_store_disclaimer_got_it">@string/got_it</string>
     <string name="menu">Меню</string>
     <string name="no_folders_found">Папки не найдены</string>
     <string name="failed_to_load_folders">Не удалось загрузить папки</string>
@@ -255,7 +210,6 @@
     <string name="memory_deleting_confirmation">Удалить это воспоминание?</string>
     <string name="live_photos_as_images">Живые фото как изображения</string>
     <string name="live_photos_as_images_explanation">Не анимировать живые фото в форматах JPEG или HEIF</string>
-    <string name="activated_keys">Активированные ключи</string>
     <string name="add_to_album">Добавить в альбом</string>
     <string name="template_selected_added_to_album">Добавлено в альбом %1$s</string>
     <string name="favorites">Избранное</string>
@@ -282,17 +236,8 @@
     <string name="download_use_separate_folder_preference">Использовать отдельную папку</string>
     <string name="download_use_separate_folder_preference_summary">Сохранять файлы в отдельной папке в Загрузках</string>
     <string name="download_separate_folder_name_preference">Имя папки</string>
-    <string name="key_activation_renew">Обновить</string>
-    <string name="key_renewal_subtitle">Если у вас есть ключ для другого устройства, вы можете получить копию для этого. Обновлять ключ можно раз в день</string>
-    <string name="key_renewal_current_key_title">Текущий ключ</string>
-    <string name="key_renewal_new_key_title">Новый ключ</string>
-    <string name="key_renewal_activate_new_key">Активировать</string>
-    <string name="key_renewal_error_failed">Не удалось обновить ключ</string>
-    <string name="key_renewal_error_not_available">Обновлять ключ можно раз в день. Попробуйте снова на следующий день</string>
-    <string name="key_renewal_title">Обновление ключа</string>
     <string name="extension_memories_people_to_forget_preference">@string/people</string>
     <string name="extension_memories_people_to_forget_preference_summary">Кого показывать в воспоминаниях, а кого – нет</string>
-    <string name="extension_catalog">Каталог расширений</string>
     <string name="raw_download_preference">Скачивать RAW как</string>
     <string name="labels">Метки</string>
     <string name="no_labels_found">Метки не найдены</string>

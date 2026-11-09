@@ -102,19 +102,6 @@
     <string name="save_file_to_the_storage">將檔案儲存至本地</string>
     <string name="share_the_file">分享檔案</string>
     <string name="download_is_completed">下載完成</string>
-    <string name="welcome_title">歡迎來到相簿</string>
-    <string name="template_welcome_text">
-        <![CDATA[
-        此應用並非PhotoPrism官方客戶端.
-        它由 Oleg\u00A0Koretsky (Radiokot) 維護且與官方團隊無關
-        <br><br>
-        如果在使用過程中遇到問題, 請在 Google Play 留下反饋,
-        <a href="#issue">報告漏洞</a>
-        或發送郵件至 <a href="mailto:%1$s">%1$s</a>.
-        <br><br>
-        謝謝.
-        ]]>
-    </string>
     <string name="used_open_source_software">使用的開源程式</string>
     <string name="user_guides">用戶指南</string>
     <string name="template_preferences_version">%1$s %2$s\n%3$s Oleg Koretsky 與其他 GitHub 貢獻者</string>
@@ -181,30 +168,10 @@
     <string name="extensions_preferences_summary">圖庫的額外功能</string>
     <string name="archive_action">存檔</string>
     <string name="media_viewer_deleting_confirmation">永久刪除此項目？</string>
-    <string name="extension_store_preference">@string/extension_catalog</string>
-    <string name="extension_store_title">@string/extension_catalog</string>
-    <string name="extension_store_item_activated">已啟用</string>
-    <string name="extension_store_failed_loading">無法載入擴展</string>
-    <string name="extension_marketplace_activate_key">啟用金鑰</string>
-    <string name="activate_key_preference">啟用另一個金鑰</string>
     <string name="extension_memories_title">回憶</string>
-    <string name="extension_memories_description">獲得往年同一天的每日照片和視頻收藏</string>
     <string name="extension_memories_preferences">@string/extension_memories_title</string>
     <string name="extension_memories_notification_preference">通知</string>
     <string name="extension_memories_notification_preference_summary">在發現新的回憶時發送通知</string>
-    <string name="key_activation_input_title">啟用金鑰</string>
-    <string name="key_activation_input_subtitle">貼上您獲得的金鑰以啟用擴展</string>
-    <string name="key_activation_input_field_title">金鑰</string>
-    <string name="key_activation_error_device_mismatch">此金鑰不適用於此設備</string>
-    <string name="key_activation_error_email_mismatch">此金鑰不適用於您</string>
-    <string name="key_activation_error_invalid">此金鑰無效</string>
-    <string name="key_activation_error_expired">此金鑰已過期</string>
-    <string name="key_activation_error_no_new_extensions">此金鑰不新增任何擴展</string>
-    <string name="template_key_activation_error_failed_processing">處理金鑰失敗：%1$s</string>
-    <string name="key_activation_success_title">金鑰已啟用</string>
-    <string name="key_activation_success_subtitle">新擴展已添加到圖庫 😎</string>
-    <string name="key_activation_success_done">完成</string>
-    <string name="template_extensions_preferences_activated_extensions_for">%1$s適用於 %2$s</string>
     <string name="gallery_deleting_confirmation">永久刪除所選項目？</string>
     <string name="general_preferences">常規</string>
     <string name="import_notification_channel_name">@string/importt</string>
@@ -230,18 +197,6 @@
     <string name="photo_frame_widget_configuration_shape">形狀</string>
     <string name="photo_frame_widget_configuration_show_date">日期</string>
     <string name="photo_frame_widget_configuration_show_date_summary">顯示拍攝日期</string>
-    <string name="extension_photo_frame_widget_name">相框小工具</string>
-    <string name="extension_photo_frame_widget_description">在首頁畫面檢視圖庫中的隨機相片</string>
-    <string name="extension_store_item_acquire">獲取</string>
-    <string name="extension_store_disclaimer">
-        <![CDATA[
-        圖庫擴充功能是應用程式的附加功能，可單獨使用，每項功能的價格都不高。
-        它們使用永久離線金鑰啟動 - 不需要帳號或訂閱。
-        <br/>
-        這些擴充套件對於<a href="#sponsors">贊助者</a>和來自 GitHub 的貢獻者是免費的。
-        ]]>
-    </string>
-    <string name="extension_store_disclaimer_got_it">@string/got_it</string>
     <string name="menu">菜單</string>
     <string name="no_folders_found">未找到資料夾</string>
     <string name="failed_to_load_folders">加載資料夾失敗</string>
@@ -255,7 +210,6 @@
     <string name="memory_deleting_confirmation">刪除此回憶？</string>
     <string name="live_photos_as_images">實況照片作為圖片</string>
     <string name="live_photos_as_images_explanation">不要為JPEG或HEIF實況照片添加動畫</string>
-    <string name="activated_keys">已啟動的密鑰</string>
     <string name="add_to_album">添加到相簿</string>
     <string name="template_selected_added_to_album">已添加到 %1$s</string>
     <string name="favorites">收藏</string>
@@ -282,17 +236,8 @@
     <string name="download_use_separate_folder_preference">使用單獨文件夾</string>
     <string name="download_use_separate_folder_preference_summary">將文件保存到下載文件夾下的單獨文件夾中</string>
     <string name="download_separate_folder_name_preference">文件夾名稱</string>
-    <string name="key_activation_renew">續訂</string>
-    <string name="key_renewal_subtitle">如果您有另一台設備的密鑰，可以為這台設備獲取一份副本。續訂每天可以進行一次</string>
-    <string name="key_renewal_current_key_title">當前密鑰</string>
-    <string name="key_renewal_new_key_title">新密鑰</string>
-    <string name="key_renewal_activate_new_key">啟動</string>
-    <string name="key_renewal_error_failed">未能續訂密鑰</string>
-    <string name="key_renewal_error_not_available">續訂每天可以進行一次。請在第二天重試</string>
-    <string name="key_renewal_title">續訂密鑰</string>
     <string name="extension_memories_people_to_forget_preference">@string/people</string>
     <string name="extension_memories_people_to_forget_preference_summary">記憶中該顯示誰，不該顯示誰</string>
-    <string name="extension_catalog">擴展目錄</string>
     <string name="raw_download_preference">下載 RAW 為</string>
     <string name="labels">標籤</string>
     <string name="no_labels_found">找不到標籤</string>

@@ -8,10 +8,6 @@
         <item quantity="one">Bir yıl önce</item>
         <item quantity="other">%1$d yıl önce</item>
     </plurals>
-    <plurals name="activated_extensions">
-        <item quantity="one">%1$d etkinleştirilmiş uzatma</item>
-        <item quantity="other">%1$d etkinleştirilmiş uzantı</item>
-    </plurals>
     <plurals name="files">
         <item quantity="one">%1$d dosya</item>
         <item quantity="other">%1$d dosya</item>

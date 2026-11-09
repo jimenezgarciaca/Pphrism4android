@@ -2,9 +2,8 @@
     <!-- English, default -->
     <string name="language_code">en</string>
     <string name="script_code" />
-    <string name="app_name">Pphrism</string>
+    <string name="app_name" translatable="false">Pphrism</string>
     <string name="build_year" translatable="false">2026</string>  <!-- Skip non-translatable entries such as this -->
-    <string name="uri_scheme" translatable="false">photoprismgallery</string>
     <string name="media_type_image">Image</string>
     <string name="media_type_raw" translatable="false">RAW</string>
     <string name="media_type_animated">Animation</string>
@@ -107,19 +106,6 @@
     <string name="download_is_completed">Download is completed</string>
     <string name="photoprism_web" translatable="false">PhotoPrism Web</string>
     <string name="open_in_browser" translatable="false">@string/fallback_menu_item_open_in_browser</string>
-    <string name="welcome_title">Welcome to the gallery</string>
-    <string name="template_welcome_text">
-        <![CDATA[
-        Please note that this app is not an official PhotoPrism client.
-        It is maintained by Oleg\u00A0Koretsky (Radiokot) and has no relationship to the core team.
-        <br><br>
-        If something is wrong with the app, please leave feedback on Google Play,
-        <a href="#issue">submit a bug report</a>
-        or send a letter to <a href="mailto:%1$s">%1$s</a>.
-        <br><br>
-        Thank you.
-        ]]>
-    </string> <!-- When translating this, make sure you keep unbreakable space (\u00A0), line breaks (\n) and all the HTML tags-->
     <string name="used_open_source_software">Used open-source software</string>
     <string name="user_guides">User guide</string>
     <string name="template_preferences_version">%1$s %2$s\n%3$s Oleg Koretsky and contributors from GitHub</string>
@@ -186,30 +172,10 @@
     <string name="extensions_preferences_summary">Extra features for the gallery</string>
     <string name="archive_action">Archive</string>
     <string name="media_viewer_deleting_confirmation">Delete this item forever?</string>
-    <string name="extension_store_preference">@string/extension_catalog</string>
-    <string name="extension_store_title">@string/extension_catalog</string>
-    <string name="extension_store_item_activated">Activated</string>
-    <string name="extension_store_failed_loading">Failed to load extensions</string>
-    <string name="extension_marketplace_activate_key">Activate a key</string>
-    <string name="activate_key_preference">Activate another key</string>
     <string name="extension_memories_title">Memories</string>
-    <string name="extension_memories_description">Get a daily collection of photos and videos from the same day in past years</string>
     <string name="extension_memories_preferences">@string/extension_memories_title</string>
     <string name="extension_memories_notification_preference">Notifications</string>
     <string name="extension_memories_notification_preference_summary">Send a notification whenever new memories are found</string>
-    <string name="key_activation_input_title">Activate a key</string>
-    <string name="key_activation_input_subtitle">Paste the key you\'ve got to enable extensions</string>
-    <string name="key_activation_input_field_title">Key</string>
-    <string name="key_activation_error_device_mismatch">This key is not issued for this device</string>
-    <string name="key_activation_error_email_mismatch">This key is not issued for you</string>
-    <string name="key_activation_error_invalid">This key is invalid</string>
-    <string name="key_activation_error_expired">This key is expired</string>
-    <string name="key_activation_error_no_new_extensions">This key adds no new extensions</string>
-    <string name="template_key_activation_error_failed_processing">Failed to process the key: %1$s</string>
-    <string name="key_activation_success_title">Key activated</string>
-    <string name="key_activation_success_subtitle">New extensions have been added to the gallery 😎</string>
-    <string name="key_activation_success_done">Done</string>
-    <string name="template_extensions_preferences_activated_extensions_for">%1$s for %2$s</string>
     <string name="gallery_deleting_confirmation">Delete selected items forever?</string>
     <string name="general_preferences">General</string>
     <string name="import_notification_channel_name">@string/importt</string>
@@ -231,36 +197,10 @@
     <string name="photo_frame_widget_name">Photo frame</string>
     <string name="photo_frame_widget_description">Shows a random photo changed once every few hours</string>
     <string name="photos">Photos</string>
-    <string name="collections">Collections</string>
-    <string name="videos">Videos</string>
-    <string name="archive_collection">Archive</string>
-    <string name="restore_action">Restore</string>
-    <string name="crash_report_title">The app closed unexpectedly</string>
-    <string name="crash_report_message">A report of the error was saved. Share it to help find the cause.</string>
-    <string name="info">Info</string>
-    <string name="info_date">Date</string>
-    <string name="info_file">File</string>
-    <string name="info_resolution">Resolution</string>
-    <string name="info_duration">Duration</string>
-    <string name="info_location">Location</string>
-    <string name="open_in_maps">Open in maps</string>
     <string name="photo_frame_widget_configuration_all_photos_to_show">Show all photos</string>
     <string name="photo_frame_widget_configuration_shape">Shape</string>
     <string name="photo_frame_widget_configuration_show_date">Date</string>
     <string name="photo_frame_widget_configuration_show_date_summary">Show the date of the shot</string>
-    <string name="extension_photo_frame_widget_name">Photo frame widget</string>
-    <string name="extension_photo_frame_widget_description">See random photos from your library on the home screen</string>
-    <string name="extension_store_item_acquire">Acquire</string>
-    <string name="extension_store_disclaimer">
-        <![CDATA[
-        Gallery extensions are extra features of the app which can be acquired individually,
-        each at its own small price.
-        They are activated by perpetual offline license keys – no accounts and subscriptions required.
-        <br />
-        Extensions are free for <a href="#sponsors">sponsors</a> and contributors from GitHub.
-        ]]>
-    </string>
-    <string name="extension_store_disclaimer_got_it">@string/got_it</string>
     <string name="no_folders_found">No folders found</string>
     <string name="failed_to_load_folders">Failed to load folders</string>
     <string name="menu">Menu</string>
@@ -274,7 +214,6 @@
     <string name="memory_deleting_confirmation">Delete this memory?</string>
     <string name="live_photos_as_images">Live photos as images</string>
     <string name="live_photos_as_images_explanation">Do not animate JPEG or HEIF live photos</string>
-    <string name="activated_keys">Activated keys</string>
     <string name="add_to_album">Add to album</string>
     <string name="template_selected_added_to_album">Added to %1$s</string>
     <string name="favorites">Favorites</string>
@@ -301,17 +240,8 @@
     <string name="download_use_separate_folder_preference">Use a separate folder</string>
     <string name="download_use_separate_folder_preference_summary">Save files into a separate folder in Downloads</string>
     <string name="download_separate_folder_name_preference">Folder name</string>
-    <string name="key_activation_renew">Renew</string>
-    <string name="key_renewal_title">Renew the key</string>
-    <string name="key_renewal_subtitle">If you have a key for another device, you can get a copy for this one. Renewal can be done once per day</string>
-    <string name="key_renewal_current_key_title">Current key</string>
-    <string name="key_renewal_new_key_title">New key</string>
-    <string name="key_renewal_activate_new_key">Activate</string>
-    <string name="key_renewal_error_failed">Failed to renew the key</string>
-    <string name="key_renewal_error_not_available">Renewal can be done once per day. Try again the next day</string>
     <string name="extension_memories_people_to_forget_preference">@string/people</string>
     <string name="extension_memories_people_to_forget_preference_summary">Who should be shown in the memories and who shouldn\'t</string>
-    <string name="extension_catalog">Extension catalog</string>
     <string name="raw_download_preference">Download RAW as</string>
     <string name="labels">Labels</string>
     <string name="no_labels_found">No labels found</string>
