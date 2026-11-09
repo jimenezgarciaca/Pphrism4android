@@ -40,6 +40,7 @@ import ua.com.radiokot.photoprism.features.viewer.slideshow.di.slideshowFeatureM
 import ua.com.radiokot.photoprism.features.webview.di.webViewFeatureModule
 import ua.com.radiokot.photoprism.features.widgets.photoframe.logic.UpdatePhotoFrameWidgetManifestComponentsUseCase
 import ua.com.radiokot.photoprism.features.widgets.photoframe.photoFrameWidgetFeatureModule
+import ua.com.radiokot.photoprism.util.CrashReport
 import ua.com.radiokot.photoprism.util.LocalizedContextFactory
 import java.io.File
 import java.io.IOException
@@ -54,6 +55,8 @@ class PhotoPrismGallery : Application() {
     @Suppress("KotlinConstantConditions")
     override fun onCreate() {
         super.onCreate()
+
+        CrashReport.install(this)
 
         startKoin {
             androidLogger()

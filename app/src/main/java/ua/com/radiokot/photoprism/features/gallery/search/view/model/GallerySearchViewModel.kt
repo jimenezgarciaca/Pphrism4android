@@ -194,6 +194,17 @@ class GallerySearchViewModel(
         }
     }
 
+    /**
+     * Opens the search configuration from outside the search bar,
+     * for example from the bottom navigation.
+     * Does nothing if it is already open, as switching twice is not allowed.
+     */
+    fun onExternalSearchRequested() {
+        if (stateSubject.value !is State.Configuring) {
+            onSearchSummaryClicked()
+        }
+    }
+
     fun onSearchSummaryClicked() {
         // On TV, do not switch to configuring as the search is configured on a separate screen.
         if (tvDetector.isRunningOnTv) {

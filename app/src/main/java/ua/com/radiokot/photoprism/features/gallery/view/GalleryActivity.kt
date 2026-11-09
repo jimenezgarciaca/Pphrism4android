@@ -82,6 +82,7 @@ import ua.com.radiokot.photoprism.features.webview.view.WebViewActivity
 import ua.com.radiokot.photoprism.util.AsyncRecycledViewPoolInitializer
 import ua.com.radiokot.photoprism.view.ErrorView
 import java.util.concurrent.TimeUnit
+import ua.com.radiokot.photoprism.util.CrashReport
 import kotlin.math.ceil
 import kotlin.math.roundToInt
 
@@ -213,6 +214,10 @@ class GalleryActivity : BaseActivity() {
         rootView = ActivityGalleryBinding.inflate(layoutInflater)
         view = IncludeActivityGalleryContentBinding.bind(rootView.contentLayout)
         setContentView(rootView.root)
+
+        if (savedInstanceState == null) {
+            offerLastCrashReport()
+        }
 
         subscribeToData()
         subscribeToEvents()
@@ -767,7 +772,9 @@ class GalleryActivity : BaseActivity() {
                     bottomNavigation = bottomNavigation,
                     contentLayout = rootView.contentLayout,
                     collections = view.collectionsView,
-                    onSearchClicked = view.searchView::show,
+                    // The search must be opened through the view model,
+                    // otherwise its state does not match the open view.
+                    onSearchClicked = viewModel.searchViewModel::onExternalSearchRequested,
                     onPhotosReselected = {
                         view.galleryRecyclerView.smoothScrollToPosition(0)
                     },
@@ -842,6 +849,30 @@ class GalleryActivity : BaseActivity() {
      * Pinching the grid changes its scale one step at a time:
      * spreading the fingers makes the items bigger, pinching makes them smaller.
      */
+    /**
+     * If the app crashed last time, offers to share the report.
+     */
+    private fun offerLastCrashReport() {
+        val report = CrashReport.consume(this)
+            ?: return
+
+        MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.crash_report_title)
+            .setMessage(R.string.crash_report_message)
+            .setPositiveButton(R.string.share) { _, _ ->
+                val intent = Intent(Intent.ACTION_SEND)
+                    .setType("text/plain")
+                    .putExtra(Intent.EXTRA_TEXT, report)
+                try {
+                    startActivity(Intent.createChooser(intent, getString(R.string.share)))
+                } catch (_: Exception) {
+                    // No app to share with.
+                }
+            }
+            .setNegativeButton(R.string.cancel, null)
+            .show()
+    }
+
     private fun initPinchToScale() {
         val scaleDetector = ScaleGestureDetector(
             this,
