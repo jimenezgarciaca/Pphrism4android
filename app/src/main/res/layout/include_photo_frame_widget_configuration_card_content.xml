@@ -31,7 +31,7 @@
                 android:gravity="center_horizontal"
                 android:text="@string/photo_frame_widget_name"
                 android:textAppearance="@style/TextAppearance.Material3.HeadlineMedium"
-                app:drawableTopCompat="@mipmap/ic_launcher"
+                app:drawableTopCompat="@mipmap/splash_logo"
                 app:layout_constraintTop_toTopOf="parent" />
 
             <LinearLayout

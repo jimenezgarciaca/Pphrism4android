@@ -3,6 +3,11 @@
 Versiones de Pphrism. Los cambios del proyecto original (Gallery for PhotoPrism, hasta la versión 1.47.1) están en el historial de git.
 
 
+## 0.1.1
+
+- Corregido el cierre al arrancar: la pantalla de arranque usaba el icono adaptativo como imagen de mapa de bits, lo que Android no admite desde la versión 8. Vuelve a tener su propio logo en PNG.
+
+
 ## 0.1.0
 
 Primera versión del fork.
