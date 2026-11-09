@@ -18,6 +18,10 @@ class GalleryListItemDiffCallback : DiffCallback<GalleryListItem> {
                         && oldItem.isFavorite == newItem.isFavorite
                         && oldItem.thumbnailUrl == newItem.thumbnailUrl
 
+            // The place of a day may change as more items of that day are loaded.
+            oldItem is GalleryListItem.Header && newItem is GalleryListItem.Header ->
+                oldItem.place == newItem.place
+
             else ->
                 true
         }

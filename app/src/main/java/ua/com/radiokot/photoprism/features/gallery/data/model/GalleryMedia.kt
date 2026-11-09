@@ -57,6 +57,10 @@ class GalleryMedia(
     val latLng: LatLngPair?,
     val hash: String,
     files: List<File>,
+    /**
+     * Name of the place (city) where the media was taken, if known.
+     */
+    val placeName: String? = null,
 ) {
 
     /**
@@ -149,6 +153,9 @@ class GalleryMedia(
                         null,
                 files = files,
                 hash = source.hash,
+                // PhotoPrism marks an unknown place with "Unknown".
+                placeName = source.placeCity
+                    ?.takeIf { it.isNotBlank() && it != "Unknown" },
                 panoramaProjection = when (source.projection) {
                     "equirectangular" -> PanoramaProjection.Equirect
                     else -> null

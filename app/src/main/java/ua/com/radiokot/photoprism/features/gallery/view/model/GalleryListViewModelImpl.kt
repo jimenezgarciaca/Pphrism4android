@@ -159,6 +159,27 @@ class GalleryListViewModelImpl(
             currentState is State.Selecting && currentState.allowMultiple
         val onlyGroupByMonths = itemScale == GalleryItemScale.TINY
 
+        // The most frequent place of each day,
+        // by the index of the first item of that day.
+        val dayPlaceByFirstIndex = mutableMapOf<Int, String>()
+        if (addDateHeaders && !onlyGroupByMonths) {
+            var dayStart = 0
+            for (i in 1..galleryMediaList.size) {
+                if (i == galleryMediaList.size
+                    || !galleryMediaList[i].takenAtLocal
+                        .isSameDayAs(galleryMediaList[dayStart].takenAtLocal)
+                ) {
+                    (dayStart until i)
+                        .mapNotNull { galleryMediaList[it].placeName }
+                        .groupingBy { it }
+                        .eachCount()
+                        .maxByOrNull { it.value }
+                        ?.also { dayPlaceByFirstIndex[dayStart] = it.key }
+                    dayStart = i
+                }
+            }
+        }
+
         val newItemList = buildList(galleryMediaList.size) {
             galleryMediaList.forEachIndexed { i, galleryMedia ->
                 val takenAtLocal = galleryMedia.takenAtLocal
@@ -193,13 +214,17 @@ class GalleryListViewModelImpl(
                     if (!onlyGroupByMonths
                         && (i == 0 || !takenAtLocal.isSameDayAs(galleryMediaList[i - 1].takenAtLocal))
                     ) {
+                        val dayPlace = dayPlaceByFirstIndex[i]
                         add(
                             if (takenAtLocal.isSameDayAs(currentLocalDate))
-                                GalleryListItem.Header.today()
+                                GalleryListItem.Header.today(
+                                    place = dayPlace,
+                                )
                             else
                                 GalleryListItem.Header.day(
                                     localDate = takenAtLocal,
                                     withYear = !takenAtLocal.isSameYearAs(currentLocalDate),
+                                    place = dayPlace,
                                 )
                         )
                     }

@@ -284,6 +284,10 @@ sealed class GalleryListItem : AbstractItem<ViewHolder>() {
         private val value: Value,
         @LayoutRes
         override val layoutRes: Int,
+        /**
+         * Place shown next to a day, for example the city most photos were taken in.
+         */
+        val place: String? = null,
     ) : GalleryListItem() {
         override val type: Int = layoutRes
         override var identifier: Long = value.identifier
@@ -329,7 +333,7 @@ sealed class GalleryListItem : AbstractItem<ViewHolder>() {
             private val headerTextView = itemView as TextView
 
             override fun bindView(item: Header, payloads: List<Any>) {
-                headerTextView.text = when (val value = item.value) {
+                val dateText = when (val value = item.value) {
                     Value.Today ->
                         itemView.resources.getString(R.string.today)
 
@@ -345,6 +349,12 @@ sealed class GalleryListItem : AbstractItem<ViewHolder>() {
                         else
                             monthDateFormat.format(value.localDate).capitalized()
                 }
+                val place = item.place
+                headerTextView.text =
+                    if (place != null)
+                        "$dateText · $place"
+                    else
+                        dateText
             }
 
             override fun unbindView(item: Header) {
@@ -353,20 +363,25 @@ sealed class GalleryListItem : AbstractItem<ViewHolder>() {
         }
 
         companion object {
-            fun today() = Header(
+            fun today(
+                place: String? = null,
+            ) = Header(
                 value = Value.Today,
                 layoutRes = R.layout.list_item_gallery_small_header,
+                place = place,
             )
 
             fun day(
                 localDate: LocalDate,
                 withYear: Boolean,
+                place: String? = null,
             ) = Header(
                 value = Value.Date.Day(
                     localDate = localDate,
                     withYear = withYear,
                 ),
                 layoutRes = R.layout.list_item_gallery_small_header,
+                place = place,
             )
 
             fun month(
