@@ -296,7 +296,8 @@ class PreferencesFragment :
         }
 
         if (featureFlags.hasMap) {
-            requirePreference(R.string.pk_map).isVisible = true
+            // Pphrism: the map style setting is hidden.
+            requirePreference(R.string.pk_map).isVisible = false
             with(requirePreference(R.string.pk_custom_map_style)) {
                 this as EditTextPreference
                 setOnBindEditTextListener { editText ->

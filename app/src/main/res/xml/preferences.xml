@@ -36,6 +36,7 @@
         app:title="@string/viewing_preferences">
 
         <ListPreference
+            app:isPreferenceVisible="false"
             app:iconSpaceReserved="false"
             app:key="@string/pk_gallery_item_scale"
             app:persistent="false"
@@ -50,6 +51,7 @@
             app:title="@string/slideshow_speed_preference" />
 
         <ListPreference
+            app:isPreferenceVisible="false"
             app:iconSpaceReserved="false"
             app:key="@string/pk_raw_sharing_mode"
             app:persistent="false"
@@ -57,6 +59,7 @@
             app:title="@string/raw_sharing_preference" />
 
         <SwitchPreferenceCompat
+            app:isPreferenceVisible="false"
             app:iconSpaceReserved="false"
             app:key="@string/pk_live_photos_as_images"
             app:persistent="false"
@@ -66,6 +69,7 @@
     </PreferenceCategory>
 
     <PreferenceCategory
+        app:isPreferenceVisible="false"
         app:iconSpaceReserved="false"
         app:title="@string/download_preferences">
 
@@ -95,6 +99,7 @@
     </PreferenceCategory>
 
     <PreferenceCategory
+        app:isPreferenceVisible="false"
         app:iconSpaceReserved="false"
         app:title="@string/search_preferences">
 
@@ -126,6 +131,7 @@
     </PreferenceCategory>
 
     <PreferenceCategory
+        app:isPreferenceVisible="false"
         app:iconSpaceReserved="false"
         app:title="@string/bookmarks_preferences">
 
@@ -145,6 +151,7 @@
     </PreferenceCategory>
 
     <PreferenceCategory
+            app:isPreferenceVisible="false"
         app:iconSpaceReserved="false"
         app:key="@string/pk_map"
         app:title="@string/map">
@@ -162,6 +169,7 @@
         app:title="@string/about">
 
         <Preference
+            app:isPreferenceVisible="false"
             app:iconSpaceReserved="false"
             app:key="@string/pk_guides"
             app:persistent="false"
