@@ -29,6 +29,8 @@ import ua.com.radiokot.photoprism.features.gallery.data.model.SearchConfig
 import ua.com.radiokot.photoprism.features.gallery.data.storage.SimpleGalleryMediaRepository
 import ua.com.radiokot.photoprism.features.gallery.search.view.model.GallerySearchViewModel
 import ua.com.radiokot.photoprism.util.BackPressActionsStack
+import ua.com.radiokot.photoprism.features.people.data.model.Person
+import ua.com.radiokot.photoprism.features.labels.data.model.Label
 
 class GalleryViewModel(
     private val galleryMediaRepositoryFactory: SimpleGalleryMediaRepository.Factory,
@@ -564,6 +566,33 @@ class GalleryViewModel(
         )
     }
 
+    fun onSearchHomePersonClicked(person: Person) {
+        eventsSubject.onNext(
+            Event.OpenGallery(
+                title = person.name,
+                repositoryParams = SimpleGalleryMediaRepository.Params(
+                    searchConfig = getStateDefaultSearchConfig().copy(
+                        personIds = setOf(person.id),
+                    ),
+                ),
+            )
+        )
+    }
+
+    fun onSearchHomeLabelClicked(label: Label) {
+        eventsSubject.onNext(
+            Event.OpenGallery(
+                title = label.name,
+                repositoryParams = SimpleGalleryMediaRepository.Params(
+                    searchConfig = SearchConfig.forLabel(
+                        labelSlug = label.slug,
+                        base = getStateDefaultSearchConfig(),
+                    ),
+                ),
+            )
+        )
+    }
+
     fun onPeopleClicked() {
         eventsSubject.onNext(Event.OpenPeople)
     }
@@ -898,6 +927,16 @@ class GalleryViewModel(
         ) : Event
 
         object OpenPeople : Event
+
+        /**
+         * Opens a gallery of the given content, e.g. a person or a category.
+         *
+         * @param title the title, if known
+         */
+        class OpenGallery(
+            val title: String?,
+            val repositoryParams: SimpleGalleryMediaRepository.Params,
+        ) : Event
 
         class OpenFilteredCollection(
             val collection: FilteredCollection,

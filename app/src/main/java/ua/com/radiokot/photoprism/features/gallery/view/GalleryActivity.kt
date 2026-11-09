@@ -87,6 +87,7 @@ import kotlin.math.ceil
 import kotlin.math.roundToInt
 import ua.com.radiokot.photoprism.features.gallery.view.model.FilteredCollection
 import ua.com.radiokot.photoprism.features.people.view.PeopleSelectionActivity
+import ua.com.radiokot.photoprism.features.gallery.search.view.model.GallerySearchViewModel
 
 class GalleryActivity : BaseActivity() {
     private lateinit var rootView: ActivityGalleryBinding
@@ -140,6 +141,12 @@ class GalleryActivity : BaseActivity() {
     }
     private val dragSelectionView: GalleryDragSelectionView by lazy {
         GalleryDragSelectionView(
+            viewModel = viewModel,
+            lifecycleOwner = this,
+        )
+    }
+    private val searchHome: GallerySearchHomeView by lazy {
+        GallerySearchHomeView(
             viewModel = viewModel,
             lifecycleOwner = this,
         )
@@ -429,6 +436,20 @@ class GalleryActivity : BaseActivity() {
                 is GalleryViewModel.Event.OpenFavorites -> {
                     openFavorites(
                         repositoryParams = event.repositoryParams,
+                    )
+                }
+
+                is GalleryViewModel.Event.OpenGallery -> {
+                    proxyOkResultLauncher.launch(
+                        Intent(this, GallerySingleRepositoryActivity::class.java)
+                            .putExtras(intent.extras ?: Bundle())
+                            .putExtras(
+                                GallerySingleRepositoryActivity.getBundle(
+                                    title = event.title ?: getString(R.string.people),
+                                    repositoryParams = event.repositoryParams,
+                                )
+                            )
+                            .setAction(intent.action)
                     )
                 }
 
@@ -784,17 +805,26 @@ class GalleryActivity : BaseActivity() {
 
         when {
             bottomNavigation != null -> {
+                searchHome.init(view.searchHomeView)
                 initWithBottomNavigation(
                     bottomNavigation = bottomNavigation,
                     contentLayout = rootView.contentLayout,
+                    appBarLayout = view.appBarLayout,
                     collections = view.collectionsView,
-                    // The search must be opened through the view model,
-                    // otherwise its state does not match the open view.
-                    onSearchClicked = viewModel.searchViewModel::onExternalSearchRequested,
+                    searchHome = view.searchHomeView,
+                    onSearchHomeShown = searchHome::onShown,
                     onPhotosReselected = {
                         view.galleryRecyclerView.smoothScrollToPosition(0)
                     },
                 )
+
+                // An applied search shows its results in the photos,
+                // so the search page must give way.
+                viewModel.searchViewModel.state.subscribe(this@GalleryActivity) { state ->
+                    if (state is GallerySearchViewModel.State.Applied) {
+                        showPhotosTab()
+                    }
+                }
             }
 
             navigationRail != null -> {

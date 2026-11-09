@@ -18,11 +18,14 @@ import ua.com.radiokot.photoprism.databinding.ListItemGalleryCollectionEntryBind
 import ua.com.radiokot.photoprism.databinding.ViewGalleryCollectionsBinding
 import ua.com.radiokot.photoprism.extension.barsAndCutout
 import ua.com.radiokot.photoprism.features.gallery.view.model.GalleryViewModel
+import com.google.android.material.appbar.AppBarLayout
+import ua.com.radiokot.photoprism.databinding.ViewGallerySearchHomeBinding
 
 class GalleryNavigationView(
     private val viewModel: GalleryViewModel,
 ) {
     private var onBackPressed: (() -> Unit)? = null
+    private var showPhotos: (() -> Unit)? = null
     val backPressedCallback: OnBackPressedCallback =
         object : OnBackPressedCallback(false) {
             override fun handleOnBackPressed() {
@@ -32,49 +35,53 @@ class GalleryNavigationView(
 
     /**
      * Phone layout: bottom navigation with Photos, Collections and Search.
-     * Collections is a page shown over the gallery,
-     * Search opens the search view and keeps Photos selected.
+     * Collections is a page shown over the gallery.
+     * Search is a page shown under the search bar, which stays on top.
      */
     fun initWithBottomNavigation(
         bottomNavigation: BottomNavigationView,
         contentLayout: View,
+        appBarLayout: AppBarLayout,
         collections: ViewGalleryCollectionsBinding,
-        onSearchClicked: () -> Unit,
+        searchHome: ViewGallerySearchHomeBinding,
+        onSearchHomeShown: () -> Unit,
         onPhotosReselected: () -> Unit,
     ) {
         initCollections(collections)
 
-        fun selectPhotosTab() {
+        fun showPage(
+            isCollectionsVisible: Boolean,
+            isSearchHomeVisible: Boolean,
+        ) {
+            collections.root.isVisible = isCollectionsVisible
+            searchHome.root.isVisible = isSearchHomeVisible
+            backPressedCallback.isEnabled = isCollectionsVisible || isSearchHomeVisible
+        }
+
+        showPhotos = {
+            showPage(isCollectionsVisible = false, isSearchHomeVisible = false)
             bottomNavigation.menu.findItem(R.id.photos_tab).isChecked = true
         }
-
-        fun setCollectionsVisible(isVisible: Boolean) {
-            collections.root.isVisible = isVisible
-            backPressedCallback.isEnabled = isVisible
-        }
-
-        onBackPressed = {
-            setCollectionsVisible(false)
-            selectPhotosTab()
-        }
+        onBackPressed = showPhotos
 
         bottomNavigation.setOnItemSelectedListener { item ->
             when (item.itemId) {
                 R.id.photos_tab -> {
-                    setCollectionsVisible(false)
+                    showPage(isCollectionsVisible = false, isSearchHomeVisible = false)
                     true
                 }
 
                 R.id.collections_tab -> {
-                    setCollectionsVisible(true)
+                    showPage(isCollectionsVisible = true, isSearchHomeVisible = false)
                     true
                 }
 
                 R.id.search_tab -> {
-                    setCollectionsVisible(false)
-                    selectPhotosTab()
-                    onSearchClicked()
-                    false
+                    // The search bar is on top of the page, it must be fully shown.
+                    appBarLayout.setExpanded(true, false)
+                    showPage(isCollectionsVisible = false, isSearchHomeVisible = true)
+                    onSearchHomeShown()
+                    true
                 }
 
                 else ->
@@ -105,6 +112,13 @@ class GalleryNavigationView(
                 .build()
         }
 
+        // The search page starts under the app bar, which includes the status bar.
+        appBarLayout.addOnLayoutChangeListener { appBar, _, _, _, _, _, _, _, _ ->
+            if (searchHome.root.paddingTop != appBar.bottom) {
+                searchHome.root.updatePadding(top = appBar.bottom)
+            }
+        }
+
         ViewCompat.setOnApplyWindowInsetsListener(collections.root) { view, insets ->
             val safeContent = insets.barsAndCutout()
             view.updatePadding(
@@ -114,6 +128,13 @@ class GalleryNavigationView(
             )
             insets
         }
+    }
+
+    /**
+     * Shows the photos, closing the Collections or Search page if open.
+     */
+    fun showPhotosTab() {
+        showPhotos?.invoke()
     }
 
     fun initWithRail(
