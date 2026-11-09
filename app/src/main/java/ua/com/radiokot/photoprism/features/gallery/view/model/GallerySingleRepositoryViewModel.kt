@@ -70,10 +70,6 @@ class GallerySingleRepositoryViewModel(
         switchToViewing()
     }
 
-    init {
-        listViewModel.addDateHeaders = false
-    }
-
     fun initSelectionForAppOnce(
         repositoryParams: SimpleGalleryMediaRepository.Params,
         allowMultiple: Boolean,
