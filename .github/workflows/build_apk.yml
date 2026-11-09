@@ -1,4 +1,4 @@
-name: Build debug APK
+name: Build APK
 
 on:
   push:
@@ -22,10 +22,12 @@ jobs:
           java-version: ${{ env.java_version }}
           distribution: temurin
 
-      - name: Build debug APK
+      # Release: shrunk by R8 but not obfuscated, so crash reports stay readable.
+      # Signed with the repository key, like the debug builds.
+      - name: Build release APK
         run: |
           set -o pipefail
-          ./gradlew app:assembleDebug --stacktrace 2>&1 | tee build.log
+          ./gradlew app:assembleRelease --stacktrace 2>&1 | tee build.log
 
       # The build log is not reachable from outside GitHub, so on failure
       # the relevant error lines are published as annotations.
@@ -42,6 +44,6 @@ jobs:
       - name: Upload the APK
         uses: actions/upload-artifact@v7
         with:
-          path: app/build/outputs/apk/debug/*.apk
+          path: app/build/outputs/apk/release/*.apk
           if-no-files-found: error
           archive: false

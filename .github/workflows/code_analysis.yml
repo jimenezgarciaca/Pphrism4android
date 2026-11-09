@@ -31,8 +31,8 @@ jobs:
 
       - name: Compile and collect Kotlin warnings
         run: |
-          ./gradlew app:compileDebugKotlin --rerun-tasks 2>&1 | tee compile.log || true
-          grep -E '^w: ' compile.log | sed 's#file://[^ ]*/app/src/#app/src/#' > kotlin-warnings.txt || true
+          ./gradlew app:compileDebugKotlin --rerun-tasks --no-configuration-cache 2>&1 | tee compile.log || true
+          grep -E '(^| )w: |warning:' compile.log | sed 's#file://[^ ]*/app/src/#app/src/#' > kotlin-warnings.txt || true
 
       - name: Run Android Lint
         run: |
@@ -69,6 +69,7 @@ jobs:
           mkdir -p /tmp/results
           cp kotlin-warnings.txt lint-summary.txt /tmp/results/
           tail -60 lint.log > /tmp/results/lint-tail.log || true
+          tail -60 compile.log > /tmp/results/compile-tail.log || true
           cd /tmp/results
           git init -q -b analysis-results
           git config user.name "github-actions"
