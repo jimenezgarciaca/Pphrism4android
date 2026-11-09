@@ -17,7 +17,6 @@ import androidx.core.view.doOnPreDraw
 import androidx.core.view.forEach
 import androidx.core.view.isInvisible
 import androidx.core.view.updatePadding
-import androidx.drawerlayout.widget.DrawerLayout
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.GridLayoutManager.SpanSizeLookup
@@ -757,18 +756,20 @@ class GalleryActivity : BaseActivity() {
     }
 
     private fun initNavigation() = with(navigationView) {
-        val drawerLayout = rootView.root as? DrawerLayout
-        val navigationView = rootView.navigationView
+        val bottomNavigation = rootView.bottomNavigation
         val navigationRail = rootView.navigationRail
 
         when {
-            drawerLayout != null && navigationView != null -> {
-                initWithDrawer(
-                    drawerLayout = drawerLayout,
-                    navigationView = navigationView,
-                    searchBarView = searchBarView,
+            bottomNavigation != null -> {
+                initWithBottomNavigation(
+                    bottomNavigation = bottomNavigation,
+                    contentLayout = rootView.contentLayout,
+                    collections = view.collectionsView,
+                    onSearchClicked = view.searchView::show,
+                    onPhotosReselected = {
+                        view.galleryRecyclerView.smoothScrollToPosition(0)
+                    },
                 )
-                searchBarView.setFocusLeftView(navigationView)
             }
 
             navigationRail != null -> {

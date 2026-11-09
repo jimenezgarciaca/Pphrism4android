@@ -4,60 +4,115 @@ import android.view.Menu
 import android.view.MenuItem
 import android.view.View
 import androidx.activity.OnBackPressedCallback
+import androidx.annotation.DrawableRes
+import androidx.annotation.StringRes
+import androidx.core.graphics.Insets
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.isVisible
 import androidx.core.view.updatePadding
-import androidx.drawerlayout.widget.DrawerLayout
-import androidx.drawerlayout.widget.DrawerLayout.SimpleDrawerListener
-import com.google.android.material.navigation.NavigationView
+import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.google.android.material.navigationrail.NavigationRailView
 import ua.com.radiokot.photoprism.R
+import ua.com.radiokot.photoprism.databinding.ListItemGalleryCollectionEntryBinding
+import ua.com.radiokot.photoprism.databinding.ViewGalleryCollectionsBinding
 import ua.com.radiokot.photoprism.extension.barsAndCutout
-import ua.com.radiokot.photoprism.features.gallery.search.view.GallerySearchBarView
 import ua.com.radiokot.photoprism.features.gallery.view.model.GalleryViewModel
 
 class GalleryNavigationView(
     private val viewModel: GalleryViewModel,
 ) {
-    private var closeDrawer: (() -> Unit)? = null
+    private var onBackPressed: (() -> Unit)? = null
     val backPressedCallback: OnBackPressedCallback =
         object : OnBackPressedCallback(false) {
             override fun handleOnBackPressed() {
-                closeDrawer?.invoke()
+                onBackPressed?.invoke()
             }
         }
 
-    fun initWithDrawer(
-        drawerLayout: DrawerLayout,
-        navigationView: NavigationView,
-        searchBarView: GallerySearchBarView,
+    /**
+     * Phone layout: bottom navigation with Photos, Collections and Search.
+     * Collections is a page shown over the gallery,
+     * Search opens the search view and keeps Photos selected.
+     */
+    fun initWithBottomNavigation(
+        bottomNavigation: BottomNavigationView,
+        contentLayout: View,
+        collections: ViewGalleryCollectionsBinding,
+        onSearchClicked: () -> Unit,
+        onPhotosReselected: () -> Unit,
     ) {
-        initMenu(
-            navigationMenu = navigationView.menu,
-            onItemClicked = drawerLayout::close,
-        )
+        initCollections(collections)
 
-        searchBarView.addNavigationMenuIcon {
-            drawerLayout.openDrawer(navigationView, true)
+        fun selectPhotosTab() {
+            bottomNavigation.menu.findItem(R.id.photos_tab).isChecked = true
         }
 
-        // Close the drawer on back press
-        // if a significant part of it is visible.
-        closeDrawer = drawerLayout::closeDrawers
-        drawerLayout.addDrawerListener(object : SimpleDrawerListener() {
-            override fun onDrawerSlide(drawerView: View, slideOffset: Float) {
-                backPressedCallback.isEnabled = slideOffset >= 0.4f
-            }
-        })
+        fun setCollectionsVisible(isVisible: Boolean) {
+            collections.root.isVisible = isVisible
+            backPressedCallback.isEnabled = isVisible
+        }
 
-        ViewCompat.setOnApplyWindowInsetsListener(navigationView) { _, insets ->
+        onBackPressed = {
+            setCollectionsVisible(false)
+            selectPhotosTab()
+        }
+
+        bottomNavigation.setOnItemSelectedListener { item ->
+            when (item.itemId) {
+                R.id.photos_tab -> {
+                    setCollectionsVisible(false)
+                    true
+                }
+
+                R.id.collections_tab -> {
+                    setCollectionsVisible(true)
+                    true
+                }
+
+                R.id.search_tab -> {
+                    setCollectionsVisible(false)
+                    selectPhotosTab()
+                    onSearchClicked()
+                    false
+                }
+
+                else ->
+                    false
+            }
+        }
+
+        bottomNavigation.setOnItemReselectedListener { item ->
+            if (item.itemId == R.id.photos_tab) {
+                onPhotosReselected()
+            }
+        }
+
+        // The bottom navigation takes care of the bottom system bar,
+        // so the content above it must not reserve space for it.
+        ViewCompat.setOnApplyWindowInsetsListener(contentLayout) { _, insets ->
+            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            val navigationBars = insets.getInsets(WindowInsetsCompat.Type.navigationBars())
+            WindowInsetsCompat.Builder(insets)
+                .setInsets(
+                    WindowInsetsCompat.Type.systemBars(),
+                    Insets.of(systemBars.left, systemBars.top, systemBars.right, 0)
+                )
+                .setInsets(
+                    WindowInsetsCompat.Type.navigationBars(),
+                    Insets.of(navigationBars.left, navigationBars.top, navigationBars.right, 0)
+                )
+                .build()
+        }
+
+        ViewCompat.setOnApplyWindowInsetsListener(collections.root) { view, insets ->
             val safeContent = insets.barsAndCutout()
-            navigationView.updatePadding(
+            view.updatePadding(
                 top = safeContent.top,
                 left = safeContent.left,
-                bottom = safeContent.bottom,
+                right = safeContent.right,
             )
-            WindowInsetsCompat.CONSUMED
+            insets
         }
     }
 
@@ -66,6 +121,57 @@ class GalleryNavigationView(
     ) {
         initMenu(
             navigationMenu = navigationRail.menu,
+        )
+    }
+
+    private fun initCollections(collections: ViewGalleryCollectionsBinding) = with(collections) {
+        fun ListItemGalleryCollectionEntryBinding.bind(
+            @DrawableRes iconRes: Int,
+            @StringRes titleRes: Int,
+            isVisible: Boolean = true,
+            onClicked: () -> Unit,
+        ) {
+            root.isVisible = isVisible
+            iconImageView.setImageResource(iconRes)
+            titleTextView.setText(titleRes)
+            root.setOnClickListener { onClicked() }
+        }
+
+        albumsEntry.bind(
+            iconRes = R.drawable.ic_album,
+            titleRes = R.string.albums,
+            onClicked = viewModel::onAlbumsClicked,
+        )
+        favoritesEntry.bind(
+            iconRes = R.drawable.ic_favorite,
+            titleRes = R.string.favorites,
+            onClicked = viewModel::onFavoritesClicked,
+        )
+        placesEntry.bind(
+            iconRes = R.drawable.ic_map,
+            titleRes = R.string.map,
+            isVisible = viewModel.canSeePlaces,
+            onClicked = viewModel::onPlacesClicked,
+        )
+        calendarEntry.bind(
+            iconRes = R.drawable.ic_calendar,
+            titleRes = R.string.calendar,
+            onClicked = viewModel::onCalendarClicked,
+        )
+        labelsEntry.bind(
+            iconRes = R.drawable.ic_label,
+            titleRes = R.string.labels,
+            onClicked = viewModel::onLabelsClicked,
+        )
+        foldersEntry.bind(
+            iconRes = R.drawable.ic_folder,
+            titleRes = R.string.folders,
+            onClicked = viewModel::onFoldersClicked,
+        )
+        preferencesEntry.bind(
+            iconRes = R.drawable.ic_gear,
+            titleRes = R.string.preferences,
+            onClicked = viewModel::onPreferencesClicked,
         )
     }
 

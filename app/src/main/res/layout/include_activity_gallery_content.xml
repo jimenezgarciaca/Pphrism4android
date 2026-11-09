@@ -56,6 +56,12 @@
 
     </com.google.android.material.appbar.AppBarLayout>
 
+    <!-- Shown over the gallery when the "Collections" tab is selected.
+    Must be placed before the SearchView and the selection views. -->
+    <include
+        android:id="@+id/collections_view"
+        layout="@layout/view_gallery_collections" />
+
     <!-- Invisible visibility is important for this FAB.
     Without it there is no initial show animation.
     It also must be placed before the SearchView -->
