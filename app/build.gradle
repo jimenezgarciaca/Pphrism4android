@@ -28,7 +28,7 @@ android {
         //noinspection OldTargetApi
         targetSdk 36
 
-        applicationId "ua.com.radiokot.photoprism"
+        applicationId "io.github.jimenezgarciaca.pphrism"
         versionCode 73
         versionName "1.47.1"
 
@@ -46,6 +46,15 @@ android {
     }
 
     signingConfigs {
+        // Fixed debug key kept in this private repository, so every CI build
+        // can be installed over the previous one without uninstalling.
+        debug {
+            storeFile file("debug.keystore")
+            storePassword "android"
+            keyAlias "androiddebugkey"
+            keyPassword "android"
+        }
+
         ci {
             storeFile ciSigningKeystoreFile
             storePassword "ci"

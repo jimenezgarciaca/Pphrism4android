@@ -2,7 +2,6 @@
     <!-- Turkish -->
     <string name="language_code">tr</string>
     <string name="script_code" />
-    <string name="app_name">PhotoPrism Galeri</string>
 
     <string name="media_type_image">Resim</string>
     <string name="media_type_animated">Animasyon</string>
