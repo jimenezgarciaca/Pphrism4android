@@ -232,6 +232,15 @@
     <string name="photo_frame_widget_description">Shows a random photo changed once every few hours</string>
     <string name="photos">Photos</string>
     <string name="collections">Collections</string>
+    <string name="crash_report_title">The app closed unexpectedly</string>
+    <string name="crash_report_message">A report of the error was saved. Share it to help find the cause.</string>
+    <string name="info">Info</string>
+    <string name="info_date">Date</string>
+    <string name="info_file">File</string>
+    <string name="info_resolution">Resolution</string>
+    <string name="info_duration">Duration</string>
+    <string name="info_location">Location</string>
+    <string name="open_in_maps">Open in maps</string>
     <string name="photo_frame_widget_configuration_all_photos_to_show">Show all photos</string>
     <string name="photo_frame_widget_configuration_shape">Shape</string>
     <string name="photo_frame_widget_configuration_show_date">Date</string>

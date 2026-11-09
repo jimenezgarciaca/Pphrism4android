@@ -67,6 +67,14 @@
         tools:ignore="PrivateResource" />
 
     <item
+        android:id="@+id/info"
+        android:icon="@drawable/ic_info"
+        android:title="@string/info"
+        app:iconTint="?colorOnSurfaceVariant"
+        app:showAsAction="ifRoom"
+        tools:ignore="PrivateResource" />
+
+    <item
         android:id="@+id/photos_nearby"
         android:icon="@drawable/ic_map"
         android:title="@string/see_photos_nearby_action"

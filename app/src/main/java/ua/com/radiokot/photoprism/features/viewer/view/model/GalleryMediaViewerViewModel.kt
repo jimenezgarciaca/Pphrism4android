@@ -248,6 +248,9 @@ class GalleryMediaViewerViewModel(
         }
     }
 
+    fun getMedia(position: Int): GalleryMedia? =
+        galleryMediaRepository.itemsList.getOrNull(position)
+
     fun onShareClicked(position: Int) {
         val item = galleryMediaRepository.itemsList.getOrNull(position)
 

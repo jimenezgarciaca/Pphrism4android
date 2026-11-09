@@ -3,6 +3,15 @@ package ua.com.radiokot.photoprism.features.viewer.view
 import android.Manifest
 import android.annotation.SuppressLint
 import android.content.Intent
+import android.net.Uri
+import android.widget.LinearLayout
+import android.widget.TextView
+import androidx.annotation.StringRes
+import androidx.core.widget.NestedScrollView
+import androidx.core.widget.TextViewCompat
+import com.google.android.material.bottomsheet.BottomSheetDialog
+import com.google.android.material.button.MaterialButton
+import java.util.Locale
 import android.os.Bundle
 import android.util.Size
 import android.view.KeyEvent
@@ -133,6 +142,7 @@ class MediaViewerActivity : BaseActivity() {
                 resources.getDimensionPixelSize(R.dimen.swipe_to_dismiss_distance_threshold)
         }
     }
+    private var isInfoOpenedBySwipe = false
     private val swipeDirectionDetector: SwipeDirectionDetector by lazy {
         SwipeDirectionDetector(this)
     }
@@ -641,6 +651,11 @@ class MediaViewerActivity : BaseActivity() {
             true
         }
 
+        R.id.info -> {
+            showMediaInfo()
+            true
+        }
+
         R.id.photos_nearby -> {
             viewModel.onPhotosNearbyClicked(
                 position = view.viewPager.currentItem,
@@ -1146,6 +1161,9 @@ class MediaViewerActivity : BaseActivity() {
     // Swipe to dismiss happens here.
     override fun dispatchTouchEvent(event: MotionEvent): Boolean {
         swipeDirectionDetector.handleTouchEvent(event)
+        if (event.actionMasked == MotionEvent.ACTION_DOWN) {
+            isInfoOpenedBySwipe = false
+        }
 
         val zoomableView = this.zoomableView
         val isZoomed = zoomableView?.isZoomed == true
@@ -1160,6 +1178,19 @@ class MediaViewerActivity : BaseActivity() {
                     && !zoomableView.canPanHorizontally(-1)
                     || swipeDirectionDetector.detectedDirection == SwipeDirection.LEFT
                     && !zoomableView.canPanHorizontally(1)
+
+        // Swipe up opens the media info, once per gesture.
+        if (!isZoomed
+            && event.actionMasked == MotionEvent.ACTION_MOVE
+            && event.pointerCount == 1
+            && swipeDirectionDetector.detectedDirection == SwipeDirection.UP
+        ) {
+            if (!isInfoOpenedBySwipe) {
+                isInfoOpenedBySwipe = true
+                showMediaInfo()
+            }
+            return true
+        }
 
         // Do not allow swipe to dismiss if currently viewing a zoomed photo.
         if (!isZoomed && swipeToDismissHandler.shouldHandleTouch(event)) {
@@ -1176,6 +1207,104 @@ class MediaViewerActivity : BaseActivity() {
         }
 
         return super.dispatchTouchEvent(event)
+    }
+
+    /**
+     * Shows the details of the current media in a bottom sheet.
+     */
+    private fun showMediaInfo() {
+        val media = viewModel.getMedia(view.viewPager.currentItem)
+            ?: return
+
+        val density = resources.displayMetrics.density
+        val padding = (24 * density).roundToInt()
+        val content = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(padding, padding / 2, padding, padding)
+        }
+
+        fun addText(text: CharSequence, appearance: Int, topPaddingPx: Int = 0) {
+            content.addView(TextView(this).apply {
+                TextViewCompat.setTextAppearance(this, appearance)
+                setPadding(0, topPaddingPx, 0, 0)
+                setTextIsSelectable(true)
+                this.text = text
+            })
+        }
+
+        fun addRow(@StringRes labelRes: Int, value: String) {
+            addText(
+                text = getString(labelRes),
+                appearance = com.google.android.material.R.style.TextAppearance_Material3_LabelMedium,
+                topPaddingPx = (16 * density).roundToInt(),
+            )
+            addText(
+                text = value,
+                appearance = com.google.android.material.R.style.TextAppearance_Material3_BodyLarge,
+            )
+        }
+
+        addText(
+            text = media.title.ifBlank { getString(R.string.info) },
+            appearance = com.google.android.material.R.style.TextAppearance_Material3_TitleLarge,
+        )
+
+        addRow(
+            labelRes = R.string.info_date,
+            value = dateTimeYearDateFormat.format(media.takenAtLocal).capitalized(),
+        )
+
+        addRow(
+            labelRes = R.string.info_file,
+            value = media.originalFile.name + "\n" + media.originalFile.mimeType,
+        )
+
+        val megapixels = media.width.toDouble() * media.height / 1_000_000
+        addRow(
+            labelRes = R.string.info_resolution,
+            value = String.format(
+                Locale.getDefault(),
+                "%d × %d (%.1f MP)",
+                media.width,
+                media.height,
+                megapixels,
+            ),
+        )
+
+        media.latLng?.let { (lat, lng) ->
+            addRow(
+                labelRes = R.string.info_location,
+                value = String.format(Locale.ROOT, "%.5f, %.5f", lat, lng),
+            )
+            content.addView(
+                MaterialButton(
+                    this,
+                    null,
+                    com.google.android.material.R.attr.materialButtonOutlinedStyle
+                ).apply {
+                    setText(R.string.open_in_maps)
+                    setOnClickListener {
+                        try {
+                            startActivity(
+                                Intent(
+                                    Intent.ACTION_VIEW,
+                                    Uri.parse("geo:$lat,$lng?q=$lat,$lng")
+                                )
+                            )
+                        } catch (_: Exception) {
+                            // No maps app.
+                        }
+                    }
+                }
+            )
+        }
+
+        BottomSheetDialog(this).apply {
+            setContentView(NestedScrollView(this@MediaViewerActivity).apply {
+                addView(content)
+            })
+            show()
+        }
     }
 
     private fun onSwipeToDismissGoing() {
@@ -1214,9 +1343,9 @@ class MediaViewerActivity : BaseActivity() {
         private const val ALBUM_UID_KEY = "album-uid"
         private const val IS_PAGE_INDICATOR_ENABLED_KEY = "is-page-indicator-enabled"
 
+        // Swipe up opens the info instead.
         private val SWIPE_TO_DISMISS_DIRECTIONS = setOf(
             SwipeDirection.DOWN,
-            SwipeDirection.UP,
         )
 
         /**
