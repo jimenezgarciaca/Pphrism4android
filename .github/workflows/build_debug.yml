@@ -23,7 +23,21 @@ jobs:
           distribution: temurin
 
       - name: Build debug APK
-        run: ./gradlew app:assembleDebug --stacktrace
+        run: |
+          set -o pipefail
+          ./gradlew app:assembleDebug --stacktrace 2>&1 | tee build.log
+
+      # The build log is not reachable from outside GitHub, so on failure
+      # the relevant error lines are published as annotations.
+      - name: Report build errors
+        if: failure()
+        run: |
+          grep -E '^e: |error:|What went wrong|^> |Unresolved reference|FAILURE' build.log \
+            | grep -v '^> Task' \
+            | head -45 \
+            | while IFS= read -r line; do
+                printf '::error::%s\n' "${line//%/%25}"
+              done
 
       - name: Upload the APK
         uses: actions/upload-artifact@v7

@@ -134,10 +134,6 @@
             android:exported="false"
             android:resizeableActivity="true" />
 
-        <activity
-            android:name=".features.welcome.view.WelcomeActivity"
-            android:exported="false"
-            android:resizeableActivity="true" />
 
         <activity
             android:name=".features.gallery.search.albums.view.GallerySearchAlbumSelectionActivity"
@@ -172,31 +168,7 @@
             android:resizeableActivity="true"
             android:theme="@style/TranslucentGuideTheme" />
 
-        <activity
-            android:name=".features.ext.key.activation.view.KeyActivationActivity"
-            android:exported="true"
-            android:label="@string/key_activation_input_title"
-            android:launchMode="singleTask"
-            android:resizeableActivity="true"
-            android:windowSoftInputMode="stateAlwaysVisible|adjustResize">
 
-            <intent-filter>
-                <action android:name="android.intent.action.VIEW" />
-
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-
-                <data
-                    android:host="activate-key"
-                    android:scheme="@string/uri_scheme" />
-            </intent-filter>
-        </activity>
-
-        <activity
-            android:name=".features.ext.store.view.GalleryExtensionStoreActivity"
-            android:exported="false"
-            android:label="@string/extension_store_title"
-            android:resizeableActivity="true" />
 
         <activity
             android:name=".features.importt.view.ImportActivity"
@@ -253,11 +225,6 @@
             android:resizeableActivity="true"
             android:windowSoftInputMode="adjustResize" />
 
-        <activity
-            android:name=".features.ext.key.renewal.view.KeyRenewalActivity"
-            android:exported="false"
-            android:label="@string/key_renewal_title"
-            android:resizeableActivity="true" />
 
         <activity
             android:name=".features.labels.view.LabelsActivity"

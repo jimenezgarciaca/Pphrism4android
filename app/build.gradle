@@ -12,8 +12,6 @@ plugins {
     id "com.jaredsburrows.license"
 }
 
-def ciSigningKeystoreFile = project.file("ci-signing.jks")
-
 def fileProviderAuthority = ""
 
 android {
@@ -54,13 +52,6 @@ android {
             keyAlias "androiddebugkey"
             keyPassword "android"
         }
-
-        ci {
-            storeFile ciSigningKeystoreFile
-            storePassword "ci"
-            keyAlias "ci"
-            keyPassword "ci"
-        }
     }
 
     buildTypes {
@@ -82,34 +73,10 @@ android {
 
             debuggable false
 
-            if (ciSigningKeystoreFile.exists()) {
-                signingConfig signingConfigs.ci
-            } else {
-                signingConfig signingConfigs.debug
-            }
+            signingConfig signingConfigs.debug
 
             manifestPlaceholders.fileProviderAuthority = fileProviderAuthority
             buildConfigField 'String', 'FILE_PROVIDER_AUTHORITY', "\"" + fileProviderAuthority + "\""
-        }
-
-        releaseClone {
-            initWith release
-
-            applicationIdSuffix ".clone"
-            versionNameSuffix "+clone"
-
-            manifestPlaceholders.fileProviderAuthority = fileProviderAuthority + ".clone"
-            buildConfigField 'String', 'FILE_PROVIDER_AUTHORITY', "\"" + fileProviderAuthority + ".clone" + "\""
-
-            matchingFallbacks = ["release"]
-        }
-
-        releasePlay {
-            initWith release
-
-            versionNameSuffix "+play"
-
-            matchingFallbacks = ["release"]
         }
     }
 
@@ -151,7 +118,7 @@ androidComponents {
         variant.packaging.jniLibs.keepDebugSymbols.add("**/*.so")
     }
 
-    ["release", "releasePlay", "releaseClone"].each { buildType ->
+    ["release"].each { buildType ->
         onVariants(selector().withBuildType(buildType)) { variant ->
             variant.packaging.resources.excludes.addAll([
                     "DebugProbesKt.bin",
@@ -245,7 +212,6 @@ dependencies {
     //noinspection GradleDependency
     implementation 'androidx.browser:browser:1.9.0!!'
     implementation 'me.zhanghai.android.fastscroll:library:1.3.0'
-    implementation 'com.github.Radiokot:offline-license-key:1.0.0'
     // Must be 4.3 for Java 8 compatibility.
     //noinspection NewerVersionAvailable
     implementation 'com.tbuonomo:dotsindicator:4.3!!'
@@ -325,18 +291,5 @@ project.afterEvaluate {
         // Reduce the font size.
         lines[2] = lines[2].replace("body {", "ul { padding-inline-start: 22px; } body { font-size: 75%;")
         Files.write(report.toPath(), lines, StandardCharsets.UTF_8)
-    }
-}
-
-// Prevent building bundles for build types not meant for Google Play.
-project.afterEvaluate {
-    tasks.each { task ->
-        if (task.name.startsWith("package")
-                && task.name.endsWith("Bundle")
-                && !task.name.endsWith("ReleasePlayBundle")) {
-            task.doFirst {
-                throw new IllegalStateException("Only 'releasePlay' type builds can be published to Google Play")
-            }
-        }
     }
 }

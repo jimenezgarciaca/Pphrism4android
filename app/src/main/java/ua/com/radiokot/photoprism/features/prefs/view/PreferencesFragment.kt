@@ -45,13 +45,9 @@ import ua.com.radiokot.photoprism.extension.capitalized
 import ua.com.radiokot.photoprism.extension.checkNotNull
 import ua.com.radiokot.photoprism.extension.kLogger
 import ua.com.radiokot.photoprism.extension.shortSummary
-import ua.com.radiokot.photoprism.featureflags.extension.hasExtensionStore
 import ua.com.radiokot.photoprism.featureflags.extension.hasMap
 import ua.com.radiokot.photoprism.featureflags.logic.FeatureFlags
 import ua.com.radiokot.photoprism.features.envconnection.logic.DisconnectFromEnvUseCase
-import ua.com.radiokot.photoprism.features.ext.key.activation.view.KeyActivationActivity
-import ua.com.radiokot.photoprism.features.ext.prefs.view.GalleryExtensionPreferencesFragment
-import ua.com.radiokot.photoprism.features.ext.store.view.GalleryExtensionStoreActivity
 import ua.com.radiokot.photoprism.features.gallery.ImportSearchBookmarksUseCaseParams
 import ua.com.radiokot.photoprism.features.gallery.data.model.RawDownloadMode
 import ua.com.radiokot.photoprism.features.gallery.data.model.RawSharingMode
@@ -377,27 +373,6 @@ class PreferencesFragment :
             }
         }
 
-        with(requirePreference(R.string.pk_extensions)) {
-            setOnPreferenceClickListener {
-                val hasAnyExtensionsWithPreferences =
-                    GalleryExtensionPreferencesFragment.EXTENSIONS_WITH_PREFERENCES
-                        .any { it.feature in featureFlags }
-                if (!hasAnyExtensionsWithPreferences) {
-                    startActivity(
-                        Intent(
-                            requireContext(),
-                            if (featureFlags.hasExtensionStore)
-                                GalleryExtensionStoreActivity::class.java
-                            else
-                                KeyActivationActivity::class.java
-                        )
-                    )
-                    true
-                } else {
-                    false
-                }
-            }
-        }
     }
 
     private fun disconnect() {

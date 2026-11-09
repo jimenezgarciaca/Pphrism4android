@@ -22,17 +22,13 @@ import ua.com.radiokot.photoprism.env.data.model.EnvSession
 import ua.com.radiokot.photoprism.env.data.storage.EnvSessionHolder
 import ua.com.radiokot.photoprism.extension.kLogger
 import ua.com.radiokot.photoprism.extension.setManifestComponentEnabled
-import ua.com.radiokot.photoprism.featureflags.di.devFeatureFlagsModule
-import ua.com.radiokot.photoprism.featureflags.di.playReleaseFeatureFlagsModule
-import ua.com.radiokot.photoprism.featureflags.di.releaseFeatureFlagsModule
+import ua.com.radiokot.photoprism.featureflags.di.featureFlagsModule
 import ua.com.radiokot.photoprism.featureflags.extension.hasMemoriesExtension
 import ua.com.radiokot.photoprism.featureflags.logic.FeatureFlags
 import ua.com.radiokot.photoprism.features.envconnection.di.envConnectionFeatureModule
-import ua.com.radiokot.photoprism.features.ext.key.activation.keyActivationFeatureModule
 import ua.com.radiokot.photoprism.features.ext.memories.di.memoriesFeatureModule
 import ua.com.radiokot.photoprism.features.ext.memories.logic.CancelDailyMemoriesUpdatesUseCase
 import ua.com.radiokot.photoprism.features.ext.memories.logic.ScheduleDailyMemoriesUpdatesUseCase
-import ua.com.radiokot.photoprism.features.ext.store.galleryExtensionStoreModule
 import ua.com.radiokot.photoprism.features.gallery.galleryFeatureModule
 import ua.com.radiokot.photoprism.features.gallery.logic.SearchBookmarkShortcutsManager
 import ua.com.radiokot.photoprism.features.importt.importFeatureModule
@@ -42,7 +38,6 @@ import ua.com.radiokot.photoprism.features.map.mapFeatureModule
 import ua.com.radiokot.photoprism.features.viewer.mediaViewerFeatureModule
 import ua.com.radiokot.photoprism.features.viewer.slideshow.di.slideshowFeatureModule
 import ua.com.radiokot.photoprism.features.webview.di.webViewFeatureModule
-import ua.com.radiokot.photoprism.features.welcome.di.welcomeScreenFeatureModule
 import ua.com.radiokot.photoprism.features.widgets.photoframe.logic.UpdatePhotoFrameWidgetManifestComponentsUseCase
 import ua.com.radiokot.photoprism.features.widgets.photoframe.photoFrameWidgetFeatureModule
 import ua.com.radiokot.photoprism.util.LocalizedContextFactory
@@ -65,30 +60,16 @@ class PhotoPrismGallery : Application() {
             androidContext(this@PhotoPrismGallery)
             androidFileProperties("app.properties")
 
-            @Suppress("SimplifyBooleanWithConstants")
             modules(
                 retrofitApiModule
                         + appDbModule
-                        + (
-                        when {
-                            BuildConfig.DEBUG ->
-                                devFeatureFlagsModule
-
-                            BuildConfig.BUILD_TYPE == "releasePlay" ->
-                                playReleaseFeatureFlagsModule
-
-                            else ->
-                                releaseFeatureFlagsModule
-                        })
+                        + featureFlagsModule
                         + galleryFeatureModule
                         + mediaViewerFeatureModule
                         + envConnectionFeatureModule
                         + webViewFeatureModule
-                        + welcomeScreenFeatureModule
                         + slideshowFeatureModule
                         + memoriesFeatureModule
-                        + keyActivationFeatureModule
-                        + galleryExtensionStoreModule
                         + importFeatureModule
                         + photoFrameWidgetFeatureModule
                         + labelsFeatureModule

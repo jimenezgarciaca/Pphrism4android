@@ -77,8 +77,6 @@ import ua.com.radiokot.photoprism.features.map.view.MapActivity
 import ua.com.radiokot.photoprism.features.prefs.view.PreferencesActivity
 import ua.com.radiokot.photoprism.features.viewer.view.MediaViewerActivity
 import ua.com.radiokot.photoprism.features.webview.view.WebViewActivity
-import ua.com.radiokot.photoprism.features.welcome.data.storage.WelcomeScreenPreferences
-import ua.com.radiokot.photoprism.features.welcome.view.WelcomeActivity
 import ua.com.radiokot.photoprism.util.AsyncRecycledViewPoolInitializer
 import ua.com.radiokot.photoprism.view.ErrorView
 import java.util.concurrent.TimeUnit
@@ -93,7 +91,6 @@ class GalleryActivity : BaseActivity() {
     private var isBackButtonJustPressed = false
     private var isMovedBackByBackButton = false
     private val fileReturnIntentCreator: FileReturnIntentCreator by inject()
-    private val welcomeScreenPreferences: WelcomeScreenPreferences by inject()
 
     private val galleryItemsAdapter = ItemAdapter<GalleryListItem>()
     private lateinit var endlessScrollListener: EndlessRecyclerOnScrollListener
@@ -200,11 +197,7 @@ class GalleryActivity : BaseActivity() {
             )
         } else {
             if (!hasSession) {
-                if (!welcomeScreenPreferences.isWelcomeNoticeAccepted) {
-                    goToWelcomeScreen()
-                } else {
-                    goToEnvConnection()
-                }
+                goToEnvConnection()
                 return
             }
 
@@ -1041,15 +1034,6 @@ class GalleryActivity : BaseActivity() {
 
     private fun onStoragePermissionResult(isGranted: Boolean) {
         viewModel.onStoragePermissionResult(isGranted)
-    }
-
-    private fun goToWelcomeScreen() {
-        log.debug {
-            "goToWelcomeScreen(): going_to_welcome_screen"
-        }
-
-        startActivity(Intent(this, WelcomeActivity::class.java))
-        finishAffinity()
     }
 
     private fun openWebViewerForRedirectHandling(url: String) =

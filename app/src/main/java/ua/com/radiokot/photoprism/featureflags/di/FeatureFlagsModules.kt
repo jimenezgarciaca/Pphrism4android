@@ -13,7 +13,7 @@ import ua.com.radiokot.photoprism.features.gallery.search.logic.TvDetector
 
 // Pphrism: no paid extensions, no extension store and no license keys.
 // Memories and the photo frame widget are always available.
-private val pphrismFeatureFlagsModule = module {
+val featureFlagsModule = module {
     single {
         FeatureSetFeatureFlags {
             add(FeatureFlags.Feature.MEMORIES_EXTENSION)
@@ -28,12 +28,6 @@ private val pphrismFeatureFlagsModule = module {
         }
     } bind FeatureFlags::class
 }
-
-val devFeatureFlagsModule = pphrismFeatureFlagsModule
-
-val releaseFeatureFlagsModule = pphrismFeatureFlagsModule
-
-val playReleaseFeatureFlagsModule = pphrismFeatureFlagsModule
 
 private fun MutableSet<FeatureFlags.Feature>.addMapIfSupported(
     context: Context,

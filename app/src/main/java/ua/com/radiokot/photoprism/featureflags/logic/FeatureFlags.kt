@@ -12,12 +12,10 @@ interface FeatureFlags {
     }
 
     enum class Feature {
-        EXTENSION_STORE,
         PHOTO_FRAME_WIDGET,
         MAP,
         PANORAMA_3D_VIEWER,
         MEMORIES_EXTENSION,
-        TEST_EXTENSION,
         ;
     }
 }
