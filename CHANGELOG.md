@@ -30,3 +30,5 @@ Primera versión del fork.
 - Ajustes simplificados.
 
 - Corregido el cierre al abrir la búsqueda desde la pestaña Buscar y elegir una persona.
+
+- APK release firmado con la clave propia de Pphrism.
