@@ -1,5 +1,4 @@
 <resources>
-    <color name="seed">#CACBFF</color>
     <color name="md_theme_light_primary">#5256A9</color>
     <color name="md_theme_light_onPrimary">#FFFFFF</color>
     <color name="md_theme_light_primaryContainer">#E1E0FF</color>
@@ -52,10 +51,6 @@
     <color name="md_theme_dark_inverseOnSurface">#1B1B1F</color>
     <color name="md_theme_dark_inverseSurface">#E5E1E6</color>
     <color name="md_theme_dark_inversePrimary">#5256A9</color>
-    <color name="md_theme_dark_shadow">#000000</color>
-    <color name="md_theme_dark_surfaceTint">#C0C1FF</color>
-    <color name="md_theme_dark_outlineVariant">#46464F</color>
-    <color name="md_theme_dark_scrim">#000000</color>
 
     <color name="media_type_background">#30000000</color>
     <color name="black_overlay">#66000000</color>

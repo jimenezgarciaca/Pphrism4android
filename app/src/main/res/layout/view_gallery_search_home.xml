@@ -54,7 +54,7 @@ to leave the search bar visible. -->
             </LinearLayout>
 
             <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/people_recycler_view"
+                android:id="@+id/people_row_recycler_view"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:clipToPadding="false"
@@ -120,7 +120,7 @@ to leave the search bar visible. -->
             </LinearLayout>
 
             <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/labels_recycler_view"
+                android:id="@+id/labels_row_recycler_view"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:clipToPadding="false"

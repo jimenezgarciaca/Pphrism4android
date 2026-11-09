@@ -47,7 +47,7 @@ class GallerySearchHomeView(
     fun init(view: ViewGallerySearchHomeBinding) {
         this.view = view
 
-        with(view.peopleRecyclerView) {
+        with(view.peopleRowRecyclerView) {
             layoutManager = LinearLayoutManager(context, RecyclerView.HORIZONTAL, false)
             adapter = FastAdapter.with(peopleAdapter).apply {
                 onClickListener = { _, _, item: SelectablePersonListItem, _ ->
@@ -57,7 +57,7 @@ class GallerySearchHomeView(
             }
         }
 
-        with(view.labelsRecyclerView) {
+        with(view.labelsRowRecyclerView) {
             layoutManager = LinearLayoutManager(context, RecyclerView.HORIZONTAL, false)
             adapter = FastAdapter.with(labelsAdapter).apply {
                 onClickListener = { _, _, item: LabelListItem, _ ->

@@ -112,6 +112,11 @@ class GalleryNavigationView(
                 .build()
         }
 
+        // Scrolling these pages must not collapse the search bar,
+        // which reacts to nested scrolling in the coordinator layout.
+        ViewCompat.setNestedScrollingEnabled(collections.root, false)
+        ViewCompat.setNestedScrollingEnabled(searchHome.root, false)
+
         // The search page starts under the app bar, which includes the status bar.
         appBarLayout.addOnLayoutChangeListener { appBar, _, _, _, _, _, _, _, _ ->
             if (searchHome.root.paddingTop != appBar.bottom) {
