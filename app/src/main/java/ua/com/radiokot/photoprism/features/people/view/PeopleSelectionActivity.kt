@@ -33,6 +33,10 @@ import ua.com.radiokot.photoprism.features.gallery.search.extension.hideUnderlin
 import ua.com.radiokot.photoprism.features.people.view.model.PeopleSelectionViewModel
 import ua.com.radiokot.photoprism.features.people.view.model.SelectablePersonListItem
 import ua.com.radiokot.photoprism.view.ErrorView
+import ua.com.radiokot.photoprism.features.gallery.data.model.SearchConfig
+import ua.com.radiokot.photoprism.features.gallery.data.storage.SimpleGalleryMediaRepository
+import ua.com.radiokot.photoprism.features.gallery.view.GallerySingleRepositoryActivity
+import ua.com.radiokot.photoprism.features.people.data.model.Person
 
 class PeopleSelectionActivity : BaseActivity() {
 
@@ -41,17 +45,31 @@ class PeopleSelectionActivity : BaseActivity() {
     private val viewModel: PeopleSelectionViewModel by viewModel()
     private val adapter = ItemAdapter<SelectablePersonListItem>()
 
+    /**
+     * In browse mode, tapping a person opens their photos instead of selecting them.
+     */
+    private val isBrowsing: Boolean by lazy {
+        intent.getBooleanExtra(BROWSE_EXTRA, false)
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         view = ActivityPeopleSelectionBinding.inflate(layoutInflater)
         setContentView(view.root)
 
-        viewModel.initOnce(
-            currentlySelectedPersonIds =
-                intent.getStringArrayExtra(SELECTED_PERSON_IDS_EXTRA)?.toSet(),
-            currentlyNotSelectedPersonIds =
-                intent.getStringArrayExtra(NOT_SELECTED_PERSON_IDS_EXTRA)?.toSet(),
-        )
+        if (isBrowsing) {
+            viewModel.initOnce(
+                currentlySelectedPersonIds = emptySet(),
+                currentlyNotSelectedPersonIds = null,
+            )
+        } else {
+            viewModel.initOnce(
+                currentlySelectedPersonIds =
+                    intent.getStringArrayExtra(SELECTED_PERSON_IDS_EXTRA)?.toSet(),
+                currentlyNotSelectedPersonIds =
+                    intent.getStringArrayExtra(NOT_SELECTED_PERSON_IDS_EXTRA)?.toSet(),
+            )
+        }
 
         initToolbar()
         // Init the list once it is laid out.
@@ -80,7 +98,14 @@ class PeopleSelectionActivity : BaseActivity() {
             stateRestorationPolicy = RecyclerView.Adapter.StateRestorationPolicy.PREVENT_WHEN_EMPTY
 
             onClickListener = { _, _, item: SelectablePersonListItem, _ ->
-                viewModel.onPersonItemClicked(item)
+                val person = item.source
+                if (isBrowsing) {
+                    if (person != null) {
+                        openPersonGallery(person)
+                    }
+                } else {
+                    viewModel.onPersonItemClicked(item)
+                }
                 true
             }
         }
@@ -215,7 +240,7 @@ class PeopleSelectionActivity : BaseActivity() {
         }
 
         viewModel.isDoneButtonVisible.observe(this) { isDoneButtonVisible ->
-            if (isDoneButtonVisible) {
+            if (isDoneButtonVisible && !isBrowsing) {
                 view.doneSelectingFab.show()
             } else {
                 view.doneSelectingFab.hide()
@@ -281,6 +306,22 @@ class PeopleSelectionActivity : BaseActivity() {
         finish()
     }
 
+    private fun openPersonGallery(person: Person) {
+        startActivity(
+            Intent(this, GallerySingleRepositoryActivity::class.java)
+                .putExtras(
+                    GallerySingleRepositoryActivity.getBundle(
+                        title = person.name ?: getString(R.string.people),
+                        repositoryParams = SimpleGalleryMediaRepository.Params(
+                            searchConfig = SearchConfig.DEFAULT.copy(
+                                personIds = setOf(person.id),
+                            ),
+                        ),
+                    )
+                )
+        )
+    }
+
     override fun onCreateOptionsMenu(menu: Menu?): Boolean {
         menuInflater.inflate(R.menu.search_overview, menu)
 
@@ -299,6 +340,14 @@ class PeopleSelectionActivity : BaseActivity() {
         private const val FALLBACK_LIST_SIZE = 100
         private const val SELECTED_PERSON_IDS_EXTRA = "selected_person_ids"
         private const val NOT_SELECTED_PERSON_IDS_EXTRA = "not_selected_person_ids"
+        private const val BROWSE_EXTRA = "browse"
+
+        /**
+         * Opens the people to browse their photos, without selecting.
+         */
+        fun getBrowseBundle() = Bundle().apply {
+            putBoolean(BROWSE_EXTRA, true)
+        }
 
         /**
          * @param selectedPersonIds if set, the initial selection will only contain given IDs

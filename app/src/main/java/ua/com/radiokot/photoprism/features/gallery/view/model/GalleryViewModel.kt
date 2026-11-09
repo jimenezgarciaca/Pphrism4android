@@ -564,6 +564,10 @@ class GalleryViewModel(
         )
     }
 
+    fun onPeopleClicked() {
+        eventsSubject.onNext(Event.OpenPeople)
+    }
+
     fun onVideosClicked() {
         eventsSubject.onNext(
             Event.OpenFilteredCollection(
@@ -892,6 +896,8 @@ class GalleryViewModel(
         class OpenFavorites(
             val repositoryParams: SimpleGalleryMediaRepository.Params,
         ) : Event
+
+        object OpenPeople : Event
 
         class OpenFilteredCollection(
             val collection: FilteredCollection,

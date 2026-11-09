@@ -119,7 +119,7 @@
     <string name="used_open_source_software">Software de código abierto utilizado</string>
     <string name="user_guides">Guía de uso</string>
     <string name="template_preferences_version">%1$s %2$s %3$s Oleg Koretsky y otros colaboradores de GitHub</string>
-    <string name="people">Gente</string>
+    <string name="people">Personas</string>
     <string name="loading_people_progress">@string/loading_data_progress</string>
     <string name="reload_people">@string/reload</string>
     <string name="no_people_found">No se encontró gente</string>

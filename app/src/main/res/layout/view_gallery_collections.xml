@@ -36,12 +36,26 @@ The top padding is set in code from the window insets. -->
             android:orientation="horizontal">
 
             <include
+                android:id="@+id/people_entry"
+                layout="@layout/list_item_gallery_collection_entry"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_margin="6dp"
+                android:layout_weight="1" />
+
+            <include
                 android:id="@+id/albums_entry"
                 layout="@layout/list_item_gallery_collection_entry"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_margin="6dp"
                 android:layout_weight="1" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
 
             <include
                 android:id="@+id/favorites_entry"
@@ -50,12 +64,6 @@ The top padding is set in code from the window insets. -->
                 android:layout_height="wrap_content"
                 android:layout_margin="6dp"
                 android:layout_weight="1" />
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal">
 
             <include
                 android:id="@+id/videos_entry"
@@ -64,6 +72,12 @@ The top padding is set in code from the window insets. -->
                 android:layout_height="wrap_content"
                 android:layout_margin="6dp"
                 android:layout_weight="1" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
 
             <include
                 android:id="@+id/archive_entry"
@@ -72,12 +86,6 @@ The top padding is set in code from the window insets. -->
                 android:layout_height="wrap_content"
                 android:layout_margin="6dp"
                 android:layout_weight="1" />
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal">
 
             <include
                 android:id="@+id/places_entry"
@@ -86,9 +94,23 @@ The top padding is set in code from the window insets. -->
                 android:layout_height="wrap_content"
                 android:layout_margin="6dp"
                 android:layout_weight="1" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
 
             <include
                 android:id="@+id/calendar_entry"
+                layout="@layout/list_item_gallery_collection_entry"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_margin="6dp"
+                android:layout_weight="1" />
+
+            <include
+                android:id="@+id/labels_entry"
                 layout="@layout/list_item_gallery_collection_entry"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
@@ -102,7 +124,7 @@ The top padding is set in code from the window insets. -->
             android:orientation="horizontal">
 
             <include
-                android:id="@+id/labels_entry"
+                android:id="@+id/folders_entry"
                 layout="@layout/list_item_gallery_collection_entry"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
@@ -110,19 +132,12 @@ The top padding is set in code from the window insets. -->
                 android:layout_weight="1" />
 
             <include
-                android:id="@+id/folders_entry"
+                android:id="@+id/preferences_entry"
                 layout="@layout/list_item_gallery_collection_entry"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_margin="6dp"
                 android:layout_weight="1" />
         </LinearLayout>
-
-        <include
-            android:id="@+id/preferences_entry"
-            layout="@layout/list_item_gallery_collection_entry"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_margin="6dp" />
     </LinearLayout>
 </androidx.core.widget.NestedScrollView>

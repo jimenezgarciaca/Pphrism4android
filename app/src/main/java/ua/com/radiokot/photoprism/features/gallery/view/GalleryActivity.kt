@@ -86,6 +86,7 @@ import ua.com.radiokot.photoprism.util.CrashReport
 import kotlin.math.ceil
 import kotlin.math.roundToInt
 import ua.com.radiokot.photoprism.features.gallery.view.model.FilteredCollection
+import ua.com.radiokot.photoprism.features.people.view.PeopleSelectionActivity
 
 class GalleryActivity : BaseActivity() {
     private lateinit var rootView: ActivityGalleryBinding
@@ -428,6 +429,13 @@ class GalleryActivity : BaseActivity() {
                 is GalleryViewModel.Event.OpenFavorites -> {
                     openFavorites(
                         repositoryParams = event.repositoryParams,
+                    )
+                }
+
+                is GalleryViewModel.Event.OpenPeople -> {
+                    startActivity(
+                        Intent(this, PeopleSelectionActivity::class.java)
+                            .putExtras(PeopleSelectionActivity.getBrowseBundle())
                     )
                 }
 

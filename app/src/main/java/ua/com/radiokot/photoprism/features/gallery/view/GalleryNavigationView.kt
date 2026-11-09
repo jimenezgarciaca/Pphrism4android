@@ -137,6 +137,11 @@ class GalleryNavigationView(
             root.setOnClickListener { onClicked() }
         }
 
+        peopleEntry.bind(
+            iconRes = R.drawable.ic_account,
+            titleRes = R.string.people,
+            onClicked = viewModel::onPeopleClicked,
+        )
         albumsEntry.bind(
             iconRes = R.drawable.ic_album,
             titleRes = R.string.albums,
