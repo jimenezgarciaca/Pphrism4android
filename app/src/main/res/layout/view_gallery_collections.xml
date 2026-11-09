@@ -58,6 +58,28 @@ The top padding is set in code from the window insets. -->
             android:orientation="horizontal">
 
             <include
+                android:id="@+id/videos_entry"
+                layout="@layout/list_item_gallery_collection_entry"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_margin="6dp"
+                android:layout_weight="1" />
+
+            <include
+                android:id="@+id/archive_entry"
+                layout="@layout/list_item_gallery_collection_entry"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_margin="6dp"
+                android:layout_weight="1" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <include
                 android:id="@+id/places_entry"
                 layout="@layout/list_item_gallery_collection_entry"
                 android:layout_width="0dp"

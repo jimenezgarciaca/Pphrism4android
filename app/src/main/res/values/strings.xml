@@ -232,6 +232,8 @@
     <string name="photo_frame_widget_description">Shows a random photo changed once every few hours</string>
     <string name="photos">Photos</string>
     <string name="collections">Collections</string>
+    <string name="videos">Videos</string>
+    <string name="archive_collection">Archive</string>
     <string name="crash_report_title">The app closed unexpectedly</string>
     <string name="crash_report_message">A report of the error was saved. Share it to help find the cause.</string>
     <string name="info">Info</string>

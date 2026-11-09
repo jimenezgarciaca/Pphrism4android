@@ -71,7 +71,7 @@
         android:icon="@drawable/ic_info"
         android:title="@string/info"
         app:iconTint="?colorOnSurfaceVariant"
-        app:showAsAction="ifRoom"
+        app:showAsAction="never"
         tools:ignore="PrivateResource" />
 
     <item

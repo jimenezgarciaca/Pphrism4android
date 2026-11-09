@@ -359,6 +359,16 @@ class MediaViewerActivity : BaseActivity() {
             )
         }
 
+        view.infoButton.setThrottleOnClickListener {
+            showMediaInfo()
+        }
+
+        view.archiveButton.setThrottleOnClickListener {
+            viewModel.onArchiveClicked(
+                position = view.viewPager.currentItem,
+            )
+        }
+
         view.favoriteButton.setThrottleOnClickListener {
             viewModel.onFavoriteClicked(
                 position = view.viewPager.currentItem,
@@ -574,7 +584,9 @@ class MediaViewerActivity : BaseActivity() {
         menu.findItem(R.id.add_to_album).isVisible = viewModel.areActionsEnabled
         menu.findItem(R.id.remove_from_album).isVisible =
             viewModel.areActionsEnabled && viewModel.canRemoveFromAlbum
-        menu.findItem(R.id.archive).isVisible = viewModel.areActionsEnabled
+        // Archive is a button at the bottom, like share and favorite.
+        menu.findItem(R.id.archive).isVisible = false
+        view.archiveButton.isVisible = viewModel.areActionsEnabled
         menu.findItem(R.id.delete).isVisible =
             viewModel.areActionsEnabled && viewModel.canDelete
 

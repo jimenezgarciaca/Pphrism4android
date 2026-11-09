@@ -228,6 +228,8 @@
     <string name="photo_frame_widget_description">Muestra una foto aleatoria que cambia cada pocas horas</string>
     <string name="photos">Fotos</string>
     <string name="collections">Colecciones</string>
+    <string name="videos">Vídeos</string>
+    <string name="archive_collection">Archivo</string>
     <string name="crash_report_title">La app se cerró por un error</string>
     <string name="crash_report_message">Se ha guardado un informe del fallo. Compártelo para poder localizar la causa.</string>
     <string name="info">Información</string>

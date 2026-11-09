@@ -85,6 +85,7 @@ import java.util.concurrent.TimeUnit
 import ua.com.radiokot.photoprism.util.CrashReport
 import kotlin.math.ceil
 import kotlin.math.roundToInt
+import ua.com.radiokot.photoprism.features.gallery.view.model.FilteredCollection
 
 class GalleryActivity : BaseActivity() {
     private lateinit var rootView: ActivityGalleryBinding
@@ -426,6 +427,13 @@ class GalleryActivity : BaseActivity() {
 
                 is GalleryViewModel.Event.OpenFavorites -> {
                     openFavorites(
+                        repositoryParams = event.repositoryParams,
+                    )
+                }
+
+                is GalleryViewModel.Event.OpenFilteredCollection -> {
+                    openFilteredCollection(
+                        collection = event.collection,
                         repositoryParams = event.repositoryParams,
                     )
                 }
@@ -1113,6 +1121,30 @@ class GalleryActivity : BaseActivity() {
                 .putExtras(
                     GallerySingleRepositoryActivity.getBundle(
                         title = getString(R.string.favorites),
+                        repositoryParams = repositoryParams,
+                    )
+                )
+                .setAction(intent.action)
+        )
+    }
+
+    private fun openFilteredCollection(
+        collection: FilteredCollection,
+        repositoryParams: SimpleGalleryMediaRepository.Params,
+    ) {
+        val title = getString(
+            when (collection) {
+                FilteredCollection.VIDEOS -> R.string.videos
+                FilteredCollection.ARCHIVE -> R.string.archive_collection
+            }
+        )
+
+        proxyOkResultLauncher.launch(
+            Intent(this, GallerySingleRepositoryActivity::class.java)
+                .putExtras(intent.extras ?: Bundle())
+                .putExtras(
+                    GallerySingleRepositoryActivity.getBundle(
+                        title = title,
                         repositoryParams = repositoryParams,
                     )
                 )

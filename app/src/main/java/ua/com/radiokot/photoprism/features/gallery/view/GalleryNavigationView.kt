@@ -147,6 +147,16 @@ class GalleryNavigationView(
             titleRes = R.string.favorites,
             onClicked = viewModel::onFavoritesClicked,
         )
+        videosEntry.bind(
+            iconRes = R.drawable.ic_video,
+            titleRes = R.string.videos,
+            onClicked = viewModel::onVideosClicked,
+        )
+        archiveEntry.bind(
+            iconRes = R.drawable.ic_archive,
+            titleRes = R.string.archive_collection,
+            onClicked = viewModel::onArchiveClicked,
+        )
         placesEntry.bind(
             iconRes = R.drawable.ic_map,
             titleRes = R.string.map,

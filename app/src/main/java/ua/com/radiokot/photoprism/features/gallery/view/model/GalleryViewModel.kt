@@ -564,6 +564,33 @@ class GalleryViewModel(
         )
     }
 
+    fun onVideosClicked() {
+        eventsSubject.onNext(
+            Event.OpenFilteredCollection(
+                collection = FilteredCollection.VIDEOS,
+                repositoryParams = SimpleGalleryMediaRepository.Params(
+                    searchConfig = getStateDefaultSearchConfig().copy(
+                        mediaTypes = setOf(GalleryMedia.TypeName.VIDEO),
+                    ),
+                ),
+            )
+        )
+    }
+
+    fun onArchiveClicked() {
+        eventsSubject.onNext(
+            Event.OpenFilteredCollection(
+                collection = FilteredCollection.ARCHIVE,
+                repositoryParams = SimpleGalleryMediaRepository.Params(
+                    searchConfig = getStateDefaultSearchConfig().copy(
+                        // PhotoPrism reads search filters from the query.
+                        userQuery = "archived:true",
+                    ),
+                ),
+            )
+        )
+    }
+
     fun onLabelsClicked() {
         eventsSubject.onNext(
             Event.OpenLabels(
@@ -866,6 +893,11 @@ class GalleryViewModel(
             val repositoryParams: SimpleGalleryMediaRepository.Params,
         ) : Event
 
+        class OpenFilteredCollection(
+            val collection: FilteredCollection,
+            val repositoryParams: SimpleGalleryMediaRepository.Params,
+        ) : Event
+
         class OpenLabels(
             val defaultSearchConfig: SearchConfig,
         ) : Event
@@ -939,4 +971,13 @@ class GalleryViewModel(
         class ResetToInitial(repository: SimpleGalleryMediaRepository) :
             MediaRepositoryChange(repository)
     }
+}
+
+/**
+ * Collections of the library shown by filtering the content.
+ */
+enum class FilteredCollection {
+    VIDEOS,
+    ARCHIVE,
+    ;
 }

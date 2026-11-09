@@ -141,6 +141,30 @@
             app:icon="@drawable/ic_favorite"
             tools:targetApi="o" />
 
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/info_button"
+            style="?materialIconButtonFilledTonalStyle"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginHorizontal="@dimen/media_viewer_buttons_horizontal_spacing"
+            android:contentDescription="@string/info"
+            android:tooltipText="@string/info"
+            app:icon="@drawable/ic_info"
+            tools:targetApi="o" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/archive_button"
+            style="?materialIconButtonFilledTonalStyle"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginHorizontal="@dimen/media_viewer_buttons_horizontal_spacing"
+            android:contentDescription="@string/archive_action"
+            android:tooltipText="@string/archive_action"
+            android:visibility="gone"
+            app:icon="@drawable/ic_archive"
+            tools:targetApi="o"
+            tools:visibility="visible" />
+
     </com.google.android.flexbox.FlexboxLayout>
 
     <com.tbuonomo.viewpagerdotsindicator.WormDotsIndicator
