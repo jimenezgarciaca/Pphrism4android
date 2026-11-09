@@ -1,0 +1,78 @@
+name: Code analysis
+
+# Runs Android Lint and collects Kotlin compiler warnings.
+# Triggered by pushing to the "analysis" branch. The results are pushed
+# to the "analysis-results" branch, as build logs and artifacts are not
+# reachable from every environment that works on this repository.
+on:
+  push:
+    branches: [analysis]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  java_version: 17
+
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up JDK
+        uses: actions/setup-java@v6
+        with:
+          java-version: ${{ env.java_version }}
+          distribution: temurin
+
+      - name: Compile and collect Kotlin warnings
+        run: |
+          ./gradlew app:compileDebugKotlin --rerun-tasks 2>&1 | tee compile.log || true
+          grep -E '^w: ' compile.log | sed 's#file://[^ ]*/app/src/#app/src/#' > kotlin-warnings.txt || true
+
+      - name: Run Android Lint
+        run: |
+          ./gradlew app:lintDebug --continue 2>&1 | tee lint.log || true
+
+      - name: Summarize the Lint report
+        run: |
+          python3 - <<'EOF'
+          import xml.etree.ElementTree as ET, os, collections
+          path = "app/build/reports/lint-results-debug.xml"
+          out = []
+          if not os.path.exists(path):
+              out.append("No lint report found.")
+          else:
+              root = ET.parse(path).getroot()
+              issues = root.findall("issue")
+              by_id = collections.Counter(i.get("id") for i in issues)
+              out.append("Total issues: %d" % len(issues))
+              for issue_id, n in by_id.most_common():
+                  out.append("%5d %s" % (n, issue_id))
+              out.append("")
+              for i in issues:
+                  loc = i.find("location")
+                  f = loc.get("file", "") if loc is not None else ""
+                  f = f[f.find("app/src/"):] if "app/src/" in f else f
+                  line = loc.get("line", "") if loc is not None else ""
+                  out.append("%s | %s | %s:%s | %s" % (
+                      i.get("severity"), i.get("id"), f, line, i.get("message")))
+          open("lint-summary.txt", "w").write("\n".join(out) + "\n")
+          EOF
+
+      - name: Publish the results
+        run: |
+          mkdir -p /tmp/results
+          cp kotlin-warnings.txt lint-summary.txt /tmp/results/
+          tail -60 lint.log > /tmp/results/lint-tail.log || true
+          cd /tmp/results
+          git init -q -b analysis-results
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Analysis of ${GITHUB_SHA}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" analysis-results
