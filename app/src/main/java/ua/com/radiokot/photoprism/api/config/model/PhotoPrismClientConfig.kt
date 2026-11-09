@@ -14,4 +14,10 @@ constructor(
     val public: Boolean,
     @JsonProperty("years")
     val years: List<Int>?,
+    /**
+     * Whether the library runs in read-only mode,
+     * which prevents deleting and uploading files.
+     */
+    @JsonProperty("readonly")
+    val readOnly: Boolean?,
 )

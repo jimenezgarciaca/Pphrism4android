@@ -19,6 +19,7 @@ import ua.com.radiokot.photoprism.features.gallery.data.model.GalleryItemsOrder
 import ua.com.radiokot.photoprism.features.gallery.data.storage.GalleryPreferences
 import ua.com.radiokot.photoprism.features.gallery.data.storage.SimpleGalleryMediaRepository
 import ua.com.radiokot.photoprism.util.BackPressActionsStack
+import ua.com.radiokot.photoprism.env.data.model.EnvSession
 
 class GallerySingleRepositoryViewModel(
     private val galleryMediaRepositoryFactory: SimpleGalleryMediaRepository.Factory,
@@ -26,12 +27,19 @@ class GallerySingleRepositoryViewModel(
     private val listViewModel: GalleryListViewModelImpl,
     private val galleryMediaDownloadActionsViewModel: GalleryMediaDownloadActionsViewModelDelegate,
     private val galleryMediaRemoteActionsViewModel: GalleryMediaRemoteActionsViewModelDelegate,
+    private val envSession: EnvSession,
 ) : ViewModel(),
     GalleryListViewModel by listViewModel,
     GalleryMediaDownloadActionsViewModel by galleryMediaDownloadActionsViewModel,
     GalleryMediaRemoteActionsViewModel by galleryMediaRemoteActionsViewModel {
 
     private val log = kLogger("GallerySingleRepositoryVM")
+
+    /**
+     * Read-only libraries can't delete files.
+     */
+    val canDelete: Boolean
+        get() = !envSession.isReadOnly
     private var isInitialized = false
     private lateinit var itemsOrder: BehaviorSubject<GalleryItemsOrder>
     private val mediaRepositoryChanges = BehaviorSubject.create<SimpleGalleryMediaRepository>()

@@ -41,12 +41,21 @@ class GalleryViewModel(
     private val galleryMediaDownloadActionsViewModel: GalleryMediaDownloadActionsViewModelDelegate,
     private val galleryMediaRemoteActionsViewModel: GalleryMediaRemoteActionsViewModelDelegate,
     private val featureFlags: FeatureFlags,
+    private val isLibraryReadOnly: Boolean = false,
 ) : ViewModel(),
     GalleryListViewModel by listViewModel,
     GalleryMediaDownloadActionsViewModel by galleryMediaDownloadActionsViewModel,
     GalleryMediaRemoteActionsViewModel by galleryMediaRemoteActionsViewModel {
 
     private val log = kLogger("GalleryVM")
+
+    /**
+     * Read-only libraries can't delete or import files.
+     */
+    val canDelete: Boolean
+        get() = !isLibraryReadOnly
+    val canImport: Boolean
+        get() = !isLibraryReadOnly
     private val mediaRepositoryChanges = BehaviorSubject.create<MediaRepositoryChange>()
 
     // Current search config regardless the fast scroll.

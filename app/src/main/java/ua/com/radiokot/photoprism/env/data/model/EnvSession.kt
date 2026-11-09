@@ -7,6 +7,7 @@ data class EnvSession(
     val envConnectionParams: EnvConnectionParams,
     var previewToken: String,
     var downloadToken: String,
+    var isReadOnly: Boolean = false,
 ) {
     constructor(
         photoPrismSession: PhotoPrismSession,
@@ -18,6 +19,7 @@ data class EnvSession(
         previewToken = photoPrismSession.config.previewToken,
         downloadToken = photoPrismSession.config.downloadToken,
         envConnectionParams = envConnectionParams,
+        isReadOnly = photoPrismSession.config.readOnly == true,
     )
 
     companion object {

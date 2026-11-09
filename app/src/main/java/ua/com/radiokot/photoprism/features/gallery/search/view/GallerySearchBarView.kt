@@ -38,6 +38,7 @@ class GallerySearchBarView(
     private val menuRes: Int,
     private val onImportClicked: () -> Unit,
     lifecycleOwner: LifecycleOwner,
+    private val canImport: Boolean = true,
 ) : LifecycleOwner by lifecycleOwner, KoinScopeComponent {
     override val scope: Scope
         get() = getKoin().getScope(DI_SCOPE_SESSION)
@@ -184,6 +185,7 @@ class GallerySearchBarView(
         menuItems[R.id.importt]!!.isVisible =
             state is GallerySearchViewModel.State.NoSearch
                     && !tvDetector.isRunningOnTv
+                    && canImport
 
         log.debug {
             "subscribeToState(): handled_new_state:" +

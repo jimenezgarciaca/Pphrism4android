@@ -157,6 +157,7 @@ val galleryFeatureModule = module {
                 galleryMediaDownloadActionsViewModel = get(),
                 galleryMediaRemoteActionsViewModel = get(),
                 featureFlags = get(),
+                isLibraryReadOnly = get<EnvSession>().isReadOnly,
             )
         }
 

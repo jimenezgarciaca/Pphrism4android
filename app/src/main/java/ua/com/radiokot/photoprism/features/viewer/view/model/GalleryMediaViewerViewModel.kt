@@ -30,6 +30,7 @@ import ua.com.radiokot.photoprism.features.viewer.logic.BackgroundMediaFileDownl
 import ua.com.radiokot.photoprism.util.LocalDate
 import java.util.concurrent.TimeUnit
 import kotlin.math.roundToInt
+import ua.com.radiokot.photoprism.env.data.model.EnvSession
 
 class GalleryMediaViewerViewModel(
     private val galleryMediaRepositoryFactory: SimpleGalleryMediaRepository.Factory,
@@ -39,6 +40,7 @@ class GalleryMediaViewerViewModel(
     private val webUrlFactory: MediaWebUrlFactory,
     private val previewUrlFactory: MediaPreviewUrlFactory,
     private val featureFlags: FeatureFlags,
+    private val envSession: EnvSession,
 ) : ViewModel(),
     GalleryMediaDownloadActionsViewModel by galleryMediaDownloadActionsViewModel,
     GalleryMediaRemoteActionsViewModel by galleryMediaRemoteActionsViewModel {
@@ -48,6 +50,12 @@ class GalleryMediaViewerViewModel(
     private var isInitialized = false
     var areActionsEnabled = false
         private set
+
+    /**
+     * Read-only libraries can't delete files.
+     */
+    val canDelete: Boolean
+        get() = !envSession.isReadOnly
     private var isPageIndicatorEnabled = false
     private var staticSubtitle: String? = null
     private val currentLocalDate = LocalDate()

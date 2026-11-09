@@ -117,6 +117,7 @@ class GalleryActivity : BaseActivity() {
             menuRes = R.menu.gallery_search,
             onImportClicked = viewModel::onImportClicked,
             lifecycleOwner = this,
+            canImport = viewModel.canImport,
         )
     }
     private val fastScrollView: GalleryFastScrollView by lazy {
@@ -792,6 +793,7 @@ class GalleryActivity : BaseActivity() {
                 viewModel.onClearSelectionClicked()
             }
 
+            menu.findItem(R.id.delete)?.isVisible = viewModel.canDelete
             menu.showOverflowItemIcons(isBottomBar = true)
 
             setOnMenuItemClickListener { item ->

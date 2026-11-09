@@ -198,6 +198,7 @@ class GallerySingleRepositoryActivity : BaseActivity() {
                 viewModel.onClearSelectionClicked()
             }
 
+            menu.findItem(R.id.delete)?.isVisible = viewModel.canDelete
             menu.showOverflowItemIcons(isBottomBar = true)
 
             setOnMenuItemClickListener { item ->

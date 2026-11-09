@@ -57,6 +57,8 @@ class EnvSessionPersistenceOnPrefs(
         val previewToken: String,
         @JsonProperty("dt")
         val downloadToken: String,
+        @JsonProperty("ro")
+        val isReadOnly: Boolean?,
     ) {
         constructor(source: EnvSession) : this(
             id = source.id,
@@ -65,6 +67,7 @@ class EnvSessionPersistenceOnPrefs(
             httpAuth = source.envConnectionParams.httpAuth,
             previewToken = source.previewToken,
             downloadToken = source.downloadToken,
+            isReadOnly = source.isReadOnly,
         )
 
         fun toSource() = EnvSession(
@@ -76,6 +79,7 @@ class EnvSessionPersistenceOnPrefs(
             ),
             previewToken = previewToken,
             downloadToken = downloadToken,
+            isReadOnly = isReadOnly == true,
         )
     }
 }

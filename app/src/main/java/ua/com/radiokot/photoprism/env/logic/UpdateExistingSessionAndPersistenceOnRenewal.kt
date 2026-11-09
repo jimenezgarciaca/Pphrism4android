@@ -11,6 +11,7 @@ class UpdateExistingSessionAndPersistenceOnRenewal(
         existingSession.id = newSession.id
         existingSession.downloadToken = newSession.downloadToken
         existingSession.previewToken = newSession.previewToken
+        existingSession.isReadOnly = newSession.isReadOnly
         sessionPersistence?.saveItem(existingSession)
     }
 }

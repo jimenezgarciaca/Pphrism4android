@@ -565,7 +565,8 @@ class MediaViewerActivity : BaseActivity() {
         menu.findItem(R.id.remove_from_album).isVisible =
             viewModel.areActionsEnabled && viewModel.canRemoveFromAlbum
         menu.findItem(R.id.archive).isVisible = viewModel.areActionsEnabled
-        menu.findItem(R.id.delete).isVisible = viewModel.areActionsEnabled
+        menu.findItem(R.id.delete).isVisible =
+            viewModel.areActionsEnabled && viewModel.canDelete
 
         with(menu.findItem(R.id.is_private)) {
             isVisible = viewModel.areActionsEnabled
