@@ -9,14 +9,15 @@ import org.koin.dsl.bind
 import org.koin.dsl.module
 import ua.com.radiokot.photoprism.featureflags.logic.FeatureFlags
 import ua.com.radiokot.photoprism.featureflags.logic.FeatureSetFeatureFlags
-import ua.com.radiokot.photoprism.features.ext.data.storage.GalleryExtensionsStateRepository
 import ua.com.radiokot.photoprism.features.gallery.search.logic.TvDetector
 
-val devFeatureFlagsModule = module {
+// Pphrism: no paid extensions, no extension store and no license keys.
+// Memories and the photo frame widget are always available.
+private val pphrismFeatureFlagsModule = module {
     single {
         FeatureSetFeatureFlags {
+            add(FeatureFlags.Feature.MEMORIES_EXTENSION)
             add(FeatureFlags.Feature.PHOTO_FRAME_WIDGET)
-            add(FeatureFlags.Feature.EXTENSION_STORE)
             addMapIfSupported(
                 context = androidApplication(),
             )
@@ -24,38 +25,15 @@ val devFeatureFlagsModule = module {
                 context = androidApplication(),
                 tvDetector = get(),
             )
-        } + get<GalleryExtensionsStateRepository>()
+        }
     } bind FeatureFlags::class
 }
 
-val releaseFeatureFlagsModule = module {
-    single {
-        FeatureSetFeatureFlags {
-            add(FeatureFlags.Feature.EXTENSION_STORE)
-            addMapIfSupported(
-                context = androidApplication(),
-            )
-            addPanorama3DViewerIfSupported(
-                context = androidApplication(),
-                tvDetector = get(),
-            )
-        } + get<GalleryExtensionsStateRepository>()
-    } bind FeatureFlags::class
-}
+val devFeatureFlagsModule = pphrismFeatureFlagsModule
 
-val playReleaseFeatureFlagsModule = module {
-    single {
-        FeatureSetFeatureFlags {
-            addMapIfSupported(
-                context = androidApplication(),
-            )
-            addPanorama3DViewerIfSupported(
-                context = androidApplication(),
-                tvDetector = get(),
-            )
-        } + get<GalleryExtensionsStateRepository>()
-    } bind FeatureFlags::class
-}
+val releaseFeatureFlagsModule = pphrismFeatureFlagsModule
+
+val playReleaseFeatureFlagsModule = pphrismFeatureFlagsModule
 
 private fun MutableSet<FeatureFlags.Feature>.addMapIfSupported(
     context: Context,
