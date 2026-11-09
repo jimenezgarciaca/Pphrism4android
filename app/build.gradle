@@ -12,6 +12,9 @@ plugins {
     id "com.jaredsburrows.license"
 }
 
+// Written by CI from the repository secrets; never committed.
+def releaseKeystoreFile = project.file("release.keystore")
+
 def fileProviderAuthority = ""
 
 android {
@@ -53,6 +56,15 @@ android {
             keyAlias "androiddebugkey"
             keyPassword "android"
         }
+
+        // The release key, from the RELEASE_* repository secrets.
+        // PKCS12 keystores use the same password for the store and the key.
+        release {
+            storeFile releaseKeystoreFile
+            storePassword System.getenv("RELEASE_KEYSTORE_PASSWORD")
+            keyAlias System.getenv("RELEASE_KEY_ALIAS")
+            keyPassword System.getenv("RELEASE_KEYSTORE_PASSWORD")
+        }
     }
 
     buildTypes {
@@ -74,7 +86,8 @@ android {
 
             debuggable false
 
-            signingConfig signingConfigs.debug
+            // Without the release secrets, the build is still signed, with the debug key.
+            signingConfig(releaseKeystoreFile.exists() ? signingConfigs.release : signingConfigs.debug)
 
             manifestPlaceholders.fileProviderAuthority = fileProviderAuthority
             buildConfigField 'String', 'FILE_PROVIDER_AUTHORITY', "\"" + fileProviderAuthority + "\""

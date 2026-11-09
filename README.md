@@ -41,6 +41,8 @@ Se distribuye bajo la misma licencia, GNU GPL v3 (ver `LICENSE`).
 
 Cada push a `main` compila un APK release en GitHub Actions (workflow "Build APK"). El APK se descarga desde los artefactos de la ejecución.
 
+La firma usa la clave release de los secretos del repositorio `RELEASE_KEYSTORE_BASE64`, `RELEASE_KEYSTORE_PASSWORD` y `RELEASE_KEY_ALIAS`. Si faltan, el APK se firma con la clave de depuración incluida en el repositorio y la ejecución lo avisa.
+
 El push a la rama `analysis` lanza el análisis de código (Android Lint y avisos de Kotlin) y publica los resultados en la rama `analysis-results`.
 
 La API de PhotoPrism no tiene política de compatibilidad entre versiones; conviene probar la app antes de actualizar el servidor.

@@ -22,9 +22,24 @@ jobs:
           java-version: ${{ env.java_version }}
           distribution: temurin
 
+      # The release key comes from the RELEASE_* repository secrets.
+      # Without them, the APK is signed with the debug key.
+      - name: Prepare the release key
+        env:
+          RELEASE_KEYSTORE_BASE64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$RELEASE_KEYSTORE_BASE64" ]; then
+            echo "$RELEASE_KEYSTORE_BASE64" | base64 --decode > app/release.keystore
+            echo "::notice::Signing with the release key"
+          else
+            echo "::warning::Release secrets missing, signing with the debug key"
+          fi
+
       # Release: shrunk by R8 but not obfuscated, so crash reports stay readable.
-      # Signed with the repository key, like the debug builds.
       - name: Build release APK
+        env:
+          RELEASE_KEYSTORE_PASSWORD: ${{ secrets.RELEASE_KEYSTORE_PASSWORD }}
+          RELEASE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
         run: |
           set -o pipefail
           ./gradlew app:assembleRelease --stacktrace 2>&1 | tee build.log

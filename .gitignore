@@ -50,3 +50,6 @@ app/keystore.properties
 
 # Dev playground
 app/src/test/java/ua/com/radiokot/photoprism/dev/
+
+# Release key, written by CI from the repository secrets
+app/release.keystore
