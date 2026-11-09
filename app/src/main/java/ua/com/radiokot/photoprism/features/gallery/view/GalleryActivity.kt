@@ -6,6 +6,8 @@ import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.view.KeyEvent
+import android.view.MotionEvent
+import android.view.ScaleGestureDetector
 import android.widget.Toast
 import androidx.activity.result.ActivityResult
 import androidx.activity.result.PickVisualMediaRequest
@@ -20,6 +22,7 @@ import androidx.core.view.updatePadding
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.GridLayoutManager.SpanSizeLookup
+import androidx.recyclerview.widget.RecyclerView
 import androidx.recyclerview.widget.RecyclerView.Adapter
 import androidx.recyclerview.widget.RecyclerView.ViewHolder
 import androidx.recyclerview.widget.SimpleItemAnimator
@@ -94,6 +97,7 @@ class GalleryActivity : BaseActivity() {
     private val galleryItemsAdapter = ItemAdapter<GalleryListItem>()
     private lateinit var endlessScrollListener: EndlessRecyclerOnScrollListener
     private var currentListItemScale: GalleryItemScale? = null
+    private lateinit var galleryLayoutManager: GridLayoutManager
 
     private val downloadProgressView: DownloadProgressView by lazy {
         DownloadProgressView(
@@ -291,11 +295,7 @@ class GalleryActivity : BaseActivity() {
 
         viewModel.itemScale.observeOnMain().subscribe(this) { itemScale ->
             if (currentListItemScale != null && itemScale != currentListItemScale) {
-                // Will not do for pinch gesture.
-                @Suppress("DEPRECATION")
-                lifecycleScope.launchWhenResumed {
-                    recreate()
-                }
+                applyItemScale(itemScale)
             }
         }
     }
@@ -644,25 +644,27 @@ class GalleryActivity : BaseActivity() {
             }
 
             // Make items of particular types fill the grid row.
-            val gridLayoutManager = GridLayoutManager(context, spanCount).apply {
-                spanSizeLookup = object : SpanSizeLookup() {
-                    override fun getSpanSize(position: Int): Int =
-                        when (galleryAdapter.getItemViewType(position)) {
-                            R.id.list_item_gallery_loading_footer,
-                            R.layout.list_item_gallery_small_header,
-                            R.layout.list_item_gallery_large_header,
-                            GalleryMemoriesListView.RECYCLER_VIEW_TYPE,
-                                ->
-                                spanCount
+            // The span count changes when pinching, so it is read each time.
+            val gridLayoutManager = GridLayoutManager(context, spanCount)
+            gridLayoutManager.spanSizeLookup = object : SpanSizeLookup() {
+                override fun getSpanSize(position: Int): Int =
+                    when (galleryAdapter.getItemViewType(position)) {
+                        R.id.list_item_gallery_loading_footer,
+                        R.layout.list_item_gallery_small_header,
+                        R.layout.list_item_gallery_large_header,
+                        GalleryMemoriesListView.RECYCLER_VIEW_TYPE,
+                            ->
+                            gridLayoutManager.spanCount
 
-                            else ->
-                                1
-                        }
-                }
+                        else ->
+                            1
+                    }
             }
+            galleryLayoutManager = gridLayoutManager
 
             adapter = galleryAdapter
             layoutManager = gridLayoutManager
+            initPinchToScale()
 
             endlessScrollListener = object : EndlessRecyclerOnScrollListener(
                 footerAdapter = galleryProgressFooterAdapter,
@@ -834,6 +836,99 @@ class GalleryActivity : BaseActivity() {
                 viewModel.onDownloadedFilesShared()
             }
         }
+    }
+
+    /**
+     * Pinching the grid changes its scale one step at a time:
+     * spreading the fingers makes the items bigger, pinching makes them smaller.
+     */
+    private fun initPinchToScale() {
+        val scaleDetector = ScaleGestureDetector(
+            this,
+            object : ScaleGestureDetector.SimpleOnScaleGestureListener() {
+                private var accumulatedFactor = 1f
+
+                override fun onScaleBegin(detector: ScaleGestureDetector): Boolean {
+                    accumulatedFactor = 1f
+                    return true
+                }
+
+                override fun onScale(detector: ScaleGestureDetector): Boolean {
+                    accumulatedFactor *= detector.scaleFactor
+                    val step = when {
+                        accumulatedFactor > PINCH_STEP_FACTOR -> 1
+                        accumulatedFactor < 1 / PINCH_STEP_FACTOR -> -1
+                        else -> 0
+                    }
+                    if (step != 0) {
+                        accumulatedFactor = 1f
+                        stepItemScale(step)
+                    }
+                    return true
+                }
+            }
+        )
+
+        view.galleryRecyclerView.addOnItemTouchListener(
+            object : RecyclerView.SimpleOnItemTouchListener() {
+                override fun onInterceptTouchEvent(rv: RecyclerView, e: MotionEvent): Boolean {
+                    scaleDetector.onTouchEvent(e)
+                    // Take over the gesture once 2 fingers are scaling,
+                    // so the list neither scrolls nor clicks.
+                    return scaleDetector.isInProgress
+                }
+
+                override fun onTouchEvent(rv: RecyclerView, e: MotionEvent) {
+                    scaleDetector.onTouchEvent(e)
+                }
+            }
+        )
+    }
+
+    private fun stepItemScale(step: Int) {
+        val scales = GalleryItemScale.values().toList()
+        val currentIndex = scales.indexOf(viewModel.itemScale.value!!)
+        val newScale = scales.getOrNull(currentIndex + step)
+            ?: return
+
+        log.debug {
+            "stepItemScale(): changing_scale:" +
+                    "\nstep=$step," +
+                    "\nnewScale=$newScale"
+        }
+
+        viewModel.itemScale.onNext(newScale)
+    }
+
+    /**
+     * Applies the new scale to the grid in place, without recreating the screen.
+     * The view model re-posts the items for the new scale.
+     */
+    private fun applyItemScale(itemScale: GalleryItemScale) {
+        currentListItemScale = itemScale
+
+        if (!::galleryLayoutManager.isInitialized) {
+            return
+        }
+
+        val minItemWidthPx =
+            resources.getDimensionPixelSize(R.dimen.list_item_gallery_media_min_size)
+        val scaledMinItemWidthPx = ceil(minItemWidthPx * itemScale.factor)
+            .toInt()
+            .coerceAtLeast(1)
+        val listWidth = view.galleryRecyclerView.measuredWidth
+            .takeIf { it > 0 }
+            ?: return
+        val spanCount = (listWidth / scaledMinItemWidthPx).coerceAtLeast(1)
+
+        log.debug {
+            "applyItemScale(): applying:" +
+                    "\nitemScale=$itemScale," +
+                    "\nspanCount=$spanCount"
+        }
+
+        galleryLayoutManager.spanCount = spanCount
+        galleryLayoutManager.spanSizeLookup.invalidateSpanIndexCache()
     }
 
     private fun initSwipeRefresh() = with(view.swipeRefreshLayout) {
@@ -1202,6 +1297,9 @@ class GalleryActivity : BaseActivity() {
 
     companion object {
         private const val FALLBACK_LIST_SIZE = 100
+
+        // How much the fingers must spread or pinch to change the grid scale by 1 step.
+        private const val PINCH_STEP_FACTOR = 1.3f
         const val ACTION_BOOKMARK_SHORTCUT = "bookmark-shortcut"
         const val BOOKMARK_ID_EXTRA = "bookmark-id"
 
