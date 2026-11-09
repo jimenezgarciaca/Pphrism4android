@@ -1,11 +1,18 @@
 name: Publish release
 
-# Runs when a release is published on GitHub with a tag like "v0.2.0".
-# Builds the release APK signed with the release key and attaches it
-# to the release. The tag must match versionName in app/build.gradle.
+# Runs when a tag like "v0.2.0" is pushed, or a release with such a tag
+# is published on GitHub. Builds the APK signed with the release key,
+# creates the release if it doesn't exist (notes from CHANGELOG.md)
+# and attaches the APK. The tag must match versionName in app/build.gradle.
 on:
+  push:
+    tags: ['v*']
   release:
     types: [published]
+
+# Both events may fire for the same tag; the second run only re-uploads the APK.
+concurrency:
+  group: release-${{ github.ref_name }}
 
 permissions:
   contents: write
@@ -66,9 +73,17 @@ jobs:
                 printf '::error::%s\n' "${line//%/%25}"
               done
 
-      - name: Attach the APK to the release
+      - name: Create the release and attach the APK
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release upload "$GITHUB_REF_NAME" app/build/outputs/apk/release/*.apk --clobber
-          echo "::notice::APK attached to $GITHUB_REF_NAME"
+          tag="$GITHUB_REF_NAME"
+          version="${tag#v}"
+          if ! gh release view "$tag" > /dev/null 2>&1; then
+            # Notes: the section of this version in CHANGELOG.md.
+            awk -v v="## $version" '$0 == v {f=1; next} /^## / {if (f) exit} f' CHANGELOG.md > notes.md
+            [ -s notes.md ] || echo "Pphrism $version" > notes.md
+            gh release create "$tag" --title "Pphrism $version" --notes-file notes.md --verify-tag
+          fi
+          gh release upload "$tag" app/build/outputs/apk/release/*.apk --clobber
+          echo "::notice::APK attached to $tag"
