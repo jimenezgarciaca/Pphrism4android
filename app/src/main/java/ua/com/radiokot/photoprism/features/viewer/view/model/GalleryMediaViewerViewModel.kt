@@ -56,6 +56,13 @@ class GalleryMediaViewerViewModel(
      */
     val canDelete: Boolean
         get() = !envSession.isReadOnly
+
+    /**
+     * Whether the viewed items are archived, so they can be restored instead of archived.
+     */
+    val isArchiveView: Boolean
+        get() = ::galleryMediaRepository.isInitialized
+                && galleryMediaRepository.params.isArchive
     private var isPageIndicatorEnabled = false
     private var staticSubtitle: String? = null
     private val currentLocalDate = LocalDate()
@@ -370,10 +377,18 @@ class GalleryMediaViewerViewModel(
             return
         }
 
-        galleryMediaRemoteActionsViewModel.archiveGalleryMedia(
-            mediaUids = listOf(item.uid),
-            currentMediaRepository = galleryMediaRepository,
-        )
+        // In the archive, the same action takes the item out of it.
+        if (galleryMediaRepository.params.isArchive) {
+            galleryMediaRemoteActionsViewModel.restoreGalleryMedia(
+                mediaUids = listOf(item.uid),
+                currentMediaRepository = galleryMediaRepository,
+            )
+        } else {
+            galleryMediaRemoteActionsViewModel.archiveGalleryMedia(
+                mediaUids = listOf(item.uid),
+                currentMediaRepository = galleryMediaRepository,
+            )
+        }
     }
 
     fun onDeleteClicked(position: Int) {

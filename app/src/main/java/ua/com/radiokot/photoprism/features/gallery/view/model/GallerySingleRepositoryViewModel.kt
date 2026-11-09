@@ -40,6 +40,12 @@ class GallerySingleRepositoryViewModel(
      */
     val canDelete: Boolean
         get() = !envSession.isReadOnly
+
+    /**
+     * Whether the shown items are archived, so they can be restored instead of archived.
+     */
+    val isArchiveView: Boolean
+        get() = currentMediaRepository?.params?.isArchive == true
     private var isInitialized = false
     private lateinit var itemsOrder: BehaviorSubject<GalleryItemsOrder>
     private val mediaRepositoryChanges = BehaviorSubject.create<SimpleGalleryMediaRepository>()
@@ -415,13 +421,24 @@ class GallerySingleRepositoryViewModel(
             "Archive multiple selection button is only clickable when something is selected"
         }
 
-        galleryMediaRemoteActionsViewModel.archiveGalleryMedia(
-            mediaUids = selectedMediaByUid.keys.toList(),
-            currentMediaRepository = currentMediaRepository.checkNotNull {
-                "There must be a media repository to archive items from"
-            },
-            onStarted = ::switchToViewing,
-        )
+        val repository = currentMediaRepository.checkNotNull {
+            "There must be a media repository to archive items from"
+        }
+
+        // In the archive, the same action takes the items out of it.
+        if (repository.params.isArchive) {
+            galleryMediaRemoteActionsViewModel.restoreGalleryMedia(
+                mediaUids = selectedMediaByUid.keys.toList(),
+                currentMediaRepository = repository,
+                onStarted = ::switchToViewing,
+            )
+        } else {
+            galleryMediaRemoteActionsViewModel.archiveGalleryMedia(
+                mediaUids = selectedMediaByUid.keys.toList(),
+                currentMediaRepository = repository,
+                onStarted = ::switchToViewing,
+            )
+        }
     }
 
     fun onDeleteMultipleSelectionClicked() {

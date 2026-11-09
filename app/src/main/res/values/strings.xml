@@ -234,6 +234,7 @@
     <string name="collections">Collections</string>
     <string name="videos">Videos</string>
     <string name="archive_collection">Archive</string>
+    <string name="restore_action">Restore</string>
     <string name="crash_report_title">The app closed unexpectedly</string>
     <string name="crash_report_message">A report of the error was saved. Share it to help find the cause.</string>
     <string name="info">Info</string>

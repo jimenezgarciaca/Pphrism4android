@@ -230,6 +230,7 @@
     <string name="collections">Colecciones</string>
     <string name="videos">Vídeos</string>
     <string name="archive_collection">Archivo</string>
+    <string name="restore_action">Restaurar</string>
     <string name="crash_report_title">La app se cerró por un error</string>
     <string name="crash_report_message">Se ha guardado un informe del fallo. Compártelo para poder localizar la causa.</string>
     <string name="info">Información</string>

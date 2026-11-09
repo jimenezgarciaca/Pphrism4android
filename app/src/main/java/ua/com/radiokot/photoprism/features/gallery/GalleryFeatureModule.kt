@@ -23,6 +23,7 @@ import ua.com.radiokot.photoprism.features.gallery.data.storage.GalleryPreferenc
 import ua.com.radiokot.photoprism.features.gallery.data.storage.SimpleGalleryMediaRepository
 import ua.com.radiokot.photoprism.features.gallery.logic.AddGalleryMediaToAlbumUseCase
 import ua.com.radiokot.photoprism.features.gallery.logic.ArchiveGalleryMediaUseCase
+import ua.com.radiokot.photoprism.features.gallery.logic.RestoreGalleryMediaUseCase
 import ua.com.radiokot.photoprism.features.gallery.logic.DeleteGalleryMediaUseCase
 import ua.com.radiokot.photoprism.features.gallery.logic.DownloadFileUseCase
 import ua.com.radiokot.photoprism.features.gallery.logic.FileReturnIntentCreator
@@ -164,6 +165,7 @@ val galleryFeatureModule = module {
         viewModelOf(::GallerySingleRepositoryViewModel)
 
         scopedOf(::ArchiveGalleryMediaUseCase)
+        scopedOf(::RestoreGalleryMediaUseCase)
         scopedOf(::DeleteGalleryMediaUseCase)
         scopedOf(::AddGalleryMediaToAlbumUseCase)
         scopedOf(::RemoveGalleryMediaFromAlbumUseCase)

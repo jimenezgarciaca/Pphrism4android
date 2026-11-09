@@ -315,6 +315,21 @@ class SimpleGalleryMediaRepository(
             removeLocally(itemUids.toSet())
         }
 
+    /**
+     * Takes the items out of the archive.
+     * They leave this repository, as it is expected to show archived items.
+     */
+    fun restore(
+        itemUids: Collection<String>
+    ): Completable = {
+        photoPrismPhotosService.batchRestore(PhotoPrismBatchPhotoUids(itemUids))
+    }
+        .toCompletable()
+        .subscribeOn(Schedulers.io())
+        .doOnComplete {
+            removeLocally(itemUids.toSet())
+        }
+
     fun delete(
         itemUids: Collection<String>
     ): Completable = {
@@ -367,6 +382,12 @@ class SimpleGalleryMediaRepository(
         val itemsOrder: GalleryItemsOrder = GalleryItemsOrder.NEWEST_FIRST,
     ) : Parcelable {
 
+        /**
+         * Whether this repository shows archived content.
+         */
+        val isArchive: Boolean
+            get() = query?.contains(ARCHIVED_QUERY) == true
+
         constructor(
             searchConfig: SearchConfig,
             postFilterExcludePersonIds: Set<String> = emptySet(),
@@ -386,6 +407,11 @@ class SimpleGalleryMediaRepository(
             // It is better, of course, to dynamically adjust
             // to the max number of items on the screen.
             const val DEFAULT_PAGE_LIMIT = 80
+
+            /**
+             * PhotoPrism search filter for archived content.
+             */
+            const val ARCHIVED_QUERY = "archived:true"
         }
     }
 

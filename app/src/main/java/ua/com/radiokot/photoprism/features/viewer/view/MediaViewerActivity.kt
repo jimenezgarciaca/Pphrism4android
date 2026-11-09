@@ -587,6 +587,11 @@ class MediaViewerActivity : BaseActivity() {
         // Archive is a button at the bottom, like share and favorite.
         menu.findItem(R.id.archive).isVisible = false
         view.archiveButton.isVisible = viewModel.areActionsEnabled
+        if (viewModel.isArchiveView) {
+            view.archiveButton.setIconResource(R.drawable.ic_unarchive)
+            view.archiveButton.contentDescription = getString(R.string.restore_action)
+            ViewCompat.setTooltipText(view.archiveButton, view.archiveButton.contentDescription)
+        }
         menu.findItem(R.id.delete).isVisible =
             viewModel.areActionsEnabled && viewModel.canDelete
 

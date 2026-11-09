@@ -11,12 +11,14 @@ import ua.com.radiokot.photoprism.features.albums.data.model.DestinationAlbum
 import ua.com.radiokot.photoprism.features.gallery.data.storage.SimpleGalleryMediaRepository
 import ua.com.radiokot.photoprism.features.gallery.logic.AddGalleryMediaToAlbumUseCase
 import ua.com.radiokot.photoprism.features.gallery.logic.ArchiveGalleryMediaUseCase
+import ua.com.radiokot.photoprism.features.gallery.logic.RestoreGalleryMediaUseCase
 import ua.com.radiokot.photoprism.features.gallery.logic.DeleteGalleryMediaUseCase
 import ua.com.radiokot.photoprism.features.gallery.logic.RemoveGalleryMediaFromAlbumUseCase
 import ua.com.radiokot.photoprism.features.viewer.logic.UpdateGalleryMediaAttributesUseCase
 
 class GalleryMediaRemoteActionsViewModelDelegateImpl(
     private val archiveGalleryMediaUseCase: ArchiveGalleryMediaUseCase,
+    private val restoreGalleryMediaUseCase: RestoreGalleryMediaUseCase,
     private val deleteGalleryMediaUseCase: DeleteGalleryMediaUseCase,
     private val updateGalleryMediaAttributesUseCase: UpdateGalleryMediaAttributesUseCase,
     private val addGalleryMediaToAlbumUseCase: AddGalleryMediaToAlbumUseCase,
@@ -104,6 +106,41 @@ class GalleryMediaRemoteActionsViewModelDelegateImpl(
                 onComplete = {
                     log.debug {
                         "archiveGalleryMedia(): successfully_archived"
+                    }
+                }
+            )
+            .autoDispose(this)
+    }
+
+    override fun restoreGalleryMedia(
+        mediaUids: Collection<String>,
+        currentMediaRepository: SimpleGalleryMediaRepository,
+        onStarted: () -> Unit,
+    ) {
+        restoreGalleryMediaUseCase
+            .invoke(
+                mediaUids = mediaUids,
+                currentGalleryMediaRepository = currentMediaRepository,
+            )
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .doOnSubscribe {
+                log.debug {
+                    "restoreGalleryMedia(): start_restoring:" +
+                            "\nitems=${mediaUids.size}"
+                }
+
+                onStarted()
+            }
+            .subscribeBy(
+                onError = { error ->
+                    log.error(error) {
+                        "restoreGalleryMedia(): failed_restoring"
+                    }
+                },
+                onComplete = {
+                    log.debug {
+                        "restoreGalleryMedia(): successfully_restored"
                     }
                 }
             )

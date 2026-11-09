@@ -199,6 +199,12 @@ class GallerySingleRepositoryActivity : BaseActivity() {
             }
 
             menu.findItem(R.id.delete)?.isVisible = viewModel.canDelete
+            if (viewModel.isArchiveView) {
+                menu.findItem(R.id.archive)?.apply {
+                    setTitle(R.string.restore_action)
+                    setIcon(R.drawable.ic_unarchive)
+                }
+            }
             menu.showOverflowItemIcons(isBottomBar = true)
 
             setOnMenuItemClickListener { item ->
