@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Search page shown under the search bar when the "Search" tab is selected:
+<!-- Search page shown under the search bar when the search button is clicked:
 people, places and categories to browse. The top padding is set in code
 to leave the search bar visible. -->
 <androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"

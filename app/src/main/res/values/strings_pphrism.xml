@@ -17,4 +17,7 @@ other languages fall back to English. -->
     <string name="info_resolution">Resolution</string>
     <string name="info_location">Location</string>
     <string name="open_in_maps">Open in maps</string>
+    <string name="library_account">Library and settings</string>
+    <string name="public_access">Public access</string>
+    <string name="back">Back</string>
 </resources>

@@ -25,7 +25,7 @@ import ua.com.radiokot.photoprism.features.people.data.storage.PeopleRepository
 import ua.com.radiokot.photoprism.features.people.view.model.SelectablePersonListItem
 
 /**
- * The page of the "Search" tab: people, places and categories to browse.
+ * The search page, opened with the search button: people, places and categories to browse.
  * The search bar stays on top of it to type a query or set filters.
  */
 class GallerySearchHomeView(

@@ -15,4 +15,7 @@
     <string name="info_resolution">Resolución</string>
     <string name="info_location">Ubicación</string>
     <string name="open_in_maps">Abrir en mapas</string>
+    <string name="library_account">Biblioteca y ajustes</string>
+    <string name="public_access">Acceso público</string>
+    <string name="back">Atrás</string>
 </resources>

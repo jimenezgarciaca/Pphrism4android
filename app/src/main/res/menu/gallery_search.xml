@@ -27,9 +27,9 @@
         app:showAsAction="always"
         tools:visible="true" />
     <item
-        android:id="@+id/importt"
-        android:icon="@drawable/ic_upload"
-        android:title="@string/importt"
+        android:id="@+id/account"
+        android:icon="@drawable/ic_account_circle_outline"
+        android:title="@string/library_account"
         android:visible="false"
         app:iconTint="?colorOnSurfaceVariant"
         app:showAsAction="always"

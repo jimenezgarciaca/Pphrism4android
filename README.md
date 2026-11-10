@@ -18,7 +18,7 @@ Se distribuye bajo la misma licencia, GNU GPL v3 (ver `LICENSE`).
 
 - Sin tienda de extensiones ni claves de licencia: Recuerdos y el widget de marco de fotos están siempre disponibles.
 
-- Navegación inferior con Fotos, Colecciones y Buscar.
+- Navegación al estilo de Google Fotos: menú lateral con Fotos, Archivo y las colecciones, búsqueda en un botón flotante y ajustes en la hoja de cuenta.
 
 - Colecciones: personas, álbumes, favoritos, vídeos, archivo (con restaurar), mapa, calendario, etiquetas y carpetas.
 

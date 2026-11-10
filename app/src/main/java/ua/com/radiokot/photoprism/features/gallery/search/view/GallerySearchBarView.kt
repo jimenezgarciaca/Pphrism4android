@@ -1,19 +1,25 @@
 package ua.com.radiokot.photoprism.features.gallery.search.view
 
 import android.annotation.SuppressLint
+import android.content.res.ColorStateList
 import android.text.TextUtils
+import android.util.TypedValue
+import android.view.Gravity
 import android.view.KeyEvent
 import android.view.MenuItem
 import android.view.View
+import android.view.ViewGroup
 import androidx.annotation.MenuRes
 import androidx.appcompat.view.SupportMenuInflater
 import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.forEach
+import androidx.core.view.updateLayoutParams
 import androidx.core.view.updatePadding
 import androidx.lifecycle.LifecycleOwner
 import com.google.android.material.appbar.AppBarLayout
+import com.google.android.material.color.MaterialColors
 import com.google.android.material.search.SearchBar
 import com.squareup.picasso.Picasso
 import org.koin.core.component.KoinScopeComponent
@@ -31,14 +37,17 @@ import ua.com.radiokot.photoprism.features.gallery.search.view.model.GallerySear
 
 /**
  * A view binding gallery search and [SearchBar].
+ *
+ * With no search applied and the search page closed, the bar looks like a plain top bar:
+ * the menu button, the app name in the middle and the account button.
+ * Otherwise, it looks like a search field.
  */
 class GallerySearchBarView(
     private val viewModel: GallerySearchViewModel,
     @MenuRes
     private val menuRes: Int,
-    private val onImportClicked: () -> Unit,
     lifecycleOwner: LifecycleOwner,
-    private val canImport: Boolean = true,
+    private val onAccountClicked: () -> Unit = {},
 ) : LifecycleOwner by lifecycleOwner, KoinScopeComponent {
     override val scope: Scope
         get() = getKoin().getScope(DI_SCOPE_SESSION)
@@ -52,6 +61,38 @@ class GallerySearchBarView(
     private lateinit var searchSummaryFactory: AppliedGallerySearchSummaryFactory
     private var viewToFocusDown: View? = null
     private var viewToFocusLeft: View? = null
+    private var currentState: GallerySearchViewModel.State? = null
+    private var onMenuClicked: (() -> Unit)? = null
+    private var onBackClicked: (() -> Unit)? = null
+    private var defaultTextSizePx = 0f
+    private var defaultHintTextColors: ColorStateList? = null
+    private var titleTextColor = 0
+
+    /**
+     * Whether the search page is shown under the bar,
+     * which then looks like a search field with the back button.
+     */
+    var isSearchPageShown = false
+        set(value) {
+            field = value
+            updateAppearance()
+        }
+
+    /**
+     * Whether the bar looks like a plain top bar.
+     */
+    private val isIdle: Boolean
+        get() = !isSearchPageShown && when (val state = currentState) {
+            null,
+            GallerySearchViewModel.State.NoSearch ->
+                true
+
+            is GallerySearchViewModel.State.Configuring ->
+                state.alreadyAppliedSearch == null
+
+            is GallerySearchViewModel.State.Applied ->
+                false
+        }
 
     fun init(
         searchBar: SearchBar,
@@ -78,17 +119,26 @@ class GallerySearchBarView(
             WindowInsetsCompat.CONSUMED
         }
 
-        setHint(
-            R.string.search_the_library
-        )
-
         textView.ellipsize = TextUtils.TruncateAt.END
+        // The text spans the bar so it can be centered.
+        textView.updateLayoutParams {
+            width = ViewGroup.LayoutParams.MATCH_PARENT
+        }
+        defaultTextSizePx = textView.textSize
+        defaultHintTextColors = textView.hintTextColors
+        titleTextColor = MaterialColors.getColor(
+            this,
+            com.google.android.material.R.attr.colorOnSurface,
+        )
 
         // Override the default bar click listener
         // to make the ViewModel in charge of the state.
+        // The plain top bar is not clickable, the search starts from the search page.
         post {
             setThrottleOnClickListener {
-                viewModel.onSearchSummaryClicked()
+                if (!isIdle) {
+                    viewModel.onSearchSummaryClicked()
+                }
             }
         }
 
@@ -111,8 +161,8 @@ class GallerySearchBarView(
                 R.id.edit_search_bookmark ->
                     viewModel.onEditBookmarkClicked()
 
-                R.id.importt ->
-                    onImportClicked()
+                R.id.account ->
+                    onAccountClicked()
             }
             true
         }
@@ -136,6 +186,45 @@ class GallerySearchBarView(
 
         // Important for focusing the bar on an emulator.
         searchBar.isFocusableInTouchMode = tvDetector.isRunningOnTv
+
+        updateAppearance()
+    }
+
+    private fun updateAppearance() = with(searchBar) {
+        val idle = isIdle
+
+        setHint(
+            if (idle)
+                R.string.app_name
+            else
+                R.string.search_the_library
+        )
+
+        if (idle) {
+            textView.gravity = Gravity.CENTER
+            textView.setTextSize(TypedValue.COMPLEX_UNIT_SP, IDLE_TITLE_TEXT_SIZE_SP)
+            textView.setHintTextColor(titleTextColor)
+        } else {
+            textView.gravity = Gravity.START or Gravity.CENTER_VERTICAL
+            textView.setTextSize(TypedValue.COMPLEX_UNIT_PX, defaultTextSizePx)
+            defaultHintTextColors?.also { textView.setHintTextColor(it) }
+        }
+
+        // The plain top bar has no field background.
+        background?.alpha = if (idle) 0 else 255
+
+        if (isSearchPageShown) {
+            navigationIcon = ContextCompat.getDrawable(context, R.drawable.ic_arrow_back)
+            navigationContentDescription = context.getString(R.string.back)
+            setNavigationOnClickListener { onBackClicked?.invoke() }
+        } else if (onMenuClicked != null) {
+            navigationIcon = ContextCompat.getDrawable(context, R.drawable.ic_menu)
+            navigationContentDescription = context.getString(R.string.menu)
+            setNavigationOnClickListener { onMenuClicked?.invoke() }
+        }
+
+        menuItems[R.id.account]?.isVisible =
+            idle && !tvDetector.isRunningOnTv
     }
 
     private fun subscribeToState() = viewModel.state.subscribe(this) { state ->
@@ -143,6 +232,8 @@ class GallerySearchBarView(
             "subscribeToState(): received_new_state:" +
                     "\nstate=$state"
         }
+
+        currentState = state
 
         // Override logic of the SearchBar text.
         searchBar.post {
@@ -168,24 +259,18 @@ class GallerySearchBarView(
                 }
         }
 
-        menuItems[R.id.reset_search]!!.isVisible =
+        menuItems[R.id.reset_search]?.isVisible =
             state is GallerySearchViewModel.State.Applied
 
-        menuItems[R.id.add_search_bookmark]!!.isVisible =
+        menuItems[R.id.add_search_bookmark]?.isVisible =
             state is GallerySearchViewModel.State.Applied
                     && state.search !is AppliedGallerySearch.Bookmarked
 
-        menuItems[R.id.edit_search_bookmark]!!.isVisible =
+        menuItems[R.id.edit_search_bookmark]?.isVisible =
             state is GallerySearchViewModel.State.Applied
                     && state.search is AppliedGallerySearch.Bookmarked
 
-        // Import is not visible on TV:
-        // 1. It would require more search bar focus hassle
-        // 2. Bro, what are you going to import from a TV?!
-        menuItems[R.id.importt]!!.isVisible =
-            state is GallerySearchViewModel.State.NoSearch
-                    && !tvDetector.isRunningOnTv
-                    && canImport
+        updateAppearance()
 
         log.debug {
             "subscribeToState(): handled_new_state:" +
@@ -193,12 +278,17 @@ class GallerySearchBarView(
         }
     }
 
-    fun addNavigationMenuIcon(onClicked: () -> Unit) = with(searchBar) {
-        navigationIcon = ContextCompat.getDrawable(context, R.drawable.ic_menu)
-        navigationContentDescription = context.getString(R.string.menu)
-        setNavigationOnClickListener {
-            onClicked()
-        }
+    /**
+     * Sets the actions of the navigation button:
+     * the menu one on the plain top bar and the back one on the search page.
+     */
+    fun setNavigation(
+        onMenuClicked: () -> Unit,
+        onBackClicked: () -> Unit,
+    ) {
+        this.onMenuClicked = onMenuClicked
+        this.onBackClicked = onBackClicked
+        updateAppearance()
     }
 
     fun setFocusDownView(view: View) {
@@ -207,5 +297,9 @@ class GallerySearchBarView(
 
     fun setFocusLeftView(view: View) {
         this.viewToFocusLeft = view
+    }
+
+    private companion object {
+        private const val IDLE_TITLE_TEXT_SIZE_SP = 22f
     }
 }

@@ -8,6 +8,7 @@ import android.os.Bundle
 import android.view.KeyEvent
 import android.view.MotionEvent
 import android.view.ScaleGestureDetector
+import android.view.ViewGroup
 import android.widget.Toast
 import androidx.activity.result.ActivityResult
 import androidx.activity.result.PickVisualMediaRequest
@@ -18,6 +19,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.doOnPreDraw
 import androidx.core.view.forEach
 import androidx.core.view.isInvisible
+import androidx.core.view.updateLayoutParams
 import androidx.core.view.updatePadding
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.GridLayoutManager
@@ -39,6 +41,9 @@ import io.reactivex.rxjava3.core.Single
 import io.reactivex.rxjava3.disposables.Disposable
 import io.reactivex.rxjava3.kotlin.subscribeBy
 import io.reactivex.rxjava3.schedulers.Schedulers
+import java.util.concurrent.TimeUnit
+import kotlin.math.ceil
+import kotlin.math.roundToInt
 import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import ua.com.radiokot.photoprism.R
@@ -64,6 +69,8 @@ import ua.com.radiokot.photoprism.features.gallery.data.storage.SimpleGalleryMed
 import ua.com.radiokot.photoprism.features.gallery.logic.FileReturnIntentCreator
 import ua.com.radiokot.photoprism.features.gallery.search.view.GallerySearchBarView
 import ua.com.radiokot.photoprism.features.gallery.search.view.GallerySearchView
+import ua.com.radiokot.photoprism.features.gallery.search.view.model.GallerySearchViewModel
+import ua.com.radiokot.photoprism.features.gallery.view.model.FilteredCollection
 import ua.com.radiokot.photoprism.features.gallery.view.model.GalleryContentLoadingError
 import ua.com.radiokot.photoprism.features.gallery.view.model.GalleryContentLoadingErrorResources
 import ua.com.radiokot.photoprism.features.gallery.view.model.GalleryItemScale
@@ -76,18 +83,13 @@ import ua.com.radiokot.photoprism.features.gallery.view.model.GalleryViewModel
 import ua.com.radiokot.photoprism.features.importt.view.ImportActivity
 import ua.com.radiokot.photoprism.features.labels.view.LabelsActivity
 import ua.com.radiokot.photoprism.features.map.view.MapActivity
+import ua.com.radiokot.photoprism.features.people.view.PeopleSelectionActivity
 import ua.com.radiokot.photoprism.features.prefs.view.PreferencesActivity
 import ua.com.radiokot.photoprism.features.viewer.view.MediaViewerActivity
 import ua.com.radiokot.photoprism.features.webview.view.WebViewActivity
 import ua.com.radiokot.photoprism.util.AsyncRecycledViewPoolInitializer
-import ua.com.radiokot.photoprism.view.ErrorView
-import java.util.concurrent.TimeUnit
 import ua.com.radiokot.photoprism.util.CrashReport
-import kotlin.math.ceil
-import kotlin.math.roundToInt
-import ua.com.radiokot.photoprism.features.gallery.view.model.FilteredCollection
-import ua.com.radiokot.photoprism.features.people.view.PeopleSelectionActivity
-import ua.com.radiokot.photoprism.features.gallery.search.view.model.GallerySearchViewModel
+import ua.com.radiokot.photoprism.view.ErrorView
 
 class GalleryActivity : BaseActivity() {
     private lateinit var rootView: ActivityGalleryBinding
@@ -122,9 +124,8 @@ class GalleryActivity : BaseActivity() {
         GallerySearchBarView(
             viewModel = viewModel.searchViewModel,
             menuRes = R.menu.gallery_search,
-            onImportClicked = viewModel::onImportClicked,
             lifecycleOwner = this,
-            canImport = viewModel.canImport,
+            onAccountClicked = ::openAccountSheet,
         )
     }
     private val fastScrollView: GalleryFastScrollView by lazy {
@@ -156,6 +157,8 @@ class GalleryActivity : BaseActivity() {
             viewModel = viewModel,
         )
     }
+    private var lastState: GalleryViewModel.State? = null
+    private var lastSearchState: GallerySearchViewModel.State? = null
     private val viewerLauncher = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult(),
         this::onViewerResult,
@@ -507,6 +510,9 @@ class GalleryActivity : BaseActivity() {
                     "\nstate=$state"
         }
 
+        lastState = state
+        updateSearchFabVisibility()
+
         title = when (state) {
             is GalleryViewModel.State.Selecting ->
                 getString(R.string.select_content)
@@ -799,44 +805,77 @@ class GalleryActivity : BaseActivity() {
         searchBarView.setFocusDownView(view.swipeRefreshLayout)
     }
 
-    private fun initNavigation() = with(navigationView) {
-        val bottomNavigation = rootView.bottomNavigation
-        val navigationRail = rootView.navigationRail
-
-        when {
-            bottomNavigation != null -> {
-                searchHome.init(view.searchHomeView)
-                initWithBottomNavigation(
-                    bottomNavigation = bottomNavigation,
-                    contentLayout = rootView.contentLayout,
-                    appBarLayout = view.appBarLayout,
-                    collections = view.collectionsView,
-                    searchHome = view.searchHomeView,
-                    onSearchHomeShown = searchHome::onShown,
-                    onPhotosReselected = {
-                        view.galleryRecyclerView.smoothScrollToPosition(0)
-                    },
-                )
-
-                // An applied search shows its results in the photos,
-                // so the search page must give way.
-                viewModel.searchViewModel.state.subscribe(this@GalleryActivity) { state ->
-                    if (state is GallerySearchViewModel.State.Applied) {
-                        showPhotosTab()
-                    }
+    private fun initNavigation() {
+        searchHome.init(view.searchHomeView)
+        navigationView.initWithDrawer(
+            drawerLayout = rootView.root,
+            navigationView = rootView.navigationView,
+            searchBarView = searchBarView,
+            appBarLayout = view.appBarLayout,
+            searchPage = view.searchHomeView,
+            onSearchPageVisibilityChanged = { isVisible ->
+                if (isVisible) {
+                    searchHome.onShown()
                 }
+                updateSearchFabVisibility()
+            },
+            onPhotosClicked = {
+                view.galleryRecyclerView.smoothScrollToPosition(0)
+            },
+        )
+        searchBarView.setFocusLeftView(rootView.navigationView)
+
+        viewModel.searchViewModel.state.subscribe(this) { state ->
+            lastSearchState = state
+
+            // An applied search shows its results in the photos,
+            // so the search page must give way.
+            if (state is GallerySearchViewModel.State.Applied) {
+                navigationView.showPhotos()
             }
 
-            navigationRail != null -> {
-                initWithRail(
-                    navigationRail = navigationRail,
-                )
-                searchBarView.setFocusLeftView(navigationRail)
-            }
-
-            else ->
-                error("The layout must have a navigation view")
+            updateSearchFabVisibility()
         }
+
+        with(view.searchFab) {
+            setOnClickListener {
+                navigationView.showSearchPage()
+            }
+
+            val margin = resources.getDimensionPixelSize(R.dimen.search_fab_margin)
+            ViewCompat.setOnApplyWindowInsetsListener(this) { fab, insets ->
+                val safeContent = insets.barsAndCutout()
+                fab.updateLayoutParams<ViewGroup.MarginLayoutParams> {
+                    bottomMargin = margin + safeContent.bottom
+                    rightMargin = margin + safeContent.right
+                }
+                insets
+            }
+        }
+    }
+
+    /**
+     * The search button is only shown on the photos with no search,
+     * as the search page and the applied search have their own search bar.
+     */
+    private fun updateSearchFabVisibility() {
+        val isVisible = lastState is GalleryViewModel.State.Viewing
+                && lastSearchState is GallerySearchViewModel.State.NoSearch
+                && !navigationView.isSearchPageVisible
+
+        if (isVisible) {
+            view.searchFab.show()
+        } else {
+            view.searchFab.hide()
+        }
+    }
+
+    private fun openAccountSheet() {
+        GalleryAccountSheet(
+            context = this,
+            onPreferencesClicked = viewModel::onPreferencesClicked,
+            onDisconnectConfirmed = viewModel::onDisconnectClicked,
+        ).show()
     }
 
     private fun initErrorView() {
@@ -1373,7 +1412,7 @@ class GalleryActivity : BaseActivity() {
             KeyEvent.KEYCODE_CHANNEL_UP,
         ),
             -> {
-            view.searchBar.callOnClick()
+            viewModel.searchViewModel.onSearchSummaryClicked()
             true
         }
 

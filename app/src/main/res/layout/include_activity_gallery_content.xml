@@ -33,7 +33,21 @@
         android:layout_height="match_parent"
         android:paddingTop="?actionBarSize" />
 
-    <!-- Shown under the search bar when the "Search" tab is selected.
+    <!-- Opens the search page. Placed before the app bar,
+    which consumes the window insets this button needs on old Android versions. -->
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/search_fab"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|end"
+        android:layout_margin="@dimen/search_fab_margin"
+        android:contentDescription="@string/search"
+        android:tooltipText="@string/search"
+        app:shapeAppearance="@style/ShapeAppearance.Material3.Corner.Full"
+        app:srcCompat="@drawable/ic_search"
+        tools:targetApi="o" />
+
+    <!-- Shown under the search bar when the search button is clicked.
     Must be placed before the app bar to keep the search bar on top. -->
     <include
         android:id="@+id/search_home_view"
@@ -62,12 +76,6 @@
         <!-- enterAlways scroll flag keeps the search bar fixed -->
 
     </com.google.android.material.appbar.AppBarLayout>
-
-    <!-- Shown over the gallery when the "Collections" tab is selected.
-    Must be placed before the SearchView and the selection views. -->
-    <include
-        android:id="@+id/collections_view"
-        layout="@layout/view_gallery_collections" />
 
     <!-- Invisible visibility is important for this FAB.
     Without it there is no initial show animation.

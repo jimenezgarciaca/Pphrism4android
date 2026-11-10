@@ -3,6 +3,15 @@
 Versiones de Pphrism. Los cambios del proyecto original (Gallery for PhotoPrism, hasta la versión 1.47.1) están en el historial de git.
 
 
+## 0.2.0
+
+- Navegación al estilo de Google Fotos: barra superior con el botón de menú, el nombre de la app en el centro y el botón de cuenta; menú lateral con Fotos, Archivo, las colecciones e Importar; búsqueda con un botón flotante. Desaparece la barra inferior.
+
+- Los ajustes y la desconexión pasan a la hoja que abre el botón de cuenta, que muestra también el usuario y la dirección de la biblioteca.
+
+- La disposición con barra lateral de las pantallas anchas se sustituye por el mismo menú lateral.
+
+
 ## 0.1.2
 
 - Las credenciales y la sesión guardadas en el teléfono se cifran con una clave del almacén de claves de Android (Android 6 o superior). Los datos guardados por versiones anteriores se cifran al primer arranque.

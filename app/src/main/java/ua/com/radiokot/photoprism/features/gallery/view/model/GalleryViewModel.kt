@@ -787,6 +787,9 @@ class GalleryViewModel(
         eventsSubject.onNext(Event.ResetScroll)
     }
 
+    fun onDisconnectClicked() =
+        onErrorDisconnectClicked()
+
     fun onErrorDisconnectClicked() {
         log.debug { "onErrorDisconnectClicked(): begin_disconnect" }
 
