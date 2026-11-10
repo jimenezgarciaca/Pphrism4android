@@ -12,6 +12,7 @@ import ua.com.radiokot.photoprism.api.photos.model.PhotoPrismBatchPhotoEdit
 import ua.com.radiokot.photoprism.api.photos.model.PhotoPrismBatchPhotoUids
 import ua.com.radiokot.photoprism.api.photos.model.PhotoPrismMergedPhoto
 import ua.com.radiokot.photoprism.api.photos.model.PhotoPrismPhotoUpdate
+import ua.com.radiokot.photoprism.api.photos.model.PhotoPrismPrimaryFile
 import java.io.IOException
 
 interface PhotoPrismPhotosService {
@@ -30,6 +31,26 @@ interface PhotoPrismPhotosService {
         @Query("q")
         q: String? = null
     ): List<PhotoPrismMergedPhoto>
+
+    /**
+     * Searches for the primary files only, one per photo,
+     * which is lighter than the merged search and lets count the photos.
+     */
+    @kotlin.jvm.Throws(IOException::class)
+    @Headers("Accept: application/json")
+    @GET("v1/photos?merged=false&primary=true")
+    fun getPrimaryFiles(
+        @Query("count")
+        count: Int,
+        @Query("offset")
+        offset: Int,
+        @Query("order")
+        order: PhotoPrismOrder = PhotoPrismOrder.NEWEST,
+        @Query("public")
+        public: Boolean = true,
+        @Query("q")
+        q: String? = null
+    ): List<PhotoPrismPrimaryFile>
 
     @kotlin.jvm.Throws(IOException::class)
     @Headers("Accept: application/json")

@@ -202,8 +202,31 @@ class AlbumsViewModel(
         val album = item.source
             ?: return
 
+        openAlbum(album)
+    }
+
+    /**
+     * @return params of the repository with the content of the given [album].
+     */
+    fun getAlbumRepositoryParams(album: Album) =
+        SimpleGalleryMediaRepository.Params(
+            searchConfig = SearchConfig.forAlbum(
+                albumUid = album.uid,
+                base = defaultSearchConfig,
+            )
+        )
+
+    fun onMonthTitleClicked(album: Album) {
+        openAlbum(album)
+    }
+
+    fun onMonthMoreClicked(album: Album) {
+        openAlbum(album)
+    }
+
+    private fun openAlbum(album: Album) {
         log.debug {
-            "onAlbumItemClicked(): opening_album:" +
+            "openAlbum(): opening_album:" +
                     "\nuid=${album.uid}"
         }
 
@@ -220,12 +243,7 @@ class AlbumsViewModel(
                     album.uid
                 else
                     null,
-                repositoryParams = SimpleGalleryMediaRepository.Params(
-                    searchConfig = SearchConfig.forAlbum(
-                        albumUid = album.uid,
-                        base = defaultSearchConfig,
-                    )
-                )
+                repositoryParams = getAlbumRepositoryParams(album),
             )
         )
     }

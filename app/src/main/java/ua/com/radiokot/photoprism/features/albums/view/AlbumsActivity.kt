@@ -13,11 +13,13 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.doOnPreDraw
 import androidx.core.view.updatePadding
 import androidx.recyclerview.widget.GridLayoutManager
+import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.snackbar.Snackbar
 import com.mikepenz.fastadapter.FastAdapter
 import com.mikepenz.fastadapter.adapters.ItemAdapter
 import me.zhanghai.android.fastscroll.FastScrollerBuilder
+import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import ua.com.radiokot.photoprism.R
 import ua.com.radiokot.photoprism.base.view.BaseActivity
@@ -28,15 +30,18 @@ import ua.com.radiokot.photoprism.extension.kLogger
 import ua.com.radiokot.photoprism.extension.proxyOkResult
 import ua.com.radiokot.photoprism.extension.subscribe
 import ua.com.radiokot.photoprism.features.albums.data.model.Album
+import ua.com.radiokot.photoprism.features.albums.logic.MonthPreviewLoader
 import ua.com.radiokot.photoprism.features.albums.view.model.AlbumListItem
 import ua.com.radiokot.photoprism.features.albums.view.model.AlbumSort
 import ua.com.radiokot.photoprism.features.albums.view.model.AlbumsViewModel
+import ua.com.radiokot.photoprism.features.albums.view.model.MonthPreviewListItem
 import ua.com.radiokot.photoprism.features.gallery.data.model.SearchConfig
 import ua.com.radiokot.photoprism.features.gallery.data.storage.SimpleGalleryMediaRepository
 import ua.com.radiokot.photoprism.features.gallery.search.extension.bindToViewModel
 import ua.com.radiokot.photoprism.features.gallery.search.extension.fixCloseButtonColor
 import ua.com.radiokot.photoprism.features.gallery.search.extension.hideUnderline
 import ua.com.radiokot.photoprism.features.gallery.view.GallerySingleRepositoryActivity
+import ua.com.radiokot.photoprism.features.viewer.view.MediaViewerActivity
 import ua.com.radiokot.photoprism.util.LocalDate
 import ua.com.radiokot.photoprism.view.ErrorView
 
@@ -45,6 +50,7 @@ class AlbumsActivity : BaseActivity() {
     private val log = kLogger("AlbumsActivity")
     private lateinit var view: ActivityGalleryAlbumsBinding
     private val viewModel: AlbumsViewModel by viewModel()
+    private val monthPreviewLoader: MonthPreviewLoader by inject()
     private val folderLauncher = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult(),
         this::proxyOkResult,
@@ -65,7 +71,11 @@ class AlbumsActivity : BaseActivity() {
         initToolbar()
         // Init the list once it is laid out.
         view.albumsRecyclerView.doOnPreDraw {
-            initList()
+            if (viewModel.albumType == Album.TypeName.MONTH) {
+                initMonthList()
+            } else {
+                initList()
+            }
         }
         initErrorView()
         initSwipeRefresh()
@@ -181,8 +191,101 @@ class AlbumsActivity : BaseActivity() {
         }
     }
 
+    /**
+     * The calendar the Google Photos way: each month with its first thumbnails,
+     * the last of them showing how many more photos the month has.
+     */
+    private fun initMonthList() {
+        val monthsAdapter = ItemAdapter<MonthPreviewListItem>()
+        val isSelectingForOtherApp =
+            intent.action in setOf(Intent.ACTION_GET_CONTENT, Intent.ACTION_PICK)
+
+        viewModel.itemsList.observe(this) { albumItems ->
+            monthsAdapter.setNewList(
+                albumItems.mapNotNull { albumItem ->
+                    val album = albumItem.source
+                        ?: return@mapNotNull null
+
+                    MonthPreviewListItem(
+                        source = album,
+                        repositoryParams = viewModel.getAlbumRepositoryParams(album),
+                        onTileClicked = { item, index, preview ->
+                            val isMoreTile = index == MonthPreviewLoader.THUMBNAIL_COUNT - 1
+                                    && (preview.isCountLimited
+                                    || preview.count > MonthPreviewLoader.THUMBNAIL_COUNT)
+
+                            // Selecting for other app happens in the month screen.
+                            if (isMoreTile || isSelectingForOtherApp) {
+                                viewModel.onMonthMoreClicked(item.source)
+                            } else {
+                                openViewer(
+                                    mediaIndex = index,
+                                    repositoryParams = item.repositoryParams,
+                                )
+                            }
+                        },
+                        onTitleClicked = { item ->
+                            viewModel.onMonthTitleClicked(item.source)
+                        },
+                    )
+                }
+            )
+        }
+
+        // The months span the whole width.
+        view.swipeRefreshLayout.updatePadding(left = 0, right = 0)
+
+        with(view.albumsRecyclerView) {
+            ViewCompat.getRootWindowInsets(this)?.barsAndCutout()?.also { safe ->
+                updatePadding(
+                    left = safe.left,
+                    right = safe.right,
+                    bottom = safe.bottom,
+                )
+            }
+
+            adapter = FastAdapter.with(monthsAdapter).apply {
+                stateRestorationPolicy =
+                    RecyclerView.Adapter.StateRestorationPolicy.PREVENT_WHEN_EMPTY
+            }
+            layoutManager = LinearLayoutManager(context)
+
+            FastScrollerBuilder(this)
+                .useMd2Style()
+                .setTrackDrawable(
+                    ContextCompat.getDrawable(
+                        context,
+                        R.drawable.fast_scroll_track
+                    )!!
+                )
+                .setThumbDrawable(
+                    ContextCompat.getDrawable(
+                        context,
+                        R.drawable.fast_scroll_thumb
+                    )!!
+                )
+                .build()
+        }
+    }
+
+    private fun openViewer(
+        mediaIndex: Int,
+        repositoryParams: SimpleGalleryMediaRepository.Params,
+    ) = folderLauncher.launch(
+        Intent(this, MediaViewerActivity::class.java)
+            .putExtras(
+                MediaViewerActivity.getBundle(
+                    mediaIndex = mediaIndex,
+                    repositoryParams = repositoryParams,
+                )
+            )
+    )
+
     private fun initSwipeRefresh() = with(view.swipeRefreshLayout) {
-        setOnRefreshListener(viewModel::onSwipeRefreshPulled)
+        setOnRefreshListener {
+            monthPreviewLoader.invalidate()
+            viewModel.onSwipeRefreshPulled()
+        }
         viewModel.isLoading.observe(this@AlbumsActivity, ::setRefreshing)
     }
 

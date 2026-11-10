@@ -3,6 +3,11 @@
 Versiones de Pphrism. Los cambios del proyecto original (Gallery for PhotoPrism, hasta la versión 1.47.1) están en el historial de git.
 
 
+## 0.2.1
+
+- Calendario al estilo de Google Fotos: cada mes con sus primeras fotos en una cuadrícula de tres columnas; si hay más de seis, la sexta indica cuántas fotos más tiene el mes y abre el mes completo. Pulsar una foto la abre en el visor.
+
+
 ## 0.2.0
 
 - Navegación al estilo de Google Fotos: barra superior con el botón de menú, el nombre de la app en el centro y el botón de cuenta; menú lateral con Fotos, Archivo, las colecciones e Importar; búsqueda con un botón flotante. Desaparece la barra inferior.

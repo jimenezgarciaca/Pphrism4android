@@ -11,6 +11,7 @@ import ua.com.radiokot.photoprism.features.albums.data.model.DestinationAlbum
 import ua.com.radiokot.photoprism.features.albums.data.storage.AlbumsPreferences
 import ua.com.radiokot.photoprism.features.albums.data.storage.AlbumsPreferencesOnPrefs
 import ua.com.radiokot.photoprism.features.albums.data.storage.AlbumsRepository
+import ua.com.radiokot.photoprism.features.albums.logic.MonthPreviewLoader
 import ua.com.radiokot.photoprism.features.albums.view.model.AlbumSort
 import ua.com.radiokot.photoprism.features.albums.view.model.AlbumsViewModel
 import ua.com.radiokot.photoprism.features.albums.view.model.DestinationAlbumSelectionViewModel
@@ -46,6 +47,12 @@ val albumsFeatureModule = module {
         factory {
             get<AlbumsRepository.Factory>().albums
         } bind AlbumsRepository::class
+
+        scoped {
+            MonthPreviewLoader(
+                photoPrismPhotosService = get(),
+            )
+        } bind MonthPreviewLoader::class
 
         viewModel {
             AlbumsViewModel(
