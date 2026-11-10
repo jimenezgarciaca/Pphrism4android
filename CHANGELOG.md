@@ -3,6 +3,15 @@
 Versiones de Pphrism. Los cambios del proyecto original (Gallery for PhotoPrism, hasta la versión 1.47.1) están en el historial de git.
 
 
+## 0.1.2
+
+- Las credenciales y la sesión guardadas en el teléfono se cifran con una clave del almacén de claves de Android (Android 6 o superior). Los datos guardados por versiones anteriores se cifran al primer arranque.
+
+- Al desconectarse de la biblioteca se cierra también la sesión en el servidor. Si el servidor no responde en 5 segundos, la desconexión local sigue adelante.
+
+- El registro de peticiones HTTP ya no muestra las cabeceras de sesión, tokens y cookies, ni el contenido de las peticiones de inicio de sesión.
+
+
 ## 0.1.1
 
 - Corregido el cierre al arrancar: la pantalla de arranque usaba el icono adaptativo como imagen de mapa de bits, lo que Android no admite desde la versión 8. Vuelve a tener su propio logo en PNG.

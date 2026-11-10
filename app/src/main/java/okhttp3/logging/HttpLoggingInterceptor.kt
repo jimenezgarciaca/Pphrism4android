@@ -46,6 +46,9 @@ class HttpLoggingInterceptor(
     @Volatile
     private var contentTypesToSkipBody = emptySet<String>()
 
+    @Volatile
+    private var pathSuffixesToSkipBody = emptyList<String>()
+
     @set:JvmName("level")
     @Volatile
     var level = Level.NONE
@@ -127,6 +130,26 @@ class HttpLoggingInterceptor(
         contentTypesToSkipBody = newContentTypesToSkipBody
     }
 
+    /**
+     * Makes the interceptor log the value of the header with the given [name]
+     * (case-insensitive) as "██".
+     */
+    fun redactHeader(name: String) {
+        val newHeadersToRedact = TreeSet(String.CASE_INSENSITIVE_ORDER)
+        newHeadersToRedact += headersToRedact
+        newHeadersToRedact += name
+        headersToRedact = newHeadersToRedact
+    }
+
+    /**
+     * Makes the interceptor skip logging both the request and the response bodies
+     * if the request URL path ends with the given [suffix],
+     * e.g. to keep credentials and tokens out of the log.
+     */
+    fun skipBodyForPathsEndingWith(suffix: String) {
+        pathSuffixesToSkipBody = pathSuffixesToSkipBody + suffix
+    }
+
     @Throws(IOException::class)
     override fun intercept(chain: Interceptor.Chain): Response {
         val level = this.level
@@ -136,8 +159,11 @@ class HttpLoggingInterceptor(
             return chain.proceed(request)
         }
 
-        val logBody = level == Level.BODY
-        val logHeaders = logBody || level == Level.HEADERS
+        val logHeaders = level == Level.BODY || level == Level.HEADERS
+        val isBodyOmittedByPath = request.url.encodedPath.let { path ->
+            pathSuffixesToSkipBody.any(path::endsWith)
+        }
+        val logBody = level == Level.BODY && !isBodyOmittedByPath
 
         val requestBody = request.body
 
@@ -171,7 +197,9 @@ class HttpLoggingInterceptor(
 
             val contentTypeBasicString: String? = requestBody?.contentType()?.toBasicString()
 
-            if (!logBody || requestBody == null) {
+            if (isBodyOmittedByPath && requestBody != null) {
+                logger.log("--> END ${request.method} (body explicitly omitted by path)")
+            } else if (!logBody || requestBody == null) {
                 logger.log("--> END ${request.method}")
             } else if (bodyHasUnknownEncoding(request.headers)) {
                 logger.log("--> END ${request.method} (encoded body omitted)")
@@ -224,7 +252,9 @@ class HttpLoggingInterceptor(
                 logHeader(headers, i)
             }
 
-            if (!logBody || !response.promisesBody()) {
+            if (isBodyOmittedByPath && response.promisesBody()) {
+                logger.log("<-- END HTTP (body explicitly omitted by path)")
+            } else if (!logBody || !response.promisesBody()) {
                 logger.log("<-- END HTTP")
             } else if (bodyHasUnknownEncoding(response.headers)) {
                 logger.log("<-- END HTTP (encoded body omitted)")

@@ -36,6 +36,8 @@ Se distribuye bajo la misma licencia, GNU GPL v3 (ver `LICENSE`).
 
 - Ajustes reducidos a lo imprescindible.
 
+- Credenciales y sesión cifradas en el teléfono (Android 6 o superior) y cierre de la sesión en el servidor al desconectarse.
+
 
 ## Compilación
 

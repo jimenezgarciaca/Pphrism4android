@@ -72,6 +72,17 @@ val ioModules: List<Module> = listOf(
         single {
             val logger = KotlinLogging.logger("HTTP")
             HttpLoggingInterceptor(logger::info).apply {
+                // Keep the credentials, the session and the tokens out of the log.
+                listOf(
+                    "Authorization",
+                    "Cookie",
+                    "Set-Cookie",
+                    "X-Session-ID",
+                    "X-Preview-Token",
+                    "X-Download-Token",
+                ).forEach(::redactHeader)
+                skipBodyForPathsEndingWith("/session")
+
                 if (BuildConfig.DEBUG) {
                     level = HttpLoggingInterceptor.Level.BODY
 
