@@ -3,6 +3,11 @@
 Versiones de Pphrism. Los cambios del proyecto original (Gallery for PhotoPrism, hasta la versión 1.47.1) están en el historial de git.
 
 
+## 0.2.2
+
+- El calendario cuenta las fotos de cada mes con una sola consulta: si quedan más de 50 por ver, la sexta foto muestra "+50" en lugar del número exacto.
+
+
 ## 0.2.1
 
 - Calendario al estilo de Google Fotos: cada mes con sus primeras fotos en una cuadrícula de tres columnas; si hay más de seis, la sexta indica cuántas fotos más tiene el mes y abre el mes completo. Pulsar una foto la abre en el visor.

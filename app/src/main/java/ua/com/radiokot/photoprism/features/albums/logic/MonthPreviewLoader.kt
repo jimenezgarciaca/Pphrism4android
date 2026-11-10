@@ -13,9 +13,8 @@ import ua.com.radiokot.photoprism.extension.toSingle
  *
  * PhotoPrism doesn't return the total number of search results,
  * and its album photo count is always 0 for months.
- * So the photos are counted with the lightweight primary file search:
- * one page, then, for bigger months, single-item probes doubling the offset
- * followed by a binary search.
+ * So the photos are counted with a single request of the lightweight primary file search,
+ * up to [MAX_MORE_COUNT] photos beyond the shown thumbnails.
  */
 class MonthPreviewLoader(
     private val photoPrismPhotosService: PhotoPrismPhotosService,
@@ -27,7 +26,8 @@ class MonthPreviewLoader(
         val thumbnailHashes: List<String>,
         val count: Int,
         /**
-         * Whether there are more photos than [count], which is then the counting limit.
+         * Whether there are more than [MAX_MORE_COUNT] photos beyond the shown thumbnails,
+         * in which case [count] is not exact.
          */
         val isCountLimited: Boolean,
     )
@@ -47,78 +47,41 @@ class MonthPreviewLoader(
     }
 
     private fun load(query: String): Single<MonthPreview> = {
-        val firstPage = photoPrismPhotosService.getPrimaryFiles(
-            count = FIRST_PAGE_SIZE,
+        val page = photoPrismPhotosService.getPrimaryFiles(
+            count = PAGE_SIZE,
             offset = 0,
             q = query,
         )
 
-        val (count, isCountLimited) =
-            if (firstPage.size < FIRST_PAGE_SIZE)
-                firstPage.size to false
-            else
-                countKnowingAtLeast(query, FIRST_PAGE_SIZE)
-
         log.debug {
             "load(): loaded:" +
                     "\nquery=$query," +
-                    "\ncount=$count," +
-                    "\nisCountLimited=$isCountLimited"
+                    "\ncount=${page.size}"
         }
 
         MonthPreview(
-            thumbnailHashes = firstPage
+            thumbnailHashes = page
                 .take(THUMBNAIL_COUNT)
                 .map { it.hash },
-            count = count,
-            isCountLimited = isCountLimited,
+            count = page.size,
+            isCountLimited = page.size == PAGE_SIZE,
         )
     }
         .toSingle()
         .subscribeOn(Schedulers.io())
-
-    private fun countKnowingAtLeast(
-        query: String,
-        knownMinCount: Int,
-    ): Pair<Int, Boolean> {
-        fun hasPhotoAt(index: Int): Boolean =
-            photoPrismPhotosService.getPrimaryFiles(
-                count = 1,
-                offset = index,
-                q = query,
-            ).isNotEmpty()
-
-        // The count is at least low and less than high.
-        var low = knownMinCount
-        var high = knownMinCount * 2
-        while (hasPhotoAt(high - 1)) {
-            low = high
-            if (high >= MAX_COUNT) {
-                return low to true
-            }
-            high *= 2
-        }
-
-        // Find the biggest count in [low, high - 1].
-        var top = high - 1
-        while (low < top) {
-            val middle = (low + top + 1) / 2
-            if (hasPhotoAt(middle - 1)) {
-                low = middle
-            } else {
-                top = middle - 1
-            }
-        }
-
-        return low to false
-    }
 
     companion object {
         /**
          * How many thumbnails a preview has.
          */
         const val THUMBNAIL_COUNT = 6
-        private const val FIRST_PAGE_SIZE = 50
-        private const val MAX_COUNT = 50_000
+
+        /**
+         * The most photos counted beyond the thumbnails shown before the last one.
+         */
+        const val MAX_MORE_COUNT = 50
+
+        // The shown thumbnails, the counted ones and one more to know there are more.
+        private const val PAGE_SIZE = THUMBNAIL_COUNT - 1 + MAX_MORE_COUNT + 1
     }
 }

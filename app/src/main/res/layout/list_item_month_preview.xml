@@ -25,6 +25,7 @@ the last of them showing how many more photos the month has. -->
         android:id="@+id/row_0"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:baselineAligned="false"
         android:orientation="horizontal">
 
         <include
@@ -54,6 +55,7 @@ the last of them showing how many more photos the month has. -->
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/list_item_gallery_media_margin"
+        android:baselineAligned="false"
         android:orientation="horizontal">
 
         <include

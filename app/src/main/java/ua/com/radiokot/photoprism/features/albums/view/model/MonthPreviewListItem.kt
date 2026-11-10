@@ -149,7 +149,7 @@ class MonthPreviewListItem(
                     val moreCount = preview.count - tiles.lastIndex
                     tile.moreTextView.text =
                         if (preview.isCountLimited)
-                            "$moreCount+"
+                            "+${MonthPreviewLoader.MAX_MORE_COUNT}"
                         else
                             moreCount.toString()
                 }

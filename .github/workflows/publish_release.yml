@@ -80,8 +80,11 @@ jobs:
           tag="$GITHUB_REF_NAME"
           version="${tag#v}"
           if ! gh release view "$tag" > /dev/null 2>&1; then
-            # Notes: the section of this version in CHANGELOG.md.
-            awk -v v="## $version" '$0 == v {f=1; next} /^## / {if (f) exit} f' CHANGELOG.md > notes.md
+            # Notes: the sections of CHANGELOG.md from this version
+            # down to the previous published release, versions never published included.
+            previous=$(gh release list --exclude-drafts --limit 50 --json tagName --jq '.[].tagName' | grep -vx "$tag" | head -1)
+            awk -v v="## $version" -v p="## ${previous#v}" -v has_previous="$previous" \
+              'has_previous != "" && $0 == p {exit} $0 == v {f=1; next} f' CHANGELOG.md > notes.md
             [ -s notes.md ] || echo "Pphrism $version" > notes.md
             gh release create "$tag" --title "Pphrism $version" --notes-file notes.md --verify-tag
           fi
