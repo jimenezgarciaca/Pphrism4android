@@ -62,7 +62,7 @@ the connected library, the preferences and the disconnection. -->
                         android:id="@+id/library_url_text_view"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:ellipsize="middle"
+                        android:ellipsize="end"
                         android:maxLines="1"
                         android:textAppearance="@style/TextAppearance.Material3.BodyMedium"
                         android:textColor="?colorOnSurfaceVariant"
