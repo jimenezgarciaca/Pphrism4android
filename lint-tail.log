@@ -1,0 +1,60 @@
+  /home/runner/work/Pphrism4android/Pphrism4android/app/build/intermediates/lint_intermediate_text_report/debug/lintReportDebug/lint-results-debug.txt
+
+[Incubating] Problems report is available at: file:///home/runner/work/Pphrism4android/Pphrism4android/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:lintDebug' (registered by plugin 'com.android.internal.application').
+> Lint found errors in the project; aborting build.
+  
+  Fix the issues identified by lint, or create a baseline to see only new errors.
+  To create a baseline, run `gradlew updateLintBaseline` after adding the following to the module's build.gradle file:
+  ```
+  android {
+      lint {
+          baseline = file("lint-baseline.xml")
+      }
+  }
+  ```
+  For more details, see https://developer.android.com/studio/write/lint#snapshot
+  
+  Lint found 1 error, 78 warnings, 1 hint. First failure:
+  
+  /home/runner/work/Pphrism4android/Pphrism4android/app/src/main/java/ua/com/radiokot/photoprism/features/gallery/view/GalleryActivity.kt:1384: Error: If intercepting back events, this should be handled through the registration of callbacks; see https://developer.android.com/guide/navigation/custom-back/predictive-back-gesture [GestureBackNavigation]
+          if (keyCode == KeyEvent.KEYCODE_BACK) {
+                         ~~~~~~~~~~~~~~~~~~~~~
+  
+     Explanation for issues of type "GestureBackNavigation":
+     For apps targeting and running on Android 16+ (API 36+), predictive back
+     animations are enabled by default. A back gesture does not trigger
+     {Activity,Dialog}.onBackPressed, and does not dispatch
+     KeyEvent.KEYCODE_BACK.
+  
+     Apps should migrate to AndroidX's backward compatible
+     OnBackPressedDispatcher.
+  
+     This lint check does not consider per-activity opt-in/opt-out, so you may
+     need to suppress or baseline reported incidents if migrating per-activity.
+  
+     https://developer.android.com/guide/navigation/custom-back/predictive-back-gesture
+  
+  
+  The full lint text report is located at:
+    /home/runner/work/Pphrism4android/Pphrism4android/app/build/intermediates/lint_intermediate_text_report/debug/lintReportDebug/lint-results-debug.txt
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.9.1/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD FAILED in 3m 6s
+32 actionable tasks: 21 executed, 11 up-to-date
+Configuration cache entry stored.

@@ -1,0 +1,96 @@
+Total issues: 80
+   59 ObsoleteSdkInt
+    4 MissingQuantity
+    3 RtlHardcoded
+    2 UnusedResources
+    2 IconLocation
+    2 AlwaysShowAction
+    1 GestureBackNavigation
+    1 ApplySharedPref
+    1 DuplicateIncludedIds
+    1 AppBundleLocaleChanges
+    1 LogNotTimber
+    1 UseCompoundDrawables
+    1 IconMissingDensityFolder
+    1 ReportShortcutUsage
+
+Error | GestureBackNavigation | app/src/main/java/ua/com/radiokot/photoprism/features/gallery/view/GalleryActivity.kt:1384 | If intercepting back events, this should be handled through the registration of callbacks; see https://developer.android.com/guide/navigation/custom-back/predictive-back-gesture
+Warning | ApplySharedPref | app/src/main/java/ua/com/radiokot/photoprism/util/EncryptedValuesSharedPreferences.kt:75 | Consider using `apply()` instead; `commit` writes its data to persistent storage immediately, whereas `apply` will handle it in the background
+Warning | DuplicateIncludedIds | app/src/main/res/layout-land/activity_photo_frame_widget_configuration.xml:90 | Duplicate id @+id/buttons_barrier, defined or included multiple times in layout-land/activity_photo_frame_widget_configuration.xml: [layout-land/activity_photo_frame_widget_configuration.xml defines @+id/buttons_barrier, layout-land/activity_photo_frame_widget_configuration.xml => layout/view_gallery_search_config.xml defines @+id/buttons_barrier]
+Warning | AppBundleLocaleChanges | app/src/main/java/ua/com/radiokot/photoprism/util/LocalizedContextFactory.kt:37 | Found dynamic locale changes, but did not find corresponding Play Core library calls for downloading languages and splitting by language is not disabled in the `bundle` configuration
+Warning | MissingQuantity | app/src/main/res/values-it/plurals.xml:3 | For locale "it" (Italian) the following quantity should also be defined: `many`
+Warning | MissingQuantity | app/src/main/res/values-it/plurals.xml:7 | For locale "it" (Italian) the following quantity should also be defined: `many`
+Warning | MissingQuantity | app/src/main/res/values-it/plurals.xml:11 | For locale "it" (Italian) the following quantity should also be defined: `many`
+Warning | MissingQuantity | app/src/main/res/values-it/plurals.xml:15 | For locale "it" (Italian) the following quantity should also be defined: `many`
+Warning | LogNotTimber | app/src/main/java/ua/com/radiokot/photoprism/features/gallery/view/DragSelectTouchListener.kt:102 | Using 'Log' instead of 'Timber'
+Warning | ObsoleteSdkInt | app/src/main/java/ua/com/radiokot/photoprism/base/view/BaseActivity.kt:127 | Unnecessary; `SDK_INT` is always >= 34
+Warning | ObsoleteSdkInt | app/src/main/java/ua/com/radiokot/photoprism/features/envconnection/view/EnvConnectionActivity.kt:267 | Unnecessary; `SDK_INT` is never < 34
+Warning | ObsoleteSdkInt | app/src/main/java/ua/com/radiokot/photoprism/features/envconnection/view/model/EnvConnectionViewModel.kt:38 | Unnecessary; `SDK_INT` is always >= 34
+Warning | ObsoleteSdkInt | app/src/main/java/ua/com/radiokot/photoprism/featureflags/di/FeatureFlagsModules.kt:36 | Unnecessary; `SDK_INT` is never < 34
+Warning | ObsoleteSdkInt | app/src/main/java/ua/com/radiokot/photoprism/featureflags/di/FeatureFlagsModules.kt:59 | Unnecessary; `SDK_INT` is never < 34
+Warning | ObsoleteSdkInt | app/src/main/java/ua/com/radiokot/photoprism/util/FullscreenInsetsCompat.kt:28 | Unnecessary; `SDK_INT` is never < 34
+Warning | ObsoleteSdkInt | app/src/main/java/ua/com/radiokot/photoprism/util/FullscreenInsetsCompat.kt:38 | Unnecessary; `SDK_INT` is never < 34
+Warning | ObsoleteSdkInt | app/src/main/java/ua/com/radiokot/photoprism/util/FullscreenInsetsCompat.kt:47 | Unnecessary; `SDK_INT` is never < 34
+Warning | ObsoleteSdkInt | app/src/main/java/ua/com/radiokot/photoprism/util/FullscreenInsetsCompat.kt:57 | Unnecessary; `SDK_INT` is never < 34
+Warning | ObsoleteSdkInt | app/src/main/java/ua/com/radiokot/photoprism/features/gallery/view/GalleryActivity.kt:939 | Unnecessary; `SDK_INT` is always >= 34
+Warning | ObsoleteSdkInt | app/src/main/java/ua/com/radiokot/photoprism/features/gallery/view/GalleryActivity.kt:1116 | Unnecessary; `SDK_INT` is always >= 34
+Warning | ObsoleteSdkInt | app/src/main/java/ua/com/radiokot/photoprism/features/ext/prefs/view/GalleryExtensionPreferencesFragment.kt:105 | Unnecessary; `SDK_INT` is always >= 34
+Warning | ObsoleteSdkInt | app/src/main/java/ua/com/radiokot/photoprism/features/gallery/view/model/GalleryMediaDownloadActionsViewModelDelegateImpl.kt:53 | Unnecessary; `SDK_INT` is never < 34
+Warning | ObsoleteSdkInt | app/src/main/java/ua/com/radiokot/photoprism/features/gallery/view/GallerySingleRepositoryActivity.kt:264 | Unnecessary; `SDK_INT` is always >= 34
+Warning | ObsoleteSdkInt | app/src/main/java/ua/com/radiokot/photoprism/features/gallery/view/GallerySingleRepositoryActivity.kt:769 | Unnecessary; `SDK_INT` is always >= 34
+Warning | ObsoleteSdkInt | app/src/main/java/ua/com/radiokot/photoprism/features/importt/logic/ImportFilesWorker.kt:163 | Unnecessary; `SDK_INT` is always >= 34
+Warning | ObsoleteSdkInt | app/src/main/java/ua/com/radiokot/photoprism/features/importt/view/model/ImportViewModel.kt:66 | Unnecessary; `SDK_INT` is always >= 34
+Warning | ObsoleteSdkInt | app/src/main/java/ua/com/radiokot/photoprism/features/importt/view/model/ImportViewModel.kt:72 | Unnecessary; `SDK_INT` is always >= 34
+Warning | ObsoleteSdkInt | app/src/main/java/ua/com/radiokot/photoprism/di/LocaleModule.kt:23 | Unnecessary; `SDK_INT` is always >= 34
+Warning | ObsoleteSdkInt | app/src/main/java/androidx/preference/MaterialPreferenceDialogFragmentCompat.java:237 | Unnecessary; `SDK_INT` is always >= 34
+Warning | ObsoleteSdkInt | app/src/main/java/androidx/preference/MaterialPreferenceDialogFragmentCompat.java:305 | Unnecessary; `SDK_INT` is always >= 30
+Warning | ObsoleteSdkInt | app/src/main/java/ua/com/radiokot/photoprism/features/gallery/logic/MediaCodecVideoFormatSupport.kt:21 | Unnecessary; `SDK_INT` is always >= 34
+Warning | ObsoleteSdkInt | app/src/main/java/ua/com/radiokot/photoprism/features/ext/memories/view/MemoriesNotificationsManager.kt:40 | Unnecessary; `SDK_INT` is never < 34
+Warning | ObsoleteSdkInt | app/src/main/java/ua/com/radiokot/photoprism/features/ext/memories/view/MemoriesNotificationsManager.kt:148 | Unnecessary; `SDK_INT` is always >= 34
+Warning | ObsoleteSdkInt | app/src/main/java/ua/com/radiokot/photoprism/features/ext/memories/view/MemoriesNotificationsManager.kt:153 | Unnecessary; `SDK_INT` is always >= 34
+Warning | ObsoleteSdkInt | app/src/main/java/ua/com/radiokot/photoprism/extension/MenuBuilder.kt:15 | Unnecessary; `SDK_INT` is always >= 34
+Warning | ObsoleteSdkInt | app/src/main/java/ua/com/radiokot/photoprism/features/viewer/view/Panorama3DViewerActivity.kt:53 | Unnecessary; `SDK_INT` is never < 34
+Warning | ObsoleteSdkInt | app/src/main/java/ua/com/radiokot/photoprism/features/viewer/view/PhotosphereRenderer.kt:29 | Unnecessary; `SDK_INT` is always >= 23
+Warning | ObsoleteSdkInt | app/src/main/java/ua/com/radiokot/photoprism/features/viewer/view/PhotosphereView.kt:22 | Unnecessary; `SDK_INT` is always >= 23
+Warning | ObsoleteSdkInt | app/src/main/java/ua/com/radiokot/photoprism/extension/Picasso.kt:19 | Unnecessary; `SDK_INT` is always >= 34
+Warning | ObsoleteSdkInt | app/src/main/java/ua/com/radiokot/photoprism/features/prefs/view/PreferencesFragment.kt:182 | Unnecessary; `SDK_INT` is always >= 34
+Warning | ObsoleteSdkInt | app/src/main/java/ua/com/radiokot/photoprism/features/prefs/view/PreferencesFragment.kt:182 | Unnecessary; `SDK_INT` is always >= 34
+Warning | ObsoleteSdkInt | app/src/main/java/ua/com/radiokot/photoprism/features/prefs/view/PreferencesFragment.kt:368 | Unnecessary; `SDK_INT` is always >= 34
+Warning | ObsoleteSdkInt | app/src/main/java/ua/com/radiokot/photoprism/features/prefs/view/PreferencesFragment.kt:664 | Unnecessary; `SDK_INT` is always >= 33
+Warning | ObsoleteSdkInt | app/src/main/java/ua/com/radiokot/photoprism/features/prefs/view/PreferencesFragment.kt:668 | Unnecessary; `SDK_INT` is always >= 33
+Warning | ObsoleteSdkInt | app/src/main/java/ua/com/radiokot/photoprism/features/gallery/view/ShareSheetShareEventReceiver.kt:23 | Unnecessary; `SDK_INT` is always >= 22
+Warning | ObsoleteSdkInt | app/src/main/java/ua/com/radiokot/photoprism/features/gallery/view/ShareSheetShareEventReceiver.kt:46 | Unnecessary; `SDK_INT` is always >= 34
+Warning | ObsoleteSdkInt | app/src/main/res/layout/activity_destination_album_selection.xml:66 | Unnecessary; `SDK_INT` is always >= 26
+Warning | ObsoleteSdkInt | app/src/main/res/layout/activity_gallery_single_repository.xml:63 | Unnecessary; `SDK_INT` is always >= 26
+Warning | ObsoleteSdkInt | app/src/main/res/layout/activity_media_viewer.xml:82 | Unnecessary; `SDK_INT` is always >= 26
+Warning | ObsoleteSdkInt | app/src/main/res/layout/activity_media_viewer.xml:107 | Unnecessary; `SDK_INT` is always >= 26
+Warning | ObsoleteSdkInt | app/src/main/res/layout/activity_media_viewer.xml:131 | Unnecessary; `SDK_INT` is always >= 26
+Warning | ObsoleteSdkInt | app/src/main/res/layout/activity_media_viewer.xml:142 | Unnecessary; `SDK_INT` is always >= 26
+Warning | ObsoleteSdkInt | app/src/main/res/layout/activity_media_viewer.xml:153 | Unnecessary; `SDK_INT` is always >= 26
+Warning | ObsoleteSdkInt | app/src/main/res/layout/activity_media_viewer.xml:165 | Unnecessary; `SDK_INT` is always >= 26
+Warning | ObsoleteSdkInt | app/src/main/res/layout/activity_people_selection.xml:58 | Unnecessary; `SDK_INT` is always >= 26
+Warning | ObsoleteSdkInt | app/src/main/res/drawable-v24: | This folder configuration (`v24`) is unnecessary; `minSdkVersion` is 34. Merge all the resources in this folder into `drawable`.
+Warning | ObsoleteSdkInt | app/src/main/res/layout/include_activity_gallery_content.xml:48 | Unnecessary; `SDK_INT` is always >= 26
+Warning | ObsoleteSdkInt | app/src/main/res/layout/include_activity_gallery_content.xml:74 | Unnecessary; `SDK_INT` is always >= 23
+Warning | ObsoleteSdkInt | app/src/main/res/layout/include_activity_gallery_content.xml:94 | Unnecessary; `SDK_INT` is always >= 26
+Warning | ObsoleteSdkInt | app/src/main/res/layout/list_item_gallery_media.xml:85 | Unnecessary; `SDK_INT` is always >= 26
+Warning | ObsoleteSdkInt | app/src/main/res/mipmap-anydpi-v26: | This folder configuration (`v26`) is unnecessary; `minSdkVersion` is 34. Merge all the resources in this folder into `mipmap-anydpi`.
+Warning | ObsoleteSdkInt | app/src/main/res/values/themes.xml:39 | Unnecessary; `SDK_INT` is always >= 27
+Warning | ObsoleteSdkInt | app/src/main/res/values/themes.xml:42 | Unnecessary; `SDK_INT` is always >= 29
+Warning | ObsoleteSdkInt | app/src/main/res/values/themes.xml:84 | Unnecessary; `SDK_INT` is always >= 27
+Warning | ObsoleteSdkInt | app/src/main/res/values/themes.xml:88 | Unnecessary; `SDK_INT` is always >= 29
+Warning | ObsoleteSdkInt | app/src/main/res/values/themes.xml:128 | Unnecessary; `SDK_INT` is always >= 23
+Warning | ObsoleteSdkInt | app/src/main/res/values-v23: | This folder configuration (`v23`) is unnecessary; `minSdkVersion` is 34. Merge all the resources in this folder into `values`.
+Warning | ObsoleteSdkInt | app/src/main/res/values-v30: | This folder configuration (`v30`) is unnecessary; `minSdkVersion` is 34. Merge all the resources in this folder into `values`.
+Warning | UseCompoundDrawables | app/src/main/res/layout/list_item_gallery_collection_entry.xml:13 | This tag and its children can be replaced by one `<TextView/>` and a compound drawable
+Warning | UnusedResources | app/src/main/res/values/dimens.xml:13 | The resource `R.dimen.afs_min_touch_target_size` appears to be unused
+Warning | UnusedResources | app/src/main/res/drawable/exo_styled_controls_pause.xml:2 | The resource `R.drawable.exo_styled_controls_pause` appears to be unused
+Warning | IconLocation | app/src/main/res/drawable/sample_image.jpg: | Found bitmap drawable `res/drawable/sample_image.jpg` in densityless folder
+Warning | IconLocation | app/src/main/res/drawable/widget_photo_frame_preview.png: | Found bitmap drawable `res/drawable/widget_photo_frame_preview.png` in densityless folder
+Warning | IconMissingDensityFolder | app/src/main/res: | Missing density variation folders in `src/main/res`: drawable-hdpi, drawable-mdpi, drawable-xxhdpi
+Warning | AlwaysShowAction | app/src/main/res/menu/gallery_search.xml:11 | Prefer "`ifRoom`" instead of "`always`"
+Warning | AlwaysShowAction | app/src/main/res/menu/gallery_selecting.xml:9 | Prefer "`ifRoom`" instead of "`always`"
+Hint | ReportShortcutUsage | app/src/main/java/ua/com/radiokot/photoprism/features/gallery/logic/SearchBookmarkShortcutsManager.kt:27 | Calling this method indicates use of dynamic shortcuts, but there are no calls to methods that track shortcut usage, such as `pushDynamicShortcut` or `reportShortcutUsed`. Calling these methods is recommended, as they track shortcut usage and allow launchers to adjust which shortcuts appear based on activation history. Please see https://developer.android.com/develop/ui/views/launch/shortcuts/managing-shortcuts#track-usage
+Warning | RtlHardcoded | app/src/main/res/layout/select_dialog_singlechoice_material.xml:23 | Redundant attribute `drawableLeft`; already defining `drawableStart` with `targetSdkVersion` 37
+Warning | RtlHardcoded | app/src/main/res/layout/select_dialog_singlechoice_material.xml:29 | Redundant attribute `paddingLeft`; already defining `paddingStart` with `targetSdkVersion` 37
+Warning | RtlHardcoded | app/src/main/res/layout/select_dialog_singlechoice_material.xml:31 | Redundant attribute `paddingRight`; already defining `paddingEnd` with `targetSdkVersion` 37
