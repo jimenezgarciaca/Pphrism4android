@@ -56,4 +56,23 @@
     <color name="black_overlay">#66000000</color>
     <color name="media_viewer_toolbar_gradient_start">#99000000</color>
     <color name="image_placeholder">#CCCCCC</color>
+
+    <!-- Surface container roles of Material 3, from the same neutral palette
+    (hue of the primary color, chroma 4) as the colors above. -->
+    <color name="md_theme_light_surfaceDim">#DCD9DE</color>
+    <color name="md_theme_light_surfaceBright">#FCF8FD</color>
+    <color name="md_theme_light_surfaceContainerLowest">#FFFFFF</color>
+    <color name="md_theme_light_surfaceContainerLow">#F6F2F7</color>
+    <color name="md_theme_light_surfaceContainer">#F0EDF1</color>
+    <color name="md_theme_light_surfaceContainerHigh">#EAE7EC</color>
+    <color name="md_theme_light_surfaceContainerHighest">#E5E1E6</color>
+    <color name="md_theme_light_outlineVariant">#C7C5D0</color>
+    <color name="md_theme_dark_surfaceDim">#131316</color>
+    <color name="md_theme_dark_surfaceBright">#39393C</color>
+    <color name="md_theme_dark_surfaceContainerLowest">#0E0E11</color>
+    <color name="md_theme_dark_surfaceContainerLow">#1B1B1F</color>
+    <color name="md_theme_dark_surfaceContainer">#201F23</color>
+    <color name="md_theme_dark_surfaceContainerHigh">#2A292D</color>
+    <color name="md_theme_dark_surfaceContainerHighest">#353438</color>
+    <color name="md_theme_dark_outlineVariant">#46464F</color>
 </resources>

@@ -164,9 +164,9 @@ dependencies {
     implementation 'androidx.core:core-ktx:1.19.1'
     implementation 'androidx.appcompat:appcompat:1.8.0'
 
-    // If there is a need to update Material, check and fix colors, resource IDs,
-    // searchbar, bottom nav, nav rail, chips behavior.
-    implementation 'com.google.android.material:material:1.8.0!!'
+    // When updating Material, check colors (surface container roles are set in the themes),
+    // the top bar built on the SearchBar, the SearchView and the chips.
+    implementation 'com.google.android.material:material:1.14.0'
 
     implementation 'androidx.constraintlayout:constraintlayout:2.2.2'
     implementation 'com.google.android.flexbox:flexbox:3.0.0'
