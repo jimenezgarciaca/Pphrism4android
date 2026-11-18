@@ -21,11 +21,11 @@ class UpdatePhotoFrameWidgetManifestComponentsUseCase(
             PhotoFrameWidgetProvider::class.java,
             PhotoFrameWidgetConfigurationActivity::class.java,
         ).forEach { component ->
-            log.debug(
+            log.debug {
                 "invoke(): setting_component_enabled:" +
                         "\ncomponent=${component.simpleName}" +
                         "\nisEnabled=$areComponentsEnabled"
-            )
+            }
 
             context.setManifestComponentEnabled(component, areComponentsEnabled)
         }
