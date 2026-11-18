@@ -14,7 +14,7 @@ import com.fasterxml.jackson.databind.ObjectMapper
 import com.fasterxml.jackson.databind.SerializerProvider
 import com.fasterxml.jackson.databind.module.SimpleModule
 import com.fasterxml.jackson.module.kotlin.jacksonObjectMapper
-import mu.KotlinLogging
+import io.github.oshai.kotlinlogging.KotlinLogging
 import okhttp3.CookieJar
 import okhttp3.MultipartBody
 import okhttp3.OkHttpClient
@@ -71,7 +71,7 @@ val ioModules: List<Module> = listOf(
     module {
         single {
             val logger = KotlinLogging.logger("HTTP")
-            HttpLoggingInterceptor(logger::info).apply {
+            HttpLoggingInterceptor { message -> logger.info { message } }.apply {
                 // Keep the credentials, the session and the tokens out of the log.
                 listOf(
                     "Authorization",
@@ -90,7 +90,8 @@ val ioModules: List<Module> = listOf(
                     // Logging them may cause OOM if there are big files.
                     skipBody(MultipartBody.FORM)
                 } else {
-                    level = HttpLoggingInterceptor.Level.BASIC
+                    // Request lines may carry the download token in the URL.
+                    level = HttpLoggingInterceptor.Level.NONE
                 }
             }
         } bind HttpLoggingInterceptor::class

@@ -1,16 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <network-security-config xmlns:tools="http://schemas.android.com/tools">
-    <!-- Cleartext traffic is allowed, as PhotoPrism may be running in the secure local network -->
+    <!-- Cleartext traffic is allowed, as PhotoPrism may be running in the secure local network
+    or behind an encrypted tunnel such as Tailscale. -->
     <base-config
         cleartextTrafficPermitted="true"
         tools:ignore="InsecureBaseConfiguration">
+        <!-- Only the system authorities: user-installed ones could intercept the library traffic.
+        To use a library with a private authority, add a domain-config for its host
+        trusting src="user". -->
         <trust-anchors>
-
-            <!-- Trust user CA is important, as PhotoPrism is primarily self-hosted -->
-            <certificates
-                src="user"
-                tools:ignore="AcceptsUserCertificates" />
-
             <certificates src="system" />
         </trust-anchors>
     </base-config>

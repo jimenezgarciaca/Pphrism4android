@@ -14,9 +14,15 @@ pluginManagement {
 dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories {
-        maven { url 'https://jitpack.io' }
         google()
         mavenCentral()
+        // Only PhotoView comes from JitPack, which builds artifacts on demand from GitHub.
+        maven {
+            url 'https://jitpack.io'
+            content {
+                includeGroup("com.github.chrisbanes")
+            }
+        }
     }
 }
 rootProject.name = "PhotoPrism Gallery"

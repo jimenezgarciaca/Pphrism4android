@@ -2,7 +2,6 @@ package ua.com.radiokot.photoprism.features.envconnection.di
 
 import android.content.Context
 import android.content.SharedPreferences
-import android.os.Build
 import org.koin.android.ext.koin.androidApplication
 import org.koin.core.module.dsl.viewModel
 import org.koin.core.qualifier._q
@@ -40,23 +39,18 @@ val envConnectionFeatureModule = module {
             Context.MODE_PRIVATE,
         )
 
-        // The Android keystore can't generate AES keys before Android 6.
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-            val cipher = KeystoreStringCipher(
-                keyAlias = "env_preferences",
-            )
+        val cipher = KeystoreStringCipher(
+            keyAlias = "env_preferences",
+        )
 
-            // A broken keystore must not lock the user out of the app.
-            if (cipher.isWorking()) {
-                EncryptedValuesSharedPreferences(
-                    delegate = plainPreferences,
-                    cipher = cipher,
-                ).apply {
-                    // Values stored before the encryption are encrypted in place.
-                    encryptPlainValues()
-                }
-            } else {
-                plainPreferences
+        // A broken keystore must not lock the user out of the app.
+        if (cipher.isWorking()) {
+            EncryptedValuesSharedPreferences(
+                delegate = plainPreferences,
+                cipher = cipher,
+            ).apply {
+                // Values stored before the encryption are encrypted in place.
+                encryptPlainValues()
             }
         } else {
             plainPreferences

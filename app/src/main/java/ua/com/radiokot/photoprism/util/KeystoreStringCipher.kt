@@ -1,10 +1,8 @@
 package ua.com.radiokot.photoprism.util
 
-import android.os.Build
 import android.security.keystore.KeyGenParameterSpec
 import android.security.keystore.KeyProperties
 import android.util.Base64
-import androidx.annotation.RequiresApi
 import ua.com.radiokot.photoprism.extension.kLogger
 import java.security.KeyStore
 import javax.crypto.Cipher
@@ -19,7 +17,6 @@ import javax.crypto.spec.GCMParameterSpec
  * Encrypted values are Base64 of the IV followed by the ciphertext,
  * prefixed with [PREFIX] to tell them from plain values.
  */
-@RequiresApi(Build.VERSION_CODES.M)
 class KeystoreStringCipher(
     private val keyAlias: String,
 ) {

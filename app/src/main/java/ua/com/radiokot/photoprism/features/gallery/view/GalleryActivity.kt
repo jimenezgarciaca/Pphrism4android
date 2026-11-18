@@ -50,6 +50,7 @@ import ua.com.radiokot.photoprism.R
 import ua.com.radiokot.photoprism.base.view.BaseActivity
 import ua.com.radiokot.photoprism.databinding.ActivityGalleryBinding
 import ua.com.radiokot.photoprism.databinding.IncludeActivityGalleryContentBinding
+import ua.com.radiokot.photoprism.env.data.model.EnvSession
 import ua.com.radiokot.photoprism.extension.autoDispose
 import ua.com.radiokot.photoprism.extension.barsAndCutout
 import ua.com.radiokot.photoprism.extension.ensureItemIsVisible
@@ -89,6 +90,7 @@ import ua.com.radiokot.photoprism.features.viewer.view.MediaViewerActivity
 import ua.com.radiokot.photoprism.features.webview.view.WebViewActivity
 import ua.com.radiokot.photoprism.util.AsyncRecycledViewPoolInitializer
 import ua.com.radiokot.photoprism.util.CrashReport
+import ua.com.radiokot.photoprism.util.LocalNetworkPermissionRequester
 import ua.com.radiokot.photoprism.view.ErrorView
 
 class GalleryActivity : BaseActivity() {
@@ -157,6 +159,7 @@ class GalleryActivity : BaseActivity() {
             viewModel = viewModel,
         )
     }
+    private val localNetworkPermissionRequester = LocalNetworkPermissionRequester(this)
     private var lastState: GalleryViewModel.State? = null
     private var lastSearchState: GallerySearchViewModel.State? = null
     private val viewerLauncher = registerForActivityResult(
@@ -226,6 +229,16 @@ class GalleryActivity : BaseActivity() {
         rootView = ActivityGalleryBinding.inflate(layoutInflater)
         view = IncludeActivityGalleryContentBinding.bind(rootView.contentLayout)
         setContentView(rootView.root)
+
+        // Android 17 blocks the local network until the permission is granted.
+        localNetworkPermissionRequester.requestIfNeeded(
+            host = scope.getOrNull<EnvSession>()?.envConnectionParams?.rootUrl?.host,
+            onResult = { result ->
+                if (result == LocalNetworkPermissionRequester.Result.GRANTED) {
+                    viewModel.onSwipeRefreshPulled()
+                }
+            },
+        )
 
         if (savedInstanceState == null) {
             offerLastCrashReport()

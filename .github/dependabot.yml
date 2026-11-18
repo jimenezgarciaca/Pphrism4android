@@ -1,0 +1,18 @@
+# Weekly checks for new versions of the GitHub Actions and the Gradle dependencies.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+
+  - package-ecosystem: gradle
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 10
+    ignore:
+      # Kept on purpose, see the comments in app/build.gradle.
+      - dependency-name: androidx.work:work-rxjava3
+      - dependency-name: org.maplibre.gl:android-sdk
+        update-types: ["version-update:semver-minor", "version-update:semver-major"]

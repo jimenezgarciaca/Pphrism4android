@@ -12,6 +12,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.view.isVisible
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.snackbar.Snackbar
+import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import org.koin.android.ext.android.getKoin
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import ua.com.radiokot.photoprism.R
@@ -26,6 +27,7 @@ import ua.com.radiokot.photoprism.features.envconnection.view.model.EnvConnectio
 import ua.com.radiokot.photoprism.features.gallery.view.GalleryActivity
 import ua.com.radiokot.photoprism.features.webview.logic.WebViewInjectionScriptFactory
 import ua.com.radiokot.photoprism.features.webview.view.WebViewActivity
+import ua.com.radiokot.photoprism.util.LocalNetworkPermissionRequester
 import ua.com.radiokot.photoprism.util.SoftInputVisibility
 
 class EnvConnectionActivity : BaseActivity() {
@@ -34,6 +36,7 @@ class EnvConnectionActivity : BaseActivity() {
     private lateinit var view: ActivityEnvConnectionBinding
     private lateinit var fields: IncludeEnvConnectionFieldsBinding
     private val viewModel: EnvConnectionViewModel by viewModel()
+    private val localNetworkPermissionRequester = LocalNetworkPermissionRequester(this)
     private val clientCertificateGuideUrl: String = getKoin()
         .getProperty<String>("clientCertificatesGuideUrl")
         .checkNotNull { "Missing client certificate guide URL" }
@@ -93,7 +96,12 @@ class EnvConnectionActivity : BaseActivity() {
 
             editText!!.setOnEditorActionListener { _, actionId, _ ->
                 if (actionId == EditorInfo.IME_ACTION_GO) {
-                    viewModel.onPasswordSubmitted()
+                    // Consumed unless the connection starts right away.
+                    var isConsumed = true
+                    requestLocalNetworkAccessThen {
+                        isConsumed = viewModel.onPasswordSubmitted()
+                    }
+                    isConsumed
                 } else {
                     false
                 }
@@ -138,7 +146,7 @@ class EnvConnectionActivity : BaseActivity() {
                 .observe(this@EnvConnectionActivity, this::setEnabled)
 
             setOnClickListener {
-                viewModel.onConnectButtonClicked()
+                requestLocalNetworkAccessThen(viewModel::onConnectButtonClicked)
             }
         }
 
@@ -239,6 +247,20 @@ class EnvConnectionActivity : BaseActivity() {
             "subscribeToEvents(): handled_new_event:" +
                     "\nevent=$event"
         }
+    }
+
+    /**
+     * Asks for the local network permission if the library is on the local network,
+     * then calls [action] whatever the answer: a denial ends in a connection error.
+     */
+    private fun requestLocalNetworkAccessThen(action: () -> Unit) {
+        localNetworkPermissionRequester.requestIfNeeded(
+            host = viewModel.rootUrl.value
+                ?.trim()
+                ?.toHttpUrlOrNull()
+                ?.host,
+            onResult = { action() },
+        )
     }
 
     private fun chooseClientCertificateAlias() {

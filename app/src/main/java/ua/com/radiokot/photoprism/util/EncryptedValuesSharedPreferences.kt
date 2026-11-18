@@ -1,8 +1,6 @@
 package ua.com.radiokot.photoprism.util
 
 import android.content.SharedPreferences
-import android.os.Build
-import androidx.annotation.RequiresApi
 import ua.com.radiokot.photoprism.extension.kLogger
 
 /**
@@ -13,7 +11,6 @@ import ua.com.radiokot.photoprism.extension.kLogger
  * [encryptPlainValues] encrypts them in place.
  * A value that can't be decrypted is read as missing.
  */
-@RequiresApi(Build.VERSION_CODES.M)
 class EncryptedValuesSharedPreferences(
     private val delegate: SharedPreferences,
     private val cipher: KeystoreStringCipher,

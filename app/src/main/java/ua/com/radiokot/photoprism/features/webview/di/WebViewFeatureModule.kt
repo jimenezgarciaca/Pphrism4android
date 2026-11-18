@@ -24,6 +24,7 @@ val webViewFeatureModule = module {
     single {
         WebViewWVClient.Factory(
             sessionId = null,
+            libraryRootUrl = null,
             clientCertRequestHandler = null,
             httpAuthRequestHandler = null,
             injectionScriptFactory = get(),
@@ -55,6 +56,7 @@ val webViewFeatureModule = module {
 
             WebViewWVClient.Factory(
                 sessionId = session.id,
+                libraryRootUrl = session.envConnectionParams.rootUrl,
                 clientCertRequestHandler = get(),
                 httpAuthRequestHandler = get(),
                 injectionScriptFactory = get(),
