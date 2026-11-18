@@ -213,7 +213,7 @@ dependencies {
     implementation 'com.mikepenz:fastadapter-extensions-diff:5.7.0'
 
     //noinspection NewerVersionAvailable
-    implementation 'com.squareup.picasso:picasso:2.8'
+    implementation 'com.squareup.picasso:picasso:2.71828'
     implementation 'com.github.chrisbanes:PhotoView:2.3.0'
 
     implementation "androidx.room:room-runtime:$room_version"
