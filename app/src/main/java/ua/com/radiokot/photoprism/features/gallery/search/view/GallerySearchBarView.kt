@@ -215,11 +215,11 @@ class GallerySearchBarView(
 
         if (isSearchPageShown) {
             navigationIcon = ContextCompat.getDrawable(context, R.drawable.ic_arrow_back)
-            navigationContentDescription = context.getString(R.string.back)
+            setNavigationContentDescription(R.string.back)
             setNavigationOnClickListener { onBackClicked?.invoke() }
         } else if (onMenuClicked != null) {
             navigationIcon = ContextCompat.getDrawable(context, R.drawable.ic_menu)
-            navigationContentDescription = context.getString(R.string.menu)
+            setNavigationContentDescription(R.string.menu)
             setNavigationOnClickListener { onMenuClicked?.invoke() }
         }
 
@@ -237,7 +237,7 @@ class GallerySearchBarView(
 
         // Override logic of the SearchBar text.
         searchBar.post {
-            searchBar.text =
+            searchBar.setText(
                 when (state) {
                     is GallerySearchViewModel.State.Applied ->
                         searchSummaryFactory.getSummary(
@@ -257,6 +257,7 @@ class GallerySearchBarView(
                     GallerySearchViewModel.State.NoSearch ->
                         null
                 }
+            )
         }
 
         menuItems[R.id.reset_search]?.isVisible =

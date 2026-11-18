@@ -120,7 +120,7 @@ class AppliedGallerySearchSummaryFactory(
             ForegroundColorSpan(
                 MaterialColors.getColor(
                     view,
-                    com.google.android.material.R.attr.colorPrimary
+                    androidx.appcompat.R.attr.colorPrimary
                 )
             ),
             0,

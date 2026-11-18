@@ -23,14 +23,14 @@ constructor(
         setColorSchemeColors(
             MaterialColors.getColor(
                 this,
-                com.google.android.material.R.attr.colorPrimary,
+                androidx.appcompat.R.attr.colorPrimary,
             )
         )
 
         setProgressBackgroundColorSchemeColor(
             MaterialColors.getColor(
                 this,
-                com.google.android.material.R.attr.colorBackgroundFloating,
+                android.R.attr.colorBackgroundFloating,
             )
         )
     }

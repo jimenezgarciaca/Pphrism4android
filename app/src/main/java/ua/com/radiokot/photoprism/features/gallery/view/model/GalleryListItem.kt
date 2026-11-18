@@ -133,7 +133,7 @@ sealed class GalleryListItem : AbstractItem<ViewHolder>() {
                 ColorUtils.setAlphaComponent(
                     MaterialColors.getColor(
                         view.imageView,
-                        com.google.android.material.R.attr.colorPrimary
+                        androidx.appcompat.R.attr.colorPrimary
                     ),
                     100
                 )

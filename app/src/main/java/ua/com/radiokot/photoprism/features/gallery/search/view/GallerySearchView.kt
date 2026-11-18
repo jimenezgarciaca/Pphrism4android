@@ -1,5 +1,6 @@
 package ua.com.radiokot.photoprism.features.gallery.search.view
 
+import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
@@ -124,7 +125,8 @@ class GallerySearchView(
             }
         }
 
-        with(searchView.findViewById<ImageButton>(com.google.android.material.R.id.search_view_clear_button)) {
+        // If the clear button is not found, the default icon stays.
+        findSearchViewClearButton()?.apply {
             imageTintList = ColorStateList.valueOf(colorOnSurfaceVariant)
             setImageDrawable(ContextCompat.getDrawable(context, R.drawable.ic_backspace))
         }
@@ -278,7 +280,24 @@ class GallerySearchView(
         )
     }
 
+    /**
+     * The clear button ID is internal to Material and has changed between versions,
+     * so it is looked up by name.
+     */
+    @SuppressLint("DiscouragedApi")
+    private fun findSearchViewClearButton(): ImageButton? =
+        CLEAR_BUTTON_ID_NAMES
+            .map { name ->
+                searchView.resources.getIdentifier(name, "id", searchView.context.packageName)
+            }
+            .firstOrNull { it != 0 }
+            ?.let { id -> searchView.findViewById(id) }
+
     private companion object {
         private const val BOOKMARK_DIALOG_TAG = "bookmark"
+        private val CLEAR_BUTTON_ID_NAMES = listOf(
+            "open_search_view_clear_button",
+            "search_view_clear_button",
+        )
     }
 }

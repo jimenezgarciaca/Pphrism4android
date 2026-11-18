@@ -36,7 +36,9 @@ Se distribuye bajo la misma licencia, GNU GPL v3 (ver `LICENSE`).
 
 - Ajustes reducidos a lo imprescindible.
 
-- Credenciales y sesión cifradas en el teléfono (Android 6 o superior) y cierre de la sesión en el servidor al desconectarse.
+- Credenciales y sesión cifradas en el teléfono y cierre de la sesión en el servidor al desconectarse.
+
+- Requiere Android 14 o posterior; destino Android 17, con el permiso de red local que exige.
 
 
 ## Compilación

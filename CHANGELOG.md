@@ -3,6 +3,19 @@
 Versiones de Pphrism. Los cambios del proyecto original (Gallery for PhotoPrism, hasta la versión 1.47.1) están en el historial de git.
 
 
+## 0.3.0
+
+- Requiere Android 14 o posterior y está preparada para Android 17.
+
+- En Android 17 pide el permiso de dispositivos cercanos (red local) al conectar con una biblioteca de la red local y al abrir la galería. Sin él, Android bloquea la conexión.
+
+- Librerías actualizadas a sus últimas versiones, entre ellas Jackson 2.23, Room 2.8, WorkManager 2.12, Koin 4.2, Material 1.14 y media3 1.11. Se cierran los 18 avisos de seguridad publicados para Jackson 2.13. MapLibre se mantiene en la rama 13.5 porque las versiones posteriores pierden letras en las etiquetas del mapa.
+
+- El visor web solo inicia sesión en las páginas de la biblioteca, y los enlaces a otros sitios se abren en el navegador.
+
+- Ya no se confía en certificados de autoridades instaladas por el usuario y, en la versión release, no se registran las peticiones HTTP.
+
+
 ## 0.2.2
 
 - El calendario cuenta las fotos de cada mes con una sola consulta: si quedan más de 50 por ver, la sexta foto muestra "+50" en lugar del número exacto.

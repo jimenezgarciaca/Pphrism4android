@@ -64,7 +64,7 @@ class WebViewWVClient(
     @get:ColorInt
     private val primaryColor: Int by lazy {
         MaterialColors.getColor(
-            webView, com.google.android.material.R.attr.colorPrimary, Color.YELLOW
+            webView, androidx.appcompat.R.attr.colorPrimary, Color.YELLOW
         )
     }
 
