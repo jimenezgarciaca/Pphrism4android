@@ -12,8 +12,7 @@
         android:id="@+id/swipe_refresh_layout"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        app:layout_behavior="@string/searchbar_scrolling_view_behavior"
-        tools:ignore="PrivateResource">
+        app:layout_behavior="ua.com.radiokot.photoprism.view.OpaqueSearchBarScrollingViewBehavior">
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/gallery_recycler_view"

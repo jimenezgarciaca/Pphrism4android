@@ -30,8 +30,8 @@ android {
 
         applicationId "io.github.jimenezgarciaca.pphrism"
         // Pphrism versions, independent from the original app.
-        versionCode 9
-        versionName "0.4.0"
+        versionCode 10
+        versionName "0.4.1"
 
         // Must be aligned with @xml/locale_config and values-*.
         resConfigs "en", "cs", "de", "el", "es", "fr", "it", "pl", "ru", "tr", "uk",

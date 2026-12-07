@@ -3,6 +3,11 @@
 Versiones de Pphrism. Los cambios del proyecto original (Gallery for PhotoPrism, hasta la versión 1.47.1) están en el historial de git.
 
 
+## 0.4.1
+
+- Corrige el solapamiento de la barra superior con las fechas, que la 0.3.1 no llegó a arreglar: el componente de búsqueda de Material volvía transparente la barra al mostrarse la galería. Ahora la barra se mantiene opaca y la lista empieza justo debajo.
+
+
 ## 0.4.0
 
 - Colores de Material You: las pantallas toman los colores del fondo de pantalla, en modo claro y oscuro. El visor de fotos y vídeos y la presentación mantienen su tema negro.

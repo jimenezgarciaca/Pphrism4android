@@ -14,7 +14,6 @@ import androidx.appcompat.view.SupportMenuInflater
 import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import androidx.core.view.doOnAttach
 import androidx.core.view.forEach
 import androidx.core.view.updateLayoutParams
 import androidx.core.view.updatePadding
@@ -118,19 +117,6 @@ class GallerySearchBarView(
                 right = safeContent.right,
             )
             WindowInsetsCompat.CONSUMED
-        }
-
-        // An opaque app bar, so the list scrolling under it doesn't show through
-        // the top bar and the status bar. With Material 1.14 it is transparent
-        // around a search bar, so the color is set again once attached.
-        val appBarLayout = parent as AppBarLayout
-        val appBarColor = MaterialColors.getColor(
-            this,
-            com.google.android.material.R.attr.colorSurface,
-        )
-        appBarLayout.setBackgroundColor(appBarColor)
-        appBarLayout.doOnAttach {
-            appBarLayout.setBackgroundColor(appBarColor)
         }
 
         textView.ellipsize = TextUtils.TruncateAt.END

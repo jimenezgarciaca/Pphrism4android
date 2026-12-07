@@ -665,7 +665,9 @@ class GalleryActivity : BaseActivity() {
         with(view.galleryRecyclerView) {
             ViewCompat.getRootWindowInsets(this)?.barsAndCutout().also { safe ->
                 updatePadding(
-                    top = view.searchBar.bottom,
+                    // The app bar is opaque: the list starts below all of it,
+                    // margins of the search bar included.
+                    top = maxOf(view.searchBar.bottom, view.appBarLayout.bottom),
                     left = paddingLeft + (safe?.left ?: 0),
                     right = paddingRight + (safe?.right ?: 0),
                     bottom = paddingBottom + (safe?.bottom ?: 0),
