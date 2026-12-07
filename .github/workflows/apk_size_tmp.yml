@@ -1,0 +1,47 @@
+name: APK size
+
+# Temporary: lists the contents of the release APK by size.
+# The result is pushed to the "audit-results" branch.
+on:
+  push:
+    branches: [audit-deps]
+
+permissions:
+  contents: write
+
+jobs:
+  size:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Set up JDK
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
+        with:
+          java-version: 17
+          distribution: temurin
+
+      - name: Build an unsigned release APK
+        run: ./gradlew app:assembleRelease > /tmp/gradle.log 2>&1 || (tail -80 /tmp/gradle.log; exit 1)
+
+      - name: Publish the result
+        if: always()
+        run: |
+          mkdir -p /tmp/results
+          for apk in $(find app/build/outputs/apk -name '*.apk'); do
+            echo "== $apk $(stat -c %s $apk)" >> /tmp/results/apk-contents.txt
+            unzip -lv "$apk" | sort -k3 -n -r | head -60 >> /tmp/results/apk-contents.txt
+            unzip -lv "$apk" | awk '{split($8,p,"/"); d=p[1]; if (p[1]=="lib") d=p[1]"/"p[2]; if ($8 ~ /^classes.*dex$/) d="dex"; c[d]+=$3; u[d]+=$1} END {for (k in c) print c[k], u[k], k}' | sort -n -r >> /tmp/results/apk-contents.txt
+          done
+          tail -40 /tmp/gradle.log > /tmp/results/gradle-tail.log || true
+          cp app/src/main/assets/open_source_licenses.html /tmp/results/ || true
+          git -C "$GITHUB_WORKSPACE" status --short > /tmp/results/git-status.txt || true
+          cd /tmp/results
+          git init -q -b audit-results
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          git commit -q -m "APK size of ${GITHUB_SHA}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" audit-results
