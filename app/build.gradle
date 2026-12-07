@@ -24,7 +24,7 @@ android {
     compileSdkVersion 37
 
     defaultConfig {
-        // Android 14, the version the Pixel 8 and the CMF Phone 1 shipped with.
+        // Android 14.
         minSdk 34
         targetSdk 37
 

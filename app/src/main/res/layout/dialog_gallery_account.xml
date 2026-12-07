@@ -56,7 +56,7 @@ the connected library, the preferences and the disconnection. -->
                         android:ellipsize="end"
                         android:maxLines="1"
                         android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
-                        tools:text="carlos" />
+                        tools:text="admin" />
 
                     <TextView
                         android:id="@+id/library_url_text_view"
