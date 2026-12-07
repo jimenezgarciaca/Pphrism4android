@@ -1,0 +1,72 @@
+== app/build/outputs/apk/release/io.github.jimenezgarciaca.pphrism-0.3.1.apk 23902901
+12824160  Stored 12824160   0% 1981-01-01 01:01 dc814953  lib/arm64-v8a/libmaplibre.so
+ 8931688  Stored  8931688   0% 1981-01-01 01:01 0f4d887f  classes.dex
+ 1080408  Stored  1080408   0% 1981-01-01 01:01 39282995  resources.arsc
+  103838  Stored   103838   0% 1981-01-01 01:01 06ebf3a4  res/12.png
+   51011  Stored    51011   0% 1981-01-01 01:01 5ed5f2d5  res/9n.png
+  132737  Defl:N    42484  68% 1981-01-01 01:01 e0ef716d  assets/PublicSuffixDatabase.list
+   18478  Stored    18478   0% 1981-01-01 01:01 90d9eddc  res/l2.png
+   14215  Stored    14215   0% 1981-01-01 01:01 924089e9  res/Qd.png
+   11380  Stored    11380   0% 1981-01-01 01:01 cbad3d3f  res/as.png
+   10572  Stored    10572   0% 1981-01-01 01:01 5ebb6927  res/lp.png
+   10408  Stored    10408   0% 1981-01-01 01:01 ab5eb92e  res/UB.jpg
+    9866  Stored     9866   0% 1981-01-01 01:01 649a54e6  res/o-.png
+    8315  Stored     8315   0% 1981-01-01 01:01 ea9e5d8d  res/ze.png
+    7507  Stored     7507   0% 1981-01-01 01:01 1df8fac3  res/RJ.png
+   40819  Defl:N     7306  82% 1981-01-01 01:01 bd7835b6  assets/open_source_licenses.html
+    7029  Stored     7029   0% 1981-01-01 01:01 67f3d3c9  res/X7.png
+    6856  Stored     6856   0% 1981-01-01 01:01 7d9aab90  res/A6.png
+   14652  Defl:N     5655  61% 1981-01-01 01:01 01a20a07  res/ek.xml
+   31531  Defl:N     5578  82% 1981-01-01 01:01 0ba0afeb  kotlin/kotlin.kotlin_builtins
+    5389  Stored     5389   0% 1981-01-01 01:01 3d9c83f7  res/ob.png
+    5196  Stored     5196   0% 1981-01-01 01:01 5726780a  res/Pm.png
+    4794  Stored     4794   0% 1981-01-01 01:01 67322827  res/FS.png
+   93932  Defl:N     4685  95% 1981-01-01 01:01 6f26a87f  assets/map_style_default.json
+   20476  Defl:N     4305  79% 1981-01-01 01:01 c2eb0b0d  AndroidManifest.xml
+    4005  Stored     4005   0% 1981-01-01 01:01 438fb22b  res/H5.png
+    4001  Stored     4001   0% 1981-01-01 01:01 e5829300  res/Gx.png
+    3619  Stored     3619   0% 1981-01-01 01:01 5ac8dfd9  res/yn.png
+    3382  Stored     3382   0% 1981-01-01 01:01 41a48f3f  res/8e.png
+    2880  Stored     2880   0% 1981-01-01 01:01 061ca855  res/P6.png
+    2834  Stored     2834   0% 1981-01-01 01:01 da81b970  res/qD.9.png
+    2816  Stored     2816   0% 1981-01-01 01:01 018a1de4  res/MF.9.png
+    8196  Defl:N     2607  68% 1981-01-01 01:01 51413082  res/iV.xml
+    2565  Stored     2565   0% 1981-01-01 01:01 1cba06e8  assets/dexopt/baseline.prof
+    2505  Stored     2505   0% 1981-01-01 01:01 7c75d46d  res/NA.9.png
+    5296  Defl:N     2476  53% 1981-01-01 01:01 ab23ffb4  res/k3.xml
+    2463  Stored     2463   0% 1981-01-01 01:01 abacf2d2  res/zV.9.png
+    2419  Stored     2419   0% 1981-01-01 01:01 39a659f6  res/8s.png
+    2324  Stored     2324   0% 1981-01-01 01:01 1b0b5eef  res/9w.png
+    2305  Stored     2305   0% 1981-01-01 01:01 03217b6e  res/1I.9.png
+    3316  Defl:N     2294  31% 1981-01-01 01:01 5b56506f  res/RV.ttf
+    2160  Stored     2160   0% 1981-01-01 01:01 c127b6b3  res/b6.png
+    2105  Stored     2105   0% 1981-01-01 01:01 341ad70d  res/G1.png
+    1929  Stored     1929   0% 1981-01-01 01:01 bca43cab  res/Pk.png
+    8625  Defl:N     1890  78% 1981-01-01 01:01 db78dd29  kotlin/collections/collections.kotlin_builtins
+    1870  Stored     1870   0% 1981-01-01 01:01 280e9dd7  res/KZ.png
+    4578  Defl:N     1851  60% 1981-01-01 01:01 2de68ffe  META-INF/FastDoubleParser-ThirdParty-LICENSE
+    1814  Stored     1814   0% 1981-01-01 01:01 c9fa739a  res/gk.png
+    1812  Stored     1812   0% 1981-01-01 01:01 89f4e25b  res/L6.png
+    1779  Stored     1779   0% 1981-01-01 01:01 e97125d2  res/Li.9.png
+    1731  Stored     1731   0% 1981-01-01 01:01 307aa23f  res/1J.9.png
+    1711  Stored     1711   0% 1981-01-01 01:01 074141cb  res/CV.png
+    5464  Defl:N     1652  70% 1981-01-01 01:01 0632b2bc  res/rJ1.xml
+    1628  Stored     1628   0% 1981-01-01 01:01 b099719a  res/L-.png
+    1611  Stored     1611   0% 1981-01-01 01:01 9a49a79e  res/3x.png
+    3764  Defl:N     1593  58% 1981-01-01 01:01 a9dfb28a  res/b2.xml
+    4324  Defl:N     1570  64% 1981-01-01 01:01 770f0fad  res/B2.xml
+    4112  Defl:N     1566  62% 1981-01-01 01:01 c6d82253  res/G01.xml
+    1544  Stored     1544   0% 1981-01-01 01:01 3d40754b  res/IX.9.png
+    4200  Defl:N     1542  63% 1981-01-01 01:01 324f72b4  res/Vf.xml
+    1526  Stored     1526   0% 1981-01-01 01:01 e329a7f5  res/io.9.png
+12824160 12824160 lib/arm64-v8a
+8931688 8931688 dex
+1080408 1080408 resources.arsc
+827094 1405959 res
+57544 270691 assets
+12425 54007 kotlin
+5538 12446 META-INF
+4305 20476 AndroidManifest.xml
+4 24599835 
+0 0 Name
+0 0 ----
