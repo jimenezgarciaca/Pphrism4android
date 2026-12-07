@@ -167,14 +167,6 @@ class EnvConnectionViewModel(
         clientCertificateAlias.value = null
     }
 
-    fun onCertificateLearnMoreButtonClicked() {
-        eventsSubject.onNext(Event.OpenClientCertificateGuide)
-    }
-
-    fun onRootUrlGuideButtonClicked() {
-        eventsSubject.onNext(Event.OpenConnectionGuide)
-    }
-
     fun onWebViewerHandledRedirect() {
         if (canConnect) {
             log.debug {
@@ -349,8 +341,6 @@ class EnvConnectionViewModel(
         object GoToGallery : Event
         object ChooseClientCertificateAlias : Event
         object ShowMissingClientCertificatesNotice : Event
-        object OpenConnectionGuide : Event
-        object OpenClientCertificateGuide : Event
         class ShowFloatingError(val error: Error) : Event
 
         /**

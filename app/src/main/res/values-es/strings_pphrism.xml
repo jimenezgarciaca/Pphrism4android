@@ -18,4 +18,6 @@
     <string name="library_account">Biblioteca y ajustes</string>
     <string name="public_access">Acceso público</string>
     <string name="back">Atrás</string>
+    <!-- Version, license notice and credit to the original project, required by the GPL. -->
+    <string name="template_about_version">%1$s %2$s · %3$s\nSoftware libre con licencia GNU GPL v3, sin ninguna garantía. Basado en Gallery for PhotoPrism, de Oleg Koretsky.</string>
 </resources>

@@ -108,7 +108,6 @@
     <string name="open_in_browser" translatable="false">@string/fallback_menu_item_open_in_browser</string>
     <string name="used_open_source_software">Used open-source software</string>
     <string name="user_guides">User guide</string>
-    <string name="template_preferences_version">%1$s %2$s\n%3$s Oleg Koretsky and contributors from GitHub</string>
     <string name="people">People</string>
     <string name="loading_people_progress">@string/loading_data_progress</string>
     <string name="reload_people">@string/reload</string>

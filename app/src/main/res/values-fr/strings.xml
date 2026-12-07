@@ -105,7 +105,6 @@
     <string name="download_is_completed">Téléchargement terminé</string>
     <string name="used_open_source_software">Logiciels open-source utilisés</string>
     <string name="user_guides">Guide utilisateur</string>
-    <string name="template_preferences_version">%1$s %2$s\n%3$s Oleg Koretsky et les contributeurs de GitHub</string>
     <string name="people">Personnes</string>
     <string name="loading_people_progress">@string/loading_data_progress</string>
     <string name="reload_people">@string/reload</string>

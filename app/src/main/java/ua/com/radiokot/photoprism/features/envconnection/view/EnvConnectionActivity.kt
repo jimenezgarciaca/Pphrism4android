@@ -13,19 +13,16 @@ import androidx.core.view.isVisible
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.snackbar.Snackbar
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
-import org.koin.android.ext.android.getKoin
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import ua.com.radiokot.photoprism.R
 import ua.com.radiokot.photoprism.base.view.BaseActivity
 import ua.com.radiokot.photoprism.databinding.ActivityEnvConnectionBinding
 import ua.com.radiokot.photoprism.databinding.IncludeEnvConnectionFieldsBinding
 import ua.com.radiokot.photoprism.extension.bindTextTwoWay
-import ua.com.radiokot.photoprism.extension.checkNotNull
 import ua.com.radiokot.photoprism.extension.kLogger
 import ua.com.radiokot.photoprism.extension.subscribe
 import ua.com.radiokot.photoprism.features.envconnection.view.model.EnvConnectionViewModel
 import ua.com.radiokot.photoprism.features.gallery.view.GalleryActivity
-import ua.com.radiokot.photoprism.features.webview.logic.WebViewInjectionScriptFactory
 import ua.com.radiokot.photoprism.features.webview.view.WebViewActivity
 import ua.com.radiokot.photoprism.util.LocalNetworkPermissionRequester
 import ua.com.radiokot.photoprism.util.SoftInputVisibility
@@ -37,12 +34,6 @@ class EnvConnectionActivity : BaseActivity() {
     private lateinit var fields: IncludeEnvConnectionFieldsBinding
     private val viewModel: EnvConnectionViewModel by viewModel()
     private val localNetworkPermissionRequester = LocalNetworkPermissionRequester(this)
-    private val clientCertificateGuideUrl: String = getKoin()
-        .getProperty<String>("clientCertificatesGuideUrl")
-        .checkNotNull { "Missing client certificate guide URL" }
-    private val connectionGuideUrl: String = getKoin()
-        .getProperty<String>("connectionGuideUrl")
-        .checkNotNull { "Missing connection guide URL" }
     private val webViewerForRedirectHandlingLauncher = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult(),
         this::onWebViewerRedirectHandlingResult,
@@ -80,10 +71,6 @@ class EnvConnectionActivity : BaseActivity() {
                     isErrorEnabled = false
                     error = null
                 }
-            }
-
-            setEndIconOnClickListener {
-                viewModel.onRootUrlGuideButtonClicked()
             }
         }
 
@@ -223,12 +210,6 @@ class EnvConnectionActivity : BaseActivity() {
             EnvConnectionViewModel.Event.ShowMissingClientCertificatesNotice ->
                 showMissingClientCertificatesNotice()
 
-            is EnvConnectionViewModel.Event.OpenConnectionGuide ->
-                openConnectionGuide()
-
-            is EnvConnectionViewModel.Event.OpenClientCertificateGuide ->
-                openClientCertificateGuide()
-
             is EnvConnectionViewModel.Event.OpenWebViewerForRedirectHandling ->
                 openWebViewerForRedirectHandling(
                     url = event.url,
@@ -298,38 +279,7 @@ class EnvConnectionActivity : BaseActivity() {
             .setTitle(R.string.how_to_use_client_certificate)
             .setMessage(R.string.p12_certificate_guide)
             .setPositiveButton(R.string.ok) { _, _ -> }
-            .setNeutralButton(R.string.learn_more) { _, _ ->
-                viewModel.onCertificateLearnMoreButtonClicked()
-            }
             .show()
-    }
-
-    private fun openConnectionGuide() {
-        startActivity(
-            Intent(this, WebViewActivity::class.java).putExtras(
-                WebViewActivity.getBundle(
-                    url = connectionGuideUrl,
-                    titleRes = R.string.connect_to_a_library,
-                    pageStartedInjectionScripts = setOf(
-                        WebViewInjectionScriptFactory.Script.GITHUB_WIKI_IMMERSIVE,
-                    ),
-                )
-            )
-        )
-    }
-
-    private fun openClientCertificateGuide() {
-        startActivity(
-            Intent(this, WebViewActivity::class.java).putExtras(
-                WebViewActivity.getBundle(
-                    url = clientCertificateGuideUrl,
-                    titleRes = R.string.how_to_use_client_certificate,
-                    pageStartedInjectionScripts = setOf(
-                        WebViewInjectionScriptFactory.Script.GITHUB_WIKI_IMMERSIVE,
-                    ),
-                )
-            )
-        )
     }
 
     private fun openWebViewerForRedirectHandling(url: String) =

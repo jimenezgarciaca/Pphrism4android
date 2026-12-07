@@ -3,6 +3,17 @@
 Versiones de Pphrism. Los cambios del proyecto original (Gallery for PhotoPrism, hasta la versión 1.47.1) están en el historial de git.
 
 
+## 0.3.1
+
+- La barra superior de la galería vuelve a ser opaca: al desplazarse, las fechas ya no se ven por debajo del título ni de la barra de estado.
+
+- Se quitan las referencias visibles al proyecto original. La línea de versión de Preferencias pasa a indicar la licencia (GNU GPL v3) y que la app se basa en Gallery for PhotoPrism; ese aviso se mantiene porque lo exige la licencia.
+
+- Se eliminan los enlaces a las guías de la wiki del proyecto original (conexión, certificados de cliente y guías de uso). La guía de búsqueda abre ahora la documentación de filtros de PhotoPrism.
+
+- La app se identifica ante el servidor como Pphrism.
+
+
 ## 0.3.0
 
 - Requiere Android 14 o posterior y está preparada para Android 17.

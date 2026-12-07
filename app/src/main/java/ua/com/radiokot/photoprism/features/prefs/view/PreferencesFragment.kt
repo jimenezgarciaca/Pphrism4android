@@ -110,9 +110,6 @@ class PreferencesFragment :
     private val issueReportingUrl: String = getKoin()
         .getProperty<String>("issueReportingUrl")
         .checkNotNull { "Missing issue reporting URL" }
-    private val guidesSummaryUrl: String = getKoin()
-        .getProperty<String>("guidesSummaryUrl")
-        .checkNotNull { "Missing guides summary URL" }
     private val sourceCodeUrl: String = getKoin()
         .getProperty<String>("sourceCodeUrl")
         .checkNotNull { "Missing source code URL" }
@@ -331,7 +328,7 @@ class PreferencesFragment :
 
         with(requirePreference(R.string.pk_app_version)) {
             summary = getString(
-                R.string.template_preferences_version,
+                R.string.template_about_version,
                 getString(R.string.app_name),
                 BuildConfig.VERSION_NAME,
                 getString(R.string.build_year),
@@ -357,12 +354,6 @@ class PreferencesFragment :
             }
         }
 
-        with(requirePreference(R.string.pk_guides)) {
-            setOnPreferenceClickListener {
-                openGuidesSummary()
-                true
-            }
-        }
 
         with(requirePreference(R.string.pk_language)) {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
@@ -623,21 +614,6 @@ class PreferencesFragment :
                         titleRes = R.string.used_open_source_software,
                         pageFinishedInjectionScripts = setOf(
                             WebViewInjectionScriptFactory.Script.SIMPLE_HTML_IMMERSIVE,
-                        )
-                    )
-                )
-        )
-    }
-
-    private fun openGuidesSummary() {
-        startActivity(
-            Intent(requireContext(), WebViewActivity::class.java)
-                .putExtras(
-                    WebViewActivity.getBundle(
-                        url = guidesSummaryUrl,
-                        titleRes = R.string.user_guides,
-                        pageFinishedInjectionScripts = setOf(
-                            WebViewInjectionScriptFactory.Script.GITHUB_WIKI_IMMERSIVE,
                         )
                     )
                 )

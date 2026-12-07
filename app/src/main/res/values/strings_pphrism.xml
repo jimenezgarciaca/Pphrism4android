@@ -20,4 +20,6 @@ other languages fall back to English. -->
     <string name="library_account">Library and settings</string>
     <string name="public_access">Public access</string>
     <string name="back">Back</string>
+    <!-- Version, license notice and credit to the original project, required by the GPL. -->
+    <string name="template_about_version">%1$s %2$s · %3$s\nFree software under the GNU GPL v3, without any warranty. Based on Gallery for PhotoPrism by Oleg Koretsky.</string>
 </resources>

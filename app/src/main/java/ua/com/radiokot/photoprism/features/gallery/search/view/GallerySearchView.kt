@@ -27,7 +27,6 @@ import ua.com.radiokot.photoprism.extension.subscribe
 import ua.com.radiokot.photoprism.features.gallery.data.model.SearchBookmark
 import ua.com.radiokot.photoprism.features.gallery.data.model.SearchConfig
 import ua.com.radiokot.photoprism.features.gallery.search.view.model.GallerySearchViewModel
-import ua.com.radiokot.photoprism.features.webview.logic.WebViewInjectionScriptFactory
 import ua.com.radiokot.photoprism.features.webview.view.WebViewActivity
 import ua.com.radiokot.photoprism.util.ThrottleOnClickListener
 
@@ -272,9 +271,6 @@ class GallerySearchView(
                 WebViewActivity.getBundle(
                     url = searchFiltersGuideUrl,
                     titleRes = R.string.how_to_search_the_library,
-                    pageFinishedInjectionScripts = setOf(
-                        WebViewInjectionScriptFactory.Script.GITHUB_WIKI_IMMERSIVE,
-                    ),
                 )
             )
         )

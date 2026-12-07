@@ -57,7 +57,7 @@
                 android:singleLine="true"
                 android:textAppearance="@style/TextAppearance.Material3.BodySmall"
                 app:layout_constraintTop_toBottomOf="@id/title_text_view"
-                tools:text="/Oleg/My Folder" />
+                tools:text="/Photos/My Folder" />
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 

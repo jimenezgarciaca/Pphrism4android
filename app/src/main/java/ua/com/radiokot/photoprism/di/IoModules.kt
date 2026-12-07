@@ -112,7 +112,7 @@ val ioModules: List<Module> = listOf(
                 .writeTimeout(1, TimeUnit.MINUTES)
                 .addInterceptor(
                     HeaderInterceptor.userAgent(
-                        name = "PhotoPrismAndroid",
+                        name = "Pphrism",
                         version = BuildConfig.VERSION_NAME,
                         extension = "okhttp/${okhttp3.OkHttp.VERSION}",
                     )

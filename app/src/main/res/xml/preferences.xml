@@ -169,13 +169,6 @@
         app:title="@string/about">
 
         <Preference
-            app:isPreferenceVisible="false"
-            app:iconSpaceReserved="false"
-            app:key="@string/pk_guides"
-            app:persistent="false"
-            app:title="@string/user_guides" />
-
-        <Preference
             app:iconSpaceReserved="false"
             app:key="@string/pk_os_licenses"
             app:persistent="false"
@@ -191,7 +184,7 @@
             app:iconSpaceReserved="false"
             app:key="@string/pk_app_version"
             app:persistent="false"
-            tools:summary="@string/template_preferences_version" />
+            tools:summary="@string/template_about_version" />
 
     </PreferenceCategory>
 

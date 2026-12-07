@@ -10,10 +10,6 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:hint="@string/library_root_url"
-        app:endIconContentDescription="@string/learn_more"
-        app:endIconDrawable="@drawable/ic_lightbulb"
-        app:endIconMode="custom"
-        app:endIconTint="@color/text_input_layout_end_icon_tint"
         app:errorIconDrawable="@null"
         app:startIconDrawable="@drawable/ic_server">
 

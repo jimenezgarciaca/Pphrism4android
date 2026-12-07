@@ -104,7 +104,6 @@
     <string name="download_is_completed">İndirme tamamlandı</string>
     <string name="used_open_source_software">Kullanılan açık kaynaklı yazılım</string>
     <string name="user_guides">Kullanici rehberi</string>
-    <string name="template_preferences_version">%1$s %2$s\n%3$s Oleg Koretsky, GitHub\'dan katkı sağlayanlar</string>
     <string name="people">Kişi</string>
     <string name="loading_people_progress">@string/loading_data_progress</string>
     <string name="reload_people">@string/reload</string>

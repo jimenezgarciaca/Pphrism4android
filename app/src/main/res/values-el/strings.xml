@@ -104,7 +104,6 @@
     <string name="download_is_completed">Η λήψη ολοκληρώθηκε</string>
     <string name="used_open_source_software">Χρησιμοποιηθέντα προγράμματα ανοιχτού κώδικα</string>
     <string name="user_guides">Οδηγός χρήσης</string>
-    <string name="template_preferences_version">%1$s %2$s\n%3$s Oleg Koretsky και συνεισφέροντες στο GitHub</string>
     <string name="people">Άνθρωποι</string>
     <string name="loading_people_progress">@string/loading_data_progress</string>
     <string name="reload_people">@string/reload</string>
