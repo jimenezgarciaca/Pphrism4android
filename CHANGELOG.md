@@ -13,6 +13,10 @@ Versiones de Pphrism. Los cambios del proyecto original (Gallery for PhotoPrism,
 
 - La app se identifica ante el servidor como Pphrism.
 
+- El APK baja de 47 MB a 24 MB: solo incluye la versión de 64 bits para ARM, la de los móviles en los que se usa. El indicador de páginas del visor vuelve a la versión 4.3, que no depende de Jetpack Compose.
+
+- La página de licencias de código abierto se genera en cada compilación de release; estaba desfasada y aún citaba librerías que la app ya no usa.
+
 
 ## 0.3.0
 
