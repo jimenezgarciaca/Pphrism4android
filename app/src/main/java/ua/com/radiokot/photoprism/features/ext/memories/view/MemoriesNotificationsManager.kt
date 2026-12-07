@@ -95,7 +95,8 @@ class MemoriesNotificationsManager(
             .setContentTitle(context.getString(R.string.memories_notification_new_memories_title))
             .setTicker(context.getString(R.string.memories_notification_new_memories_title))
             .setContentText(context.getString(R.string.memories_notification_new_memories_text))
-            .setColor(ContextCompat.getColor(context, R.color.md_theme_light_primary))
+            // The accent of the wallpaper (Material You).
+            .setColor(context.getColor(android.R.color.system_accent1_600))
             // White icon is used for Android 5 compatibility.
             .setSmallIcon(R.drawable.ic_photo_album_white)
             .setContentIntent(

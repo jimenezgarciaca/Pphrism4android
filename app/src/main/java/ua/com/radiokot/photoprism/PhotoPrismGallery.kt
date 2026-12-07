@@ -2,10 +2,17 @@ package ua.com.radiokot.photoprism
 
 import android.app.Application
 import android.content.Context
+import android.content.pm.PackageManager
 import android.os.Build
 import androidx.core.os.ConfigurationCompat
+import com.google.android.material.color.DynamicColors
+import com.google.android.material.color.DynamicColorsOptions
 import io.reactivex.rxjava3.exceptions.UndeliverableException
 import io.reactivex.rxjava3.plugins.RxJavaPlugins
+import java.io.File
+import java.io.IOException
+import java.util.Locale
+import kotlin.concurrent.thread
 import org.koin.android.ext.android.get
 import org.koin.android.ext.koin.androidContext
 import org.koin.android.ext.koin.androidFileProperties
@@ -42,10 +49,6 @@ import ua.com.radiokot.photoprism.features.widgets.photoframe.logic.UpdatePhotoF
 import ua.com.radiokot.photoprism.features.widgets.photoframe.photoFrameWidgetFeatureModule
 import ua.com.radiokot.photoprism.util.CrashReport
 import ua.com.radiokot.photoprism.util.LocalizedContextFactory
-import java.io.File
-import java.io.IOException
-import java.util.Locale
-import kotlin.concurrent.thread
 
 class PhotoPrismGallery : Application() {
     private val log by lazy {
@@ -57,6 +60,7 @@ class PhotoPrismGallery : Application() {
         super.onCreate()
 
         CrashReport.install(this)
+        initDynamicColors()
 
         startKoin {
             androidLogger()
@@ -88,6 +92,36 @@ class PhotoPrismGallery : Application() {
         loadSessionIfPresent()
 
         initOptionalFeatures()
+    }
+
+    /**
+     * Material You: the colors of the screens follow the wallpaper.
+     * The media viewers keep their black theme, which suits photos better.
+     */
+    private fun initDynamicColors() {
+        val themesWithoutDynamicColors = setOf(
+            R.style.MediaViewerTheme,
+            R.style.TranslucentGuideTheme,
+        )
+
+        DynamicColors.applyToActivitiesIfAvailable(
+            this,
+            DynamicColorsOptions.Builder()
+                .setPrecondition { activity, _ ->
+                    val activityTheme = try {
+                        packageManager
+                            .getActivityInfo(
+                                activity.componentName,
+                                PackageManager.ComponentInfoFlags.of(0)
+                            )
+                            .themeResource
+                    } catch (_: PackageManager.NameNotFoundException) {
+                        0
+                    }
+                    activityTheme !in themesWithoutDynamicColors
+                }
+                .build()
+        )
     }
 
     private fun initRxErrorHandler() {

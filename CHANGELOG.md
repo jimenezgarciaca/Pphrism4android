@@ -3,6 +3,13 @@
 Versiones de Pphrism. Los cambios del proyecto original (Gallery for PhotoPrism, hasta la versión 1.47.1) están en el historial de git.
 
 
+## 0.4.0
+
+- Colores de Material You: las pantallas toman los colores del fondo de pantalla, en modo claro y oscuro. El visor de fotos y vídeos y la presentación mantienen su tema negro.
+
+- La notificación de Recuerdos usa también el color de acento del sistema.
+
+
 ## 0.3.1
 
 - La barra superior de la galería vuelve a ser opaca: al desplazarse, las fechas ya no se ven por debajo del título ni de la barra de estado.
