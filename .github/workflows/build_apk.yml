@@ -68,3 +68,5 @@ jobs:
           path: app/build/outputs/apk/release/*.apk
           if-no-files-found: error
           archive: false
+          # The repository's artifact storage is limited; older builds are not needed.
+          retention-days: 14

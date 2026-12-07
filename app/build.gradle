@@ -37,8 +37,11 @@ android {
         resConfigs "en", "cs", "de", "el", "es", "fr", "it", "pl", "ru", "tr", "uk",
                 "b+zh+Hans", "b+zh+Hant"
 
+        // Only 64-bit ARM, the architecture of the phones the app is used on.
+        // With minSdk 34 the native libraries are stored uncompressed, and the
+        // MapLibre library alone takes 9 to 13 MB for each architecture.
         ndk {
-            abiFilters "arm64-v8a", "armeabi-v7a", "x86_64"
+            abiFilters "arm64-v8a"
         }
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
@@ -221,7 +224,9 @@ dependencies {
 
     implementation 'androidx.browser:browser:1.10.0'
     implementation 'me.zhanghai.android.fastscroll:library:1.3.0'
-    implementation 'com.tbuonomo:dotsindicator:5.1.2'
+    // 4.3 is the last release built only on views: 5.x brings Jetpack Compose and
+    // Compose Material 3 into the APK for a dots indicator.
+    implementation 'com.tbuonomo:dotsindicator:4.3'
 
     // When updating MapLibre,
     // check if anything new is added to the merged manifest,
@@ -298,13 +303,25 @@ project.afterEvaluate {
         notCompatibleWithConfigurationCache("LicenseReportTask uses Task.project at execution time")
     }
     licenseReportTask.outputs.upToDateWhen { false }
+    // The release build always carries the licenses of its current dependencies.
+    tasks.named("preReleaseBuild").configure {
+        dependsOn(licenseReportTask)
+    }
     licenseReportTask.doLast {
         def report = file("src/main/assets/open_source_licenses.html")
         List<String> lines = Files.readAllLines(report.toPath(), StandardCharsets.UTF_8)
-        // Remove the "Notice for packages" header.
-        lines[6] = ""
-        // Reduce the font size.
-        lines[2] = lines[2].replace("body {", "ul { padding-inline-start: 22px; } body { font-size: 75%;")
+        // Found by content, the plugin changes the layout of the page between versions.
+        lines = lines.collect { line ->
+            if (line.contains("Notice for packages")) {
+                // Remove the header.
+                return ""
+            } else if (line.contains("<style>") && line.contains("body {") && !line.contains("font-size: 75%")) {
+                // Reduce the font size.
+                return line.replace("body {", "ul { padding-inline-start: 22px; } body { font-size: 75%;")
+            } else {
+                return line
+            }
+        }
         Files.write(report.toPath(), lines, StandardCharsets.UTF_8)
     }
 }

@@ -17,5 +17,7 @@ updates:
       # 2.8 is the last release; Dependabot takes the older 2.71828 for a newer one.
       - dependency-name: com.squareup.picasso:picasso
       - dependency-name: com.github.chrisbanes:PhotoView
+      - dependency-name: com.tbuonomo:dotsindicator
+        update-types: ["version-update:semver-major"]
       - dependency-name: org.maplibre.gl:android-sdk
         update-types: ["version-update:semver-minor", "version-update:semver-major"]
