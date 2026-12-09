@@ -45,7 +45,7 @@ Se distribuye bajo la misma licencia, GNU GPL v3 (ver `LICENSE`).
 
 Cada push a `main` compila un APK release en GitHub Actions (workflow "Build APK"). El APK se descarga desde los artefactos de la ejecución.
 
-La firma usa la clave release de los secretos del repositorio `RELEASE_KEYSTORE_BASE64`, `RELEASE_KEYSTORE_PASSWORD` y `RELEASE_KEY_ALIAS`. Si faltan, el APK se firma con la clave de depuración incluida en el repositorio y la ejecución lo avisa.
+La firma usa la clave release de los secretos del repositorio `RELEASE_KEYSTORE_BASE64`, `RELEASE_KEYSTORE_PASSWORD` y `RELEASE_KEY_ALIAS`. Si faltan, la compilación se detiene: nunca se firma con otra clave. La clave se borra del runner al terminar, también si falla la compilación.
 
 Subir una etiqueta como `v0.2.0`, o publicar en GitHub una release con esa etiqueta, compila el APK firmado con la clave release, crea la release si no existe (con las notas de `CHANGELOG.md` desde la última release publicada) y le adjunta el APK (workflow "Publish release"). La etiqueta debe coincidir con `versionName` de `app/build.gradle`.
 

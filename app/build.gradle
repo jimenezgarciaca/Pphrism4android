@@ -50,15 +50,6 @@ android {
     }
 
     signingConfigs {
-        // Fixed debug key kept in this private repository, so every CI build
-        // can be installed over the previous one without uninstalling.
-        debug {
-            storeFile file("debug.keystore")
-            storePassword "android"
-            keyAlias "androiddebugkey"
-            keyPassword "android"
-        }
-
         // The release key, from the RELEASE_* repository secrets.
         // PKCS12 keystores use the same password for the store and the key.
         release {
@@ -88,8 +79,11 @@ android {
 
             debuggable false
 
-            // Without the release secrets, the build is still signed, with the debug key.
-            signingConfig(releaseKeystoreFile.exists() ? signingConfigs.release : signingConfigs.debug)
+            // Signed only with the release key from the secrets; without it the
+            // APK is left unsigned, never signed with a debug key.
+            if (releaseKeystoreFile.exists()) {
+                signingConfig signingConfigs.release
+            }
 
             manifestPlaceholders.fileProviderAuthority = fileProviderAuthority
             buildConfigField 'String', 'FILE_PROVIDER_AUTHORITY', "\"" + fileProviderAuthority + "\""

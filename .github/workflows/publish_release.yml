@@ -76,6 +76,10 @@ jobs:
                 printf '::error::%s\n' "${line//%/%25}"
               done
 
+      - name: Delete the release key
+        if: always()
+        run: rm -f app/release.keystore
+
       - name: Create the release and attach the APK
         env:
           GH_TOKEN: ${{ github.token }}
