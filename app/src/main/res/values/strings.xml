@@ -256,4 +256,6 @@
     <string name="is_private">Private</string>
     <string name="panorama_view_use_phone_movement">Use phone movement</string>
     <string name="panorama_view_only_use_gestures">Only use gestures</string>
+    <string name="public_http_warning_title">Unencrypted connection</string>
+    <string name="public_http_warning_message">This address uses HTTP and is not on a private network. The password and the photos would travel unencrypted.</string>
 </resources>

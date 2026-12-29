@@ -3,6 +3,8 @@ package ua.com.radiokot.photoprism.features.albums.logic
 import io.reactivex.rxjava3.core.Single
 import io.reactivex.rxjava3.schedulers.Schedulers
 import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.Executors
+import java.util.concurrent.TimeUnit
 import ua.com.radiokot.photoprism.api.photos.service.PhotoPrismPhotosService
 import ua.com.radiokot.photoprism.extension.kLogger
 import ua.com.radiokot.photoprism.extension.toSingle
@@ -20,7 +22,8 @@ class MonthPreviewLoader(
     private val photoPrismPhotosService: PhotoPrismPhotosService,
 ) {
     private val log = kLogger("MonthPreviewLoader")
-    private val cache = ConcurrentHashMap<String, Single<MonthPreview>>()
+    private val cache = ConcurrentHashMap<String, MonthPreview>()
+    private val scheduler = Schedulers.from(Executors.newFixedThreadPool(MAX_PARALLEL_REQUESTS), true)
 
     class MonthPreview(
         val thumbnailHashes: List<String>,
@@ -33,14 +36,17 @@ class MonthPreviewLoader(
     )
 
     /**
+     * Waits a bit before the request, so the months passed by while scrolling fast,
+     * which are disposed right away, are never requested.
+     *
      * @param query PhotoPrism search query of the month.
      */
     fun get(query: String): Single<MonthPreview> =
-        cache.getOrPut(query) {
-            load(query)
-                .doOnError { cache.remove(query) }
-                .cache()
-        }
+        cache[query]
+            ?.let { Single.just(it) }
+            ?: Single.timer(SCROLL_DELAY_MS, TimeUnit.MILLISECONDS)
+                .flatMap { load(query) }
+                .doOnSuccess { cache[query] = it }
 
     fun invalidate() {
         cache.clear()
@@ -68,9 +74,12 @@ class MonthPreviewLoader(
         )
     }
         .toSingle()
-        .subscribeOn(Schedulers.io())
+        .subscribeOn(scheduler)
 
     companion object {
+        private const val MAX_PARALLEL_REQUESTS = 3
+        private const val SCROLL_DELAY_MS = 300L
+
         /**
          * How many thumbnails a preview has.
          */

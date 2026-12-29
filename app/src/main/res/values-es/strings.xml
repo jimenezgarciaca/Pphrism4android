@@ -254,4 +254,6 @@
     <string name="panorama_view_use_phone_movement">Usar movimiento del teléfono</string>
     <string name="panorama_view_only_use_gestures">Usar solo gestos</string>
 
+    <string name="public_http_warning_title">Conexión sin cifrar</string>
+    <string name="public_http_warning_message">Esta dirección usa HTTP y no está en una red privada. La contraseña y las fotos viajarían sin cifrar.</string>
 </resources>
