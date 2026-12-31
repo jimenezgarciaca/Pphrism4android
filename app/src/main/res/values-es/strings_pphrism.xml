@@ -20,4 +20,13 @@
     <string name="back">Atrás</string>
     <!-- Version, license notice and credit to the original project, required by the GPL. -->
     <string name="template_about_version">%1$s %2$s · %3$s\nSoftware libre con licencia GNU GPL v3, sin ninguna garantía. Basado en Gallery for PhotoPrism, de Oleg Koretsky.</string>
+
+    <string name="extension_memories_nobody_hidden">Se muestran todas</string>
+    <string name="template_extension_memories_people_hidden">Personas ocultas: %1$d</string>
+    <string name="extension_memories_search_now_preference">Buscar ahora</string>
+    <string name="extension_memories_never_searched">Todavía no se ha buscado</string>
+    <string name="extension_memories_searching">Buscando…</string>
+    <string name="template_extension_memories_last_search_found">Última búsqueda: %1$s. Recuerdos encontrados: %2$d</string>
+    <string name="template_extension_memories_last_search_failed">Última búsqueda: %1$s. Falló: %2$s</string>
+    <string name="template_people_selected">%1$d de %2$d seleccionadas</string>
 </resources>

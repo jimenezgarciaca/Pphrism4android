@@ -237,7 +237,6 @@
     <string name="download_use_separate_folder_preference_summary">Enregistrer des fichiers dans un dossier séparé sous Téléchargements</string>
     <string name="download_separate_folder_name_preference">Nom du dossier</string>
     <string name="extension_memories_people_to_forget_preference">@string/people</string>
-    <string name="extension_memories_people_to_forget_preference_summary">Qui afficher dans les souvenirs et qui – non</string>
     <string name="raw_download_preference">Téléchargement du RAW en tant que</string>
     <string name="labels">Étiquettes</string>
     <string name="no_labels_found">Pas d\'étiquette trouvée</string>

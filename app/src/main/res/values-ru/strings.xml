@@ -236,7 +236,6 @@
     <string name="download_use_separate_folder_preference_summary">Сохранять файлы в отдельной папке в Загрузках</string>
     <string name="download_separate_folder_name_preference">Имя папки</string>
     <string name="extension_memories_people_to_forget_preference">@string/people</string>
-    <string name="extension_memories_people_to_forget_preference_summary">Кого показывать в воспоминаниях, а кого – нет</string>
     <string name="raw_download_preference">Скачивать RAW как</string>
     <string name="labels">Метки</string>
     <string name="no_labels_found">Метки не найдены</string>

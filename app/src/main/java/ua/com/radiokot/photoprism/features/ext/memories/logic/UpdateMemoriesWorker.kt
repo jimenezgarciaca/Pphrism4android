@@ -9,6 +9,7 @@ import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
 import org.koin.core.qualifier._q
 import org.koin.core.scope.Scope
+import retrofit2.HttpException
 import ua.com.radiokot.photoprism.base.data.storage.ObjectPersistence
 import ua.com.radiokot.photoprism.di.DI_SCOPE_SESSION
 import ua.com.radiokot.photoprism.extension.kLogger
@@ -37,6 +38,8 @@ class UpdateMemoriesWorker(
     private val log = kLogger("UpdateMemoriesWorker")
     private val startingFromHour =
         workerParams.inputData.getInt(STARTING_FROM_HOUR_KEY, 0)
+    private val isForced =
+        workerParams.inputData.getBoolean(IS_FORCED_KEY, false)
     private val statusPersistence: ObjectPersistence<Status> by inject(_q<Status>())
     private val memoriesPreferences: MemoriesPreferences by inject()
 
@@ -61,7 +64,7 @@ class UpdateMemoriesWorker(
             it[Calendar.HOUR_OF_DAY] to it[Calendar.DAY_OF_YEAR]
         }
 
-        if (currentDay == status.lastSuccessfulUpdateDay) {
+        if (!isForced && currentDay == status.lastSuccessfulUpdateDay) {
             log.debug {
                 "createWork(): skip_as_already_updated_today:" +
                         "\nlastSuccessfulUpdateDay=${status.lastSuccessfulUpdateDay}"
@@ -70,7 +73,7 @@ class UpdateMemoriesWorker(
             return Single.just(Result.success())
         }
 
-        if (currentHour < startingFromHour) {
+        if (!isForced && currentHour < startingFromHour) {
             log.debug {
                 "createWork(): skip_as_too_early:" +
                         "\ncurrentHour=$currentHour," +
@@ -81,11 +84,14 @@ class UpdateMemoriesWorker(
         }
 
         return updateMemoriesUseCase
-            .invoke()
-            .doOnSuccess {
+            .invoke(replaceExisting = isForced)
+            .doOnSuccess { foundMemories ->
                 statusPersistence.saveItem(
                     status.copy(
                         lastSuccessfulUpdateDay = currentDay,
+                        lastSearchAtMs = System.currentTimeMillis(),
+                        lastFoundCount = foundMemories.size,
+                        lastError = null,
                     )
                 )
             }
@@ -118,9 +124,30 @@ class UpdateMemoriesWorker(
                     "createWork(): error_occurred"
                 }
 
-                Result.retry()
+                statusPersistence.saveItem(
+                    status.copy(
+                        lastSearchAtMs = System.currentTimeMillis(),
+                        lastFoundCount = null,
+                        lastError = getErrorSummary(error),
+                    )
+                )
+
+                if (isForced)
+                    Result.failure()
+                else
+                    Result.retry()
             }
     }
+
+    /**
+     * @return a short error description without the library address,
+     * which the exception message may contain.
+     */
+    private fun getErrorSummary(error: Throwable): String =
+        if (error is HttpException)
+            "HTTP ${error.code()}"
+        else
+            error.javaClass.simpleName
 
     data class Status(
         /**
@@ -130,11 +157,26 @@ class UpdateMemoriesWorker(
          * @see Calendar.DAY_OF_YEAR
          */
         val lastSuccessfulUpdateDay: Int = 0,
+        /**
+         * When the last search has ended, successfully or not.
+         */
+        val lastSearchAtMs: Long? = null,
+        /**
+         * How many memories the last search has found, null if it failed.
+         */
+        val lastFoundCount: Int? = null,
+        val lastError: String? = null,
     )
 
     companion object {
         const val TAG = "UpdateMemories"
         private const val STARTING_FROM_HOUR_KEY = "starting_from_hour"
+
+        private const val IS_FORCED_KEY = "is_forced"
+
+        fun getForcedInputData() = Data.Builder()
+            .putBoolean(IS_FORCED_KEY, true)
+            .build()
 
         fun getInputData(startingFromHour: Int) = Data.Builder()
             .putInt(STARTING_FROM_HOUR_KEY, startingFromHour)

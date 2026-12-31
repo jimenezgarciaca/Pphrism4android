@@ -236,7 +236,6 @@
     <string name="download_use_separate_folder_preference_summary">將文件保存到下載文件夾下的單獨文件夾中</string>
     <string name="download_separate_folder_name_preference">文件夾名稱</string>
     <string name="extension_memories_people_to_forget_preference">@string/people</string>
-    <string name="extension_memories_people_to_forget_preference_summary">記憶中該顯示誰，不該顯示誰</string>
     <string name="raw_download_preference">下載 RAW 為</string>
     <string name="labels">標籤</string>
     <string name="no_labels_found">找不到標籤</string>

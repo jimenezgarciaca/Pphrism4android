@@ -236,7 +236,6 @@
     <string name="download_use_separate_folder_preference_summary">Dosyaları İndirilenler içinde ayrı bir klasöre kaydet</string>
     <string name="download_separate_folder_name_preference">Klasör adı</string>
     <string name="extension_memories_people_to_forget_preference">@string/people</string>
-    <string name="extension_memories_people_to_forget_preference_summary">Anıları kim göstermeli ve kim – göstermemeli</string>
     <string name="raw_download_preference">RAW olarak indir</string>
     <string name="labels">Etiketler</string>
     <string name="no_labels_found">Etiket bulunamadı</string>

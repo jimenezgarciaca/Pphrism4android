@@ -32,7 +32,7 @@ android {
         // Pphrism versions, independent from the original app.
         // CI passes the run number, so every published build can update the previous one.
         versionCode((System.getenv("VERSION_CODE") ?: "11").toInteger())
-        versionName "0.5.0"
+        versionName "0.5.1"
 
         // Must be aligned with @xml/locale_config and values-*.
         resConfigs "en", "cs", "de", "el", "es", "fr", "it", "pl", "ru", "tr", "uk",

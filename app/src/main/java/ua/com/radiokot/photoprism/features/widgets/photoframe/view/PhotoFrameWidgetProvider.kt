@@ -5,8 +5,6 @@ import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProvider
 import android.content.Context
 import android.content.res.Configuration
-import android.net.NetworkCapabilities
-import android.net.NetworkRequest
 import android.os.Bundle
 import android.util.Size
 import androidx.work.Constraints
@@ -23,6 +21,7 @@ import ua.com.radiokot.photoprism.extension.kLogger
 import ua.com.radiokot.photoprism.features.widgets.photoframe.data.storage.PhotoFrameWidgetsPreferences
 import ua.com.radiokot.photoprism.features.widgets.photoframe.logic.ReloadPhotoFrameWidgetPhotoUseCase
 import ua.com.radiokot.photoprism.features.widgets.photoframe.logic.UpdatePhotoFrameWidgetWorker
+import ua.com.radiokot.photoprism.util.backgroundNetworkRequest
 import java.util.concurrent.TimeUnit
 import kotlin.concurrent.thread
 
@@ -163,9 +162,7 @@ class PhotoFrameWidgetProvider : AppWidgetProvider(), KoinComponent {
                 Constraints.Builder()
                     .setRequiresBatteryNotLow(true)
                     .setRequiredNetworkRequest(
-                        networkRequest = NetworkRequest.Builder()
-                            .addCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
-                            .build(),
+                        networkRequest = backgroundNetworkRequest(),
                         networkType = NetworkType.CONNECTED,
                     )
                     .build()

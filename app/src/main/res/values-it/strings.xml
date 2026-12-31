@@ -235,7 +235,6 @@
     <string name="download_use_separate_folder_preference_summary">Salvare i file in una cartella separata sotto Download</string>
     <string name="download_separate_folder_name_preference">Nome della cartella</string>
     <string name="extension_memories_people_to_forget_preference">@string/people</string>
-    <string name="extension_memories_people_to_forget_preference_summary">Chi mostrare nei ricordi e chi – no</string>
     <string name="raw_download_preference">Scaricare RAW come</string>
     <string name="labels">Etichette</string>
     <string name="no_labels_found">Nessuna etichetta trovata</string>

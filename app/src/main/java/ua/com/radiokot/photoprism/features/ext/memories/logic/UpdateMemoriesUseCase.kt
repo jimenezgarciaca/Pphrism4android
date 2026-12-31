@@ -12,7 +12,10 @@ class UpdateMemoriesUseCase(
     private val log = kLogger("UpdateMemoriesUseCase")
     private var foundMemories = emptyList<Memory>()
 
-    operator fun invoke(): Single<List<Memory>> =
+    /**
+     * @param replaceExisting whether to remove the memories found earlier
+     */
+    operator fun invoke(replaceExisting: Boolean = false): Single<List<Memory>> =
         getMemoriesUseCase
             .invoke()
             .doOnSubscribe {
@@ -28,7 +31,12 @@ class UpdateMemoriesUseCase(
 
                 foundMemories = memories
             }
-            .flatMapCompletable(memoriesRepository::add)
+            .flatMapCompletable { memories ->
+                if (replaceExisting)
+                    memoriesRepository.clear().andThen(memoriesRepository.add(memories))
+                else
+                    memoriesRepository.add(memories)
+            }
             .doOnComplete {
                 log.debug {
                     "invoke(): added_to_repository"

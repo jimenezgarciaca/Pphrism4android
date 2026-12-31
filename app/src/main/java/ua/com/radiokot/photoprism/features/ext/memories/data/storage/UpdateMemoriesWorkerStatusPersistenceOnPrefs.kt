@@ -31,14 +31,26 @@ class UpdateMemoriesWorkerStatusPersistenceOnPrefs(
     private class StoredStatus(
         @JsonProperty("d")
         val lastSuccessfulUpdateDay: Int,
+        @JsonProperty("t")
+        val lastSearchAtMs: Long?,
+        @JsonProperty("n")
+        val lastFoundCount: Int?,
+        @JsonProperty("e")
+        val lastError: String?,
     ) {
         fun toStatus() = UpdateMemoriesWorker.Status(
             lastSuccessfulUpdateDay = lastSuccessfulUpdateDay,
+            lastSearchAtMs = lastSearchAtMs,
+            lastFoundCount = lastFoundCount,
+            lastError = lastError,
         )
 
         companion object {
             fun fromStatus(status: UpdateMemoriesWorker.Status) = StoredStatus(
                 lastSuccessfulUpdateDay = status.lastSuccessfulUpdateDay,
+                lastSearchAtMs = status.lastSearchAtMs,
+                lastFoundCount = status.lastFoundCount,
+                lastError = status.lastError,
             )
         }
     }

@@ -236,7 +236,6 @@
     <string name="download_use_separate_folder_preference_summary">Dateien in einem separaten Ordner in Downloads speichern</string>
     <string name="download_separate_folder_name_preference">Ordnername</string>
     <string name="extension_memories_people_to_forget_preference">@string/people</string>
-    <string name="extension_memories_people_to_forget_preference_summary">Wer in den Erinnerungen gezeigt werden sollte und wer nicht</string>
     <string name="raw_download_preference">RAW herunterladen als</string>
     <string name="labels">Kategorien</string>
     <string name="no_labels_found">Keine Kategorien gefunden</string>

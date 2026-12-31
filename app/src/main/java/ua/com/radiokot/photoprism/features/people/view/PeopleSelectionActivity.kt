@@ -214,6 +214,13 @@ class PeopleSelectionActivity : BaseActivity() {
 
         viewModel.isLoading.observe(this, view.swipeRefreshLayout::setRefreshing)
 
+        if (!isBrowsing) {
+            viewModel.selectionCount.observe(this) { (selectedCount, totalCount) ->
+                supportActionBar?.subtitle =
+                    getString(R.string.template_people_selected, selectedCount, totalCount)
+            }
+        }
+
         viewModel.mainError.observe(this) { mainError ->
             when (mainError) {
                 PeopleSelectionViewModel.Error.LoadingFailed ->
