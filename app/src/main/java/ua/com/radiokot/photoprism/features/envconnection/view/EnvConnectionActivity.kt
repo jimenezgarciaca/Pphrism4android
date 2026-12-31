@@ -12,6 +12,11 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.view.isVisible
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.snackbar.Snackbar
+import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers
+import io.reactivex.rxjava3.core.Single
+import io.reactivex.rxjava3.disposables.Disposable
+import io.reactivex.rxjava3.schedulers.Schedulers
+import okhttp3.HttpUrl
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import ua.com.radiokot.photoprism.R
@@ -34,6 +39,7 @@ class EnvConnectionActivity : BaseActivity() {
     private lateinit var fields: IncludeEnvConnectionFieldsBinding
     private val viewModel: EnvConnectionViewModel by viewModel()
     private val localNetworkPermissionRequester = LocalNetworkPermissionRequester(this)
+    private var httpCheckDisposable: Disposable? = null
     private val webViewerForRedirectHandlingLauncher = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult(),
         this::onWebViewerRedirectHandlingResult,
@@ -235,13 +241,50 @@ class EnvConnectionActivity : BaseActivity() {
      * then calls [action] whatever the answer: a denial ends in a connection error.
      */
     private fun requestLocalNetworkAccessThen(action: () -> Unit) {
+        val url = viewModel.rootUrl.value
+            ?.trim()
+            ?.toHttpUrlOrNull()
+
         localNetworkPermissionRequester.requestIfNeeded(
-            host = viewModel.rootUrl.value
-                ?.trim()
-                ?.toHttpUrlOrNull()
-                ?.host,
-            onResult = { action() },
+            host = url?.host,
+            onResult = { warnAboutPublicHttpThen(url, action) },
         )
+    }
+
+    /**
+     * Over plain HTTP the password and the photos travel unencrypted.
+     * That is fine on a private network or Tailscale, but not on the Internet.
+     */
+    private fun warnAboutPublicHttpThen(url: HttpUrl?, action: () -> Unit) {
+        if (url == null || url.isHttps) {
+            action()
+            return
+        }
+
+        httpCheckDisposable?.dispose()
+        httpCheckDisposable = Single
+            .fromCallable { LocalNetworkPermissionRequester.isPrivateHost(url.host) }
+            // If the name can't be resolved, the connection fails anyway.
+            .onErrorReturnItem(true)
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .subscribe { isPrivate ->
+                if (isPrivate) {
+                    action()
+                } else {
+                    MaterialAlertDialogBuilder(this)
+                        .setTitle(R.string.public_http_warning_title)
+                        .setMessage(R.string.public_http_warning_message)
+                        .setPositiveButton(R.string.continuee) { _, _ -> action() }
+                        .setNegativeButton(R.string.cancel, null)
+                        .show()
+                }
+            }
+    }
+
+    override fun onDestroy() {
+        httpCheckDisposable?.dispose()
+        super.onDestroy()
     }
 
     private fun chooseClientCertificateAlias() {

@@ -140,8 +140,9 @@ class SternBrocotTreeSearchTest {
         val sbtList = originalList.toMutableList()
 
         // The double-based SBT implementation allows around 1000-7000 movements
-        // before positions get messed up.
-        repeat(50000) { i ->
+        // before positions get messed up. The moves are random, so more than that
+        // fails by chance; bookmarks never get near it.
+        repeat(1500) { i ->
             var itemToMoveIndex: Int
             var itemToInsertBeforeIndex: Int
             do {

@@ -233,7 +233,6 @@
     <string name="download_use_separate_folder_preference_summary">Zapisuj pliki w oddzielnym folderze w Pobrane</string>
     <string name="download_separate_folder_name_preference">Nazwa folderu</string>
     <string name="extension_memories_people_to_forget_preference">@string/people</string>
-    <string name="extension_memories_people_to_forget_preference_summary">Kogo pokazywać we wspomnieniach, a kogo nie</string>
     <string name="raw_download_preference">Pobieraj RAW jako</string>
     <string name="labels">Etykiety</string>
     <string name="no_labels_found">Etykiety nie znaleziono</string>

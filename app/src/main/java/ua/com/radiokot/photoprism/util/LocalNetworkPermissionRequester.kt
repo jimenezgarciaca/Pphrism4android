@@ -128,7 +128,7 @@ class LocalNetworkPermissionRequester(
          * Resolves the [host] if needed, so it must not be called on the main thread.
          * DNS queries don't need the permission.
          */
-        private fun isLocalHost(host: String): Boolean {
+        fun isLocalHost(host: String): Boolean {
             if (host.endsWith(".local", ignoreCase = true)) {
                 return true
             }
@@ -137,6 +137,10 @@ class LocalNetworkPermissionRequester(
                 .getAllByName(host)
                 .any(::isLocalAddress)
         }
+
+        /** Like [isLocalHost], but also true for the device itself. */
+        fun isPrivateHost(host: String): Boolean =
+            isLocalHost(host) || InetAddress.getAllByName(host).any(InetAddress::isLoopbackAddress)
 
         /**
          * Ranges from developer.android.com/privacy-and-security/local-network-definition.

@@ -236,7 +236,6 @@
     <string name="download_use_separate_folder_preference_summary">Αποθηκεύει αρχεία σε ξεχωριστό φάκελο στις Λήψεις</string>
     <string name="download_separate_folder_name_preference">Όνομα φακέλου</string>
     <string name="extension_memories_people_to_forget_preference">@string/people</string>
-    <string name="extension_memories_people_to_forget_preference_summary">Ποιον να εμφανίζετε στις αναμνήσεις και ποιον – όχι</string>
     <string name="raw_download_preference">Λήψη RAW ως</string>
     <string name="labels">Ετικέτες</string>
     <string name="no_labels_found">Δεν βρέθηκαν ετικέτες</string>

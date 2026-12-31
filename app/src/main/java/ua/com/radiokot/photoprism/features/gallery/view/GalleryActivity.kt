@@ -2,6 +2,7 @@ package ua.com.radiokot.photoprism.features.gallery.view
 
 import android.Manifest
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
@@ -160,6 +161,10 @@ class GalleryActivity : BaseActivity() {
         )
     }
     private val localNetworkPermissionRequester = LocalNetworkPermissionRequester(this)
+    private val notificationPermissionLauncher =
+        registerForActivityResult(ActivityResultContracts.RequestPermission()) { isGranted ->
+            log.debug { "onNotificationPermissionResult(): isGranted=$isGranted" }
+        }
     private var lastState: GalleryViewModel.State? = null
     private var lastSearchState: GallerySearchViewModel.State? = null
     private val viewerLauncher = registerForActivityResult(
@@ -237,6 +242,8 @@ class GalleryActivity : BaseActivity() {
                 if (result == LocalNetworkPermissionRequester.Result.GRANTED) {
                     viewModel.onSwipeRefreshPulled()
                 }
+                // After the other request, as Android shows a single one at a time.
+                requestNotificationPermissionOnce()
             },
         )
 
@@ -952,6 +959,23 @@ class GalleryActivity : BaseActivity() {
     /**
      * If the app crashed last time, offers to share the report.
      */
+    /**
+     * Without this permission Android drops the memories notification silently.
+     * Asked once; later it can be granted in the preferences of the memories.
+     */
+    private fun requestNotificationPermissionOnce() {
+        val preferences = getPreferences(MODE_PRIVATE)
+        if (intent.action in setOf(Intent.ACTION_GET_CONTENT, Intent.ACTION_PICK)
+            || preferences.getBoolean(NOTIFICATION_PERMISSION_REQUESTED_KEY, false)
+            || checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
+        ) {
+            return
+        }
+
+        preferences.edit().putBoolean(NOTIFICATION_PERMISSION_REQUESTED_KEY, true).apply()
+        notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+    }
+
     private fun offerLastCrashReport() {
         val report = CrashReport.consume(this)
             ?: return
@@ -1451,6 +1475,7 @@ class GalleryActivity : BaseActivity() {
         }
 
     companion object {
+        private const val NOTIFICATION_PERMISSION_REQUESTED_KEY = "notification_permission_requested"
         private const val FALLBACK_LIST_SIZE = 100
 
         // How much the fingers must spread or pinch to change the grid scale by 1 step.

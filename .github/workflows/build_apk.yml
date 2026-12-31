@@ -3,6 +3,7 @@ name: Build APK
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
 
 permissions:
@@ -12,12 +13,56 @@ env:
   java_version: 17
 
 jobs:
+  # Pull requests: read-only, no secrets, debug variant.
   build:
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Validate the Gradle wrapper
+        uses: gradle/actions/wrapper-validation@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6
+
+      - name: Set up JDK
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
+        with:
+          java-version: ${{ env.java_version }}
+          distribution: temurin
+
+      - name: Unit tests and debug APK
+        run: |
+          set -o pipefail
+          ./gradlew app:testDebugUnitTest app:assembleDebug --stacktrace 2>&1 | tee build.log
+
+      # The build log is not reachable from outside GitHub, so on failure
+      # the relevant error lines are published as annotations.
+      - name: Report build errors
+        if: failure()
+        run: |
+          [ -f build.log ] || exit 0
+          grep -E '^e: |error:|What went wrong|^> |Unresolved reference|FAILURE' build.log \
+            | grep -v '^> Task' \
+            | head -45 \
+            | while IFS= read -r line; do
+                printf '::error::%s\n' "${line//%/%25}"
+              done
+
+  # main or a manual run: signed APK, published in the "ultima" release.
+  publish:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
 
       - name: Validate the Gradle wrapper
         uses: gradle/actions/wrapper-validation@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6
@@ -45,9 +90,10 @@ jobs:
         env:
           RELEASE_KEYSTORE_PASSWORD: ${{ secrets.RELEASE_KEYSTORE_PASSWORD }}
           RELEASE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
+          VERSION_CODE: ${{ github.run_number }}
         run: |
           set -o pipefail
-          ./gradlew app:assembleRelease --stacktrace 2>&1 | tee build.log
+          ./gradlew app:testDebugUnitTest app:assembleRelease --stacktrace 2>&1 | tee build.log
 
       # The build log is not reachable from outside GitHub, so on failure
       # the relevant error lines are published as annotations.
@@ -66,11 +112,23 @@ jobs:
         if: always()
         run: rm -f app/release.keystore
 
-      - name: Upload the APK
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
-        with:
-          path: app/build/outputs/apk/release/*.apk
-          if-no-files-found: error
-          archive: false
-          # The repository's artifact storage is limited; older builds are not needed.
-          retention-days: 14
+      - name: Check the APK
+        run: |
+          cp app/build/outputs/apk/release/*.apk pphrism.apk
+          aapt2=$(ls "$ANDROID_HOME"/build-tools/*/aapt2 | sort -V | tail -1)
+          "$aapt2" dump badging pphrism.apk > badging.txt
+          if grep -q application-debuggable badging.txt; then echo "::error::Debuggable APK"; exit 1; fi
+          grep -q '^launchable-activity' badging.txt || { echo "::error::No launcher activity"; exit 1; }
+          "$(dirname "$aapt2")/apksigner" verify pphrism.apk
+
+      - name: Publish in the "ultima" release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(sed -n "s/^package:.*versionName='\([^']*\)'.*/\1/p" badging.txt)
+          gh release delete ultima --cleanup-tag --yes || true
+          gh release create ultima pphrism.apk \
+            --prerelease \
+            --target "$GITHUB_SHA" \
+            --title "Pphrism ${version} ${GITHUB_REF_NAME} (${GITHUB_SHA::7})" \
+            --notes "APK firmado generado desde ${GITHUB_REF_NAME} en ${GITHUB_SHA}."

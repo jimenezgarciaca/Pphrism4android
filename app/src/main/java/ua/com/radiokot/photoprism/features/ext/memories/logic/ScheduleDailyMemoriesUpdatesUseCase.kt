@@ -1,13 +1,12 @@
 package ua.com.radiokot.photoprism.features.ext.memories.logic
 
-import android.net.NetworkCapabilities
-import android.net.NetworkRequest
 import androidx.work.Constraints
 import androidx.work.ExistingPeriodicWorkPolicy
 import androidx.work.NetworkType
 import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import ua.com.radiokot.photoprism.extension.kLogger
+import ua.com.radiokot.photoprism.util.backgroundNetworkRequest
 import java.util.concurrent.TimeUnit
 
 /**
@@ -28,14 +27,12 @@ class ScheduleDailyMemoriesUpdatesUseCase(
 
     private val constraints = Constraints.Builder()
         .setRequiredNetworkRequest(
-            networkRequest = NetworkRequest.Builder()
-                .addCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
-                .build(),
+            networkRequest = backgroundNetworkRequest(),
             networkType = NetworkType.CONNECTED,
         )
         .build()
 
-    private val workRequest = PeriodicWorkRequestBuilder<UpdateMemoriesWorker>(2, TimeUnit.HOURS)
+    private val workRequest = PeriodicWorkRequestBuilder<UpdateMemoriesWorker>(6, TimeUnit.HOURS)
         .setInputData(
             UpdateMemoriesWorker.getInputData(
                 startingFromHour = startingFromHour

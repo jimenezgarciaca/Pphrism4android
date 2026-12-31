@@ -4,6 +4,7 @@ import com.google.common.base.Predicate
 import io.reactivex.rxjava3.core.Maybe
 import io.reactivex.rxjava3.core.Single
 import ua.com.radiokot.photoprism.api.config.service.PhotoPrismClientConfigService
+import ua.com.radiokot.photoprism.api.photos.service.PhotoPrismPhotosService
 import ua.com.radiokot.photoprism.extension.toSingle
 import ua.com.radiokot.photoprism.features.ext.memories.data.model.Memory
 import ua.com.radiokot.photoprism.features.ext.memories.data.storage.MemoriesPreferences
@@ -12,6 +13,7 @@ import ua.com.radiokot.photoprism.features.gallery.data.model.SearchConfig
 import ua.com.radiokot.photoprism.features.gallery.data.storage.SimpleGalleryMediaRepository
 import ua.com.radiokot.photoprism.util.DbscanClustering
 import ua.com.radiokot.photoprism.util.LocalDate
+import java.io.IOException
 import java.util.Calendar
 import java.util.GregorianCalendar
 import kotlin.random.Random
@@ -21,6 +23,7 @@ import kotlin.random.Random
  */
 class GetMemoriesUseCase(
     private val photoPrismClientConfigService: PhotoPrismClientConfigService,
+    private val photoPrismPhotosService: PhotoPrismPhotosService,
     private val galleryMediaRepositoryFactory: SimpleGalleryMediaRepository.Factory,
     private val memoriesPreferences: MemoriesPreferences,
 ) {
@@ -40,12 +43,21 @@ class GetMemoriesUseCase(
     private fun getPastYears(): Single<Sequence<Int>> = {
         val currentYear = GregorianCalendar.getInstance()[Calendar.YEAR]
 
-        photoPrismClientConfigService.getClientConfig()
-            .years
-            ?.sorted() // For memories to be returned in chronological order.
-            ?.asSequence()
-            ?.filter { it < currentYear }
-            ?: emptySequence()
+        // With an expired session, the config request doesn't fail:
+        // PhotoPrism returns the public config, which has no years.
+        // The photos request does fail, which makes the HTTP client renew the session.
+        photoPrismPhotosService.getMergedPhotos(
+            count = 1,
+            offset = 0,
+        )
+
+        val years = photoPrismClientConfigService.getClientConfig().years
+            ?: throw IOException("The library config has no years")
+
+        years
+            .sorted() // For memories to be returned in chronological order.
+            .asSequence()
+            .filter { it < currentYear }
     }.toSingle()
 
     private fun getThisDayInThePastMemories(year: Int): Maybe<Memory> {

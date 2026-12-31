@@ -45,6 +45,11 @@ class PeopleSelectionViewModel(
     val itemsList = MutableLiveData<List<SelectablePersonListItem>>()
     val mainError = MutableLiveData<Error?>(null)
     val isDoneButtonVisible = MutableLiveData(false)
+
+    /**
+     * Selected count to total count.
+     */
+    val selectionCount = MutableLiveData<Pair<Int, Int>>()
     val backPressedCallback = object : OnBackPressedCallback(true) {
         override fun handleOnBackPressed() = onBackPressed()
     }
@@ -188,6 +193,9 @@ class PeopleSelectionViewModel(
                     "\nsearchQuery=$searchQuery," +
                     "\nfilteredPeopleCount=${filteredRepositoryPeople.size}"
         }
+
+        selectionCount.value =
+            allPersonIds.count(selectedPersonIds::contains) to allPersonIds.size
 
         itemsList.value =
             filteredRepositoryPeople.map { person ->

@@ -240,7 +240,6 @@
     <string name="download_use_separate_folder_preference_summary">Save files into a separate folder in Downloads</string>
     <string name="download_separate_folder_name_preference">Folder name</string>
     <string name="extension_memories_people_to_forget_preference">@string/people</string>
-    <string name="extension_memories_people_to_forget_preference_summary">Who should be shown in the memories and who shouldn\'t</string>
     <string name="raw_download_preference">Download RAW as</string>
     <string name="labels">Labels</string>
     <string name="no_labels_found">No labels found</string>
@@ -256,4 +255,6 @@
     <string name="is_private">Private</string>
     <string name="panorama_view_use_phone_movement">Use phone movement</string>
     <string name="panorama_view_only_use_gestures">Only use gestures</string>
+    <string name="public_http_warning_title">Unencrypted connection</string>
+    <string name="public_http_warning_message">This address uses HTTP and is not on a private network. The password and the photos would travel unencrypted.</string>
 </resources>

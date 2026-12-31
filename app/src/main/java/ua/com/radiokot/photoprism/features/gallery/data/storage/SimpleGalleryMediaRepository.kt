@@ -418,7 +418,7 @@ class SimpleGalleryMediaRepository(
     class Factory(
         private val photoPrismPhotosService: PhotoPrismPhotosService,
     ) {
-        private val cache = LruCache<String, SimpleGalleryMediaRepository>(10)
+        private val cache = LruCache<String, SimpleGalleryMediaRepository>(4)
         private val weakReferences =
             mutableMapOf<String, WeakReference<SimpleGalleryMediaRepository>>()
 

@@ -3,6 +3,30 @@
 Versiones de Pphrism. Los cambios del proyecto original (Gallery for PhotoPrism, hasta la versión 1.47.1) están en el historial de git.
 
 
+## 0.5.1
+
+- Recuerdos: la búsqueda diaria no se ejecutaba con una VPN activa. Lo mismo en el widget de marco de fotos.
+
+- Recuerdos: con la sesión caducada se daba el día por buscado sin encontrar nada. Ahora se renueva la sesión y, si falla, se reintenta.
+
+- Ajustes de Recuerdos: "Buscar ahora", con la fecha y el resultado de la última búsqueda, y número de personas ocultas.
+
+- La selección de personas indica cuántas están seleccionadas.
+
+
+## 0.5.0
+
+- Recuerdos: la app pide permiso para mostrar notificaciones. Sin él, Android las descartaba sin avisar.
+
+- Recuerdos despierta la app 4 veces al día en lugar de 12.
+
+- Calendario: ya no se piden los meses por los que solo se pasa al desplazarse, y hay como mucho 3 consultas a la vez.
+
+- Aviso al conectar por HTTP con una dirección que no está en una red privada.
+
+- El APK se publica en la release `ultima`. Dependencias actualizadas.
+
+
 ## 0.4.1
 
 - Corrige el solapamiento de la barra superior con las fechas, que la 0.3.1 no llegó a arreglar: el componente de búsqueda de Material volvía transparente la barra al mostrarse la galería. Ahora la barra se mantiene opaca y la lista empieza justo debajo.
